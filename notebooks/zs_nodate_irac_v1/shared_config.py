@@ -1,9 +1,13 @@
 # === SHARED CONFIG (DÙNG CHUNG CHO TOÀN BỘ NOTEBOOK ZS-NoDate) ===
 CONFIG_VERSION = "zs_nodate_irac_v1"
-DATA_DIR       = "/content/drive/MyDrive/VN_Traffic_Law_Benchmark"
-DATA_PATH      = f"{DATA_DIR}/vn_traffic_law_qa_v1.csv"
-META_PATH      = f"{DATA_DIR}/vn_traffic_law_qa_v1_metadata.csv"
-OUT_DIR        = f"{DATA_DIR}/outputs_zs_nodate_irac"
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DATA_DIR = REPO_ROOT / "data"
+DATA_PATH = DATA_DIR / "vn_traffic_law_qa_v1.csv"
+META_PATH = DATA_DIR / "vn_traffic_law_qa_v1_metadata.csv"
+OUT_DIR = REPO_ROOT / "outputs_zs_nodate_irac"
+JUDGE_OUT = REPO_ROOT / "judged_zs_nodate_irac"
 
 SETTING_TAG    = "ZS-NoDate"
 REASONING_MODE = "IRAC"         # "IRAC" (chuẩn chung)
@@ -39,3 +43,8 @@ MODEL_REGISTRY = {
     "M_R1-Distill-Qwen-14B":{"model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B","load_4bit": True,"trust_remote_code": False,"max_new_tokens": 2048},
     "M_Gemma3-27B-it":     {"model_id": "google/gemma-3-27b-it",                "load_4bit": True,  "trust_remote_code": False, "max_new_tokens": 1536},
 }
+
+JUDGE_ID = "Qwen/Qwen3-32B"
+JUDGE_TAG = "J_Qwen3-32B"
+JUDGE_LOAD_4BIT = True
+JUDGE_MAX_TOKENS = 900
