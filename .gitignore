@@ -1,7 +1,7 @@
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
-outputs_zs_nodate_irac/
+outputs_zeroshot_irac/
 .env
 .venv/
-judged_zs_nodate_irac/
+judged_zeroshot_irac/

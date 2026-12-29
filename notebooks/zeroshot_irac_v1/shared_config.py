@@ -1,15 +1,17 @@
-# === SHARED CONFIG (DÙNG CHUNG CHO TOÀN BỘ NOTEBOOK ZS-NoDate) ===
-CONFIG_VERSION = "zs_nodate_irac_v1"
+# Cấu hình dùng chung cho toàn bộ notebook ZeroShot-IRAC.
 from pathlib import Path
+
+SETTING_TAG = "ZeroShot-IRAC"
+SETTING_SLUG = SETTING_TAG.lower().replace("-", "_")
+CONFIG_VERSION = f"{SETTING_SLUG}_v1"
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = REPO_ROOT / "data"
 DATA_PATH = DATA_DIR / "vn_traffic_law_qa_v1.csv"
 META_PATH = DATA_DIR / "vn_traffic_law_qa_v1_metadata.csv"
-OUT_DIR = REPO_ROOT / "outputs_zs_nodate_irac"
-JUDGE_OUT = REPO_ROOT / "judged_zs_nodate_irac"
+OUT_DIR = REPO_ROOT / f"outputs_{SETTING_SLUG}"
+JUDGE_OUT = REPO_ROOT / f"judged_{SETTING_SLUG}"
 
-SETTING_TAG    = "ZS-NoDate"
 REASONING_MODE = "IRAC"         # "IRAC" (chuẩn chung)
 RUN_MODE       = "smoke_12"     # "smoke_12" | "cal_100" | "full"
 TEMPERATURE    = 0.0

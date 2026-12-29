@@ -19,7 +19,7 @@ VALID_GROUND = {'grounded', 'partially_grounded', 'ungrounded_or_fabricated'}
 VALID_ERR = {'none', 'modern_law_on_old_case', 'old_law_on_new_case', 'wrong_article_or_clause', 'numeric_mismatch', 'missed_transition', 'hallucinated_citation', 'missing_temporal_context'}
 
 JUDGE_SYSTEM = (
-    'Bạn là giám khảo pháp lý độc lập đánh giá câu trả lời IRAC cho luật giao thông Việt Nam (ZS-NoDate: không RAG, không ngày đăng). '
+    f'Bạn là giám khảo pháp lý độc lập đánh giá câu trả lời IRAC cho luật giao thông Việt Nam ({cfg.SETTING_TAG}: không RAG, không ngày đăng). '
     'Chỉ trả về ĐÚNG 1 đối tượng JSON hợp lệ. '
     'Các trường: K (0|0.5|1), P (0|0.5|1), C (0|0.5|1), R (0|0.5|1), '
     'gt_alignment (exact|partial|mismatch|unverifiable), '
@@ -75,6 +75,8 @@ def run_judge(model_tag, run_mode=None, pred_file=None):
     predictions = read_jsonl(pred_file)
     if not predictions:
         raise ValueError("File inference không có kết quả.")
+    if any(record.get("model_tag") != model_tag or record.get("run_mode") != run_mode for record in predictions):
+        raise ValueError("MODEL_TAG hoặc RUN_MODE không khớp với file kết quả inference.")
 
     data, meta = load_data()
     rows = pd.DataFrame(predictions).merge(
@@ -84,7 +86,7 @@ def run_judge(model_tag, run_mode=None, pred_file=None):
         raise ValueError("Có mã dự đoán không tồn tại trong dataset.")
 
     cfg.JUDGE_OUT.mkdir(parents=True, exist_ok=True)
-    output = cfg.JUDGE_OUT / f"judged_{pred_file.stem}_{cfg.JUDGE_TAG}.jsonl"
+    output = cfg.JUDGE_OUT / f"judged_{prediction_path(model_tag, run_mode).stem}_{cfg.JUDGE_TAG}.jsonl"
     tokenizer, model = load_model(cfg.JUDGE_ID, cfg.JUDGE_LOAD_4BIT)
     with output.open("w", encoding="utf-8") as file:
         for _, row in tqdm(rows.iterrows(), total=len(rows)):
@@ -109,6 +111,9 @@ def run_judge(model_tag, run_mode=None, pred_file=None):
             score = validate_and_repair(raw)
             score.update({
                 "Mã": row["Mã"], "config_version": cfg.CONFIG_VERSION,
+                "setting": cfg.SETTING_TAG, "reasoning_mode": cfg.REASONING_MODE,
+                "model_tag": model_tag, "run_mode": run_mode,
+                "source_config_version": row.get("config_version"),
                 "Nhóm thời gian": row["Nhóm thời gian"], "date_citation_flag": row["date_citation_flag"],
                 "tier_a_year_overlap": year_overlap, "tier_a_article_overlap": article_overlap,
                 "tier_a_fine_overlap": fine_overlap,

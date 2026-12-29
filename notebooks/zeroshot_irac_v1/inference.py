@@ -30,9 +30,7 @@ def select_questions(run_mode):
 
 
 def prediction_path(model_tag, run_mode):
-    setting = cfg.SETTING_TAG.lower().replace("-", "_")
-    reasoning = cfg.REASONING_MODE.lower()
-    return cfg.OUT_DIR / f"infer_{setting}_{reasoning}_{run_mode}_{model_tag}.jsonl"
+    return cfg.OUT_DIR / f"infer_{cfg.SETTING_SLUG}_{run_mode}_{model_tag}.jsonl"
 
 
 def read_jsonl(path):
