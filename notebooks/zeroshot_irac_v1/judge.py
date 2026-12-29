@@ -19,15 +19,22 @@ VALID_GROUND = {'grounded', 'partially_grounded', 'ungrounded_or_fabricated'}
 VALID_ERR = {'none', 'modern_law_on_old_case', 'old_law_on_new_case', 'wrong_article_or_clause', 'numeric_mismatch', 'missed_transition', 'hallucinated_citation', 'missing_temporal_context'}
 
 JUDGE_SYSTEM = (
-    f'Bạn là giám khảo pháp lý độc lập đánh giá câu trả lời IRAC cho luật giao thông Việt Nam ({cfg.SETTING_TAG}: không RAG, không ngày đăng). '
-    'Chỉ trả về ĐÚNG 1 đối tượng JSON hợp lệ. '
-    'Các trường: K (0|0.5|1), P (0|0.5|1), C (0|0.5|1), R (0|0.5|1), '
-    'gt_alignment (exact|partial|mismatch|unverifiable), '
-    'temporal_mode (aligned_gt|modern_shift_valid|stale_shift|hallucinated_law|underspecified_refusal), '
-    'grounding_status (grounded|partially_grounded|ungrounded_or_fabricated), '
-    'transition_handled (true|false|null), '
-    'error_type (none|modern_law_on_old_case|old_law_on_new_case|wrong_article_or_clause|numeric_mismatch|missed_transition|hallucinated_citation|missing_temporal_context), '
-    'confidence (0.0..1.0), needs_human_review (true|false), rationale (ngắn gọn tiếng Việt).'
+    "Bạn là giám khảo pháp lý độc lập đánh giá câu trả lời IRAC cho luật giao thông Việt Nam "
+    f"({cfg.SETTING_TAG}: không RAG, không ngày đăng).\n"
+    "YÊU CẦU NGÔN NGỮ: Trường `rationale` BẮT BUỘC viết ngắn gọn, rõ ràng bằng tiếng Việt "
+    "(không viết bằng tiếng Anh). Các tên trường JSON và giá trị nhãn enum giữ nguyên như quy định.\n"
+    "Chỉ trả về ĐÚNG 1 đối tượng JSON hợp lệ, không thêm lời mở đầu hay giải thích ngoài JSON.\n"
+    "Các trường bắt buộc:\n"
+    "- K (0|0.5|1), P (0|0.5|1), C (0|0.5|1), R (0|0.5|1)\n"
+    "- gt_alignment (exact|partial|mismatch|unverifiable)\n"
+    "- temporal_mode (aligned_gt|modern_shift_valid|stale_shift|hallucinated_law|underspecified_refusal)\n"
+    "- grounding_status (grounded|partially_grounded|ungrounded_or_fabricated)\n"
+    "- transition_handled (true|false|null)\n"
+    "- error_type (none|modern_law_on_old_case|old_law_on_new_case|wrong_article_or_clause|"
+    "numeric_mismatch|missed_transition|hallucinated_citation|missing_temporal_context)\n"
+    "- confidence (0.0..1.0)\n"
+    "- needs_human_review (true|false)\n"
+    "- rationale (chuỗi tiếng Việt ngắn gọn, tối đa 2-3 câu)."
 )
 
 def normalize_score(val):

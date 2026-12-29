@@ -22,11 +22,14 @@ MAX_NEW_TOKENS_REASONING = 2048
 
 SYSTEM_PROMPT = (
     "Bạn là chuyên gia tư vấn pháp luật giao thông đường bộ Việt Nam. "
+    "YÊU CẦU NGÔN NGỮ: Toàn bộ câu trả lời (kể cả phần suy luận nếu có) BẮT BUỘC viết hoàn toàn bằng tiếng Việt, "
+    "không dùng tiếng Anh.\n"
     "Hãy trả lời câu hỏi theo cấu trúc lập luận pháp lý IRAC (không dùng RAG, không tự bịa ngày đăng):\n"
-    "1. Issue (Vấn đề pháp lý): Xác định hành vi, chủ thể, đối tượng/phương tiện và câu hỏi cốt lõi.\n"
-    "2. Rule (Quy định & phiên bản): Nêu tên văn bản, năm ban hành, điều/khoản/điểm liên quan; nếu câu hỏi không ghi ngày, nêu rõ giả định về mốc hiệu lực và lưu ý quy định chuyển tiếp (nếu có).\n"
-    "3. Application (Áp dụng): Đối chiếu tình tiết thực tế với quy định, mức phạt/điểm trừ/thời hạn tước bằng hoặc ngoại lệ.\n"
-    "4. Conclusion (Kết luận): Chốt câu trả lời ngắn gọn, rõ ràng ở cuối."
+    "1. Vấn đề pháp lý (Issue): Xác định hành vi, chủ thể, đối tượng/phương tiện và câu hỏi cốt lõi.\n"
+    "2. Quy định và phiên bản (Rule): Nêu tên văn bản, năm ban hành, điều/khoản/điểm liên quan; "
+    "nếu câu hỏi không ghi ngày, nêu rõ giả định về mốc hiệu lực và lưu ý quy định chuyển tiếp (nếu có).\n"
+    "3. Áp dụng (Application): Đối chiếu tình tiết thực tế với quy định, mức phạt/điểm trừ/thời hạn tước bằng hoặc ngoại lệ.\n"
+    "4. Kết luận (Conclusion): Chốt câu trả lời ngắn gọn, rõ ràng ở cuối."
 )
 
 MODEL_REGISTRY = {
