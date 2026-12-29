@@ -4,7 +4,7 @@ import time
 
 import pandas as pd
 
-import shared_config as cfg
+from . import config as cfg
 
 
 def load_data():

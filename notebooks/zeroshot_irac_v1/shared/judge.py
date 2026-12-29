@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pandas as pd
 
-import shared_config as cfg
-from inference import generate, load_data, load_model, prediction_path, read_jsonl
+from . import config as cfg
+from .inference import generate, load_data, load_model, prediction_path, read_jsonl
 
 
 def extract_nums(text): return sorted(set(re.findall(r'\b\d{1,3}(?:[.,]\d{3})+\b', str(text))))

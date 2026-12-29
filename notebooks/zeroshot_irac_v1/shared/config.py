@@ -5,7 +5,7 @@ SETTING_TAG = "ZeroShot-IRAC"
 SETTING_SLUG = SETTING_TAG.lower().replace("-", "_")
 CONFIG_VERSION = f"{SETTING_SLUG}_v1"
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = REPO_ROOT / "data"
 DATA_PATH = DATA_DIR / "vn_traffic_law_qa_v1.csv"
 META_PATH = DATA_DIR / "vn_traffic_law_qa_v1_metadata.csv"
