@@ -3,7 +3,7 @@ from pathlib import Path
 from .data import digest,load_json,sha
 def versions():
     v={'python':platform.python_version()}
-    for k in ('torch','transformers','accelerate','bitsandbytes','huggingface_hub','kernels','openai-harmony'):
+    for k in ('torch','transformers','accelerate','bitsandbytes','huggingface_hub','kernels','openai-harmony','llama-cpp-python','einops','tiktoken'):
         try: v[k]=importlib.metadata.version(k)
         except importlib.metadata.PackageNotFoundError: pass
     try:
@@ -48,3 +48,29 @@ def extract_zip(path,target):
             if not p.is_relative_to(target): raise ValueError('Unsafe archive path')
         z.extractall(target)
     return target
+
+def export_run(path):
+    """Export latest row per planned ID (including missing/errors) without mutating JSONL."""
+    import csv, collections
+    path=Path(path); manifest=load_json(path/'manifest.json')
+    pred=manifest['kind']=='prediction'; src='predictions' if pred else 'judgments'
+    key='prediction_id' if pred else 'judge_record_id'
+    rows=list({r[key]:r for r in read_jsonl(path/(src+'.jsonl'))}.values())
+    fields=list(dict.fromkeys(k for r in rows for k in r))
+    with (path/(src+'.csv')).open('w',encoding='utf-8-sig',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=fields);w.writeheader()
+        for row in rows:
+            w.writerow({k:json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else v for k,v in row.items()})
+    if pred:
+        planned=manifest['planned_ids']; by_id={r['id']:r for r in rows}
+    else:
+        planned=list(manifest['predictions']); by_id={r['prediction_id']:r for r in rows}
+    with (path/'coverage.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=['id' if pred else 'prediction_id','status','finish_reason','error']); w.writeheader()
+        for i in planned:
+            r=by_id.get(i,{});w.writerow({('id' if pred else 'prediction_id'):i,'status':r.get('status','missing'),'finish_reason':r.get('finish_reason',''),'error':r.get('error','')})
+    report=dict(planned=len(planned),received=len(by_id),missing=len(set(planned)-set(by_id)),
+                status_counts=dict(collections.Counter(r['status'] for r in rows)),
+                length_cap=sum(r.get('finish_reason')=='length' for r in rows))
+    (path/'summary.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+    return report

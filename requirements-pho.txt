@@ -1,0 +1,8 @@
+# Legacy remote code, use separate runtime. Smoke-test before full.
+transformers==4.40.2
+accelerate>=0.30,<2
+huggingface_hub>=0.23,<1
+sentencepiece>=0.2,<1
+protobuf>=4,<7
+einops
+tiktoken

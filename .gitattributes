@@ -1,1 +1,2 @@
 dataset/*.csv -text
+dataset/splits/*.csv -text

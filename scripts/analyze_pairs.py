@@ -24,14 +24,17 @@ def main():
         p=pred[j['prediction_id']]; pm=mf[p['signature']]; jm=mf[j['signature']]
         # Exclude signature's experiment/temporal hash from pairing, but keep model revision/precision/prompt/code/config.
         comparable=digest({k:pm[k] for k in ('model_id','model_revision','model_spec','config','dataset_sha256','metadata_sha256','prompt_sha256','code_sha256','execution_environment')})
-        key=(p['model_key'],comparable,j['signature'],j['scope'],j['mode'],meta[p['id']]['split'])
+        cohort=pm.get('cohort','legacy')
+        # Gold E1 từ test có thể ghép E3/E4 từ temporal subset cùng ID.
+        if j['scope']=='gold' and cohort in ('test','temporal'): cohort='test_gold'
+        key=(p['model_key'],comparable,j['signature'],j['scope'],j['mode'],meta[p['id']]['split'],cohort)
         pair=(p['experiment'],p['id'])
         if pair in groups[key] and groups[key][pair]!=j: ambig.add(key)
         groups[key][pair]=j
     output=[]
     for key,items in groups.items():
         if key in ambig: continue
-        model,signature,js,scope,mode,split=key
+        model,signature,js,scope,mode,split,cohort=key
         for left,right in [('E1','E2'),('E1','E3'),('E3','E4')]:
             if (left,right)!=('E1','E2') and scope!='gold': continue
             a={i:j for (e,i),j in items.items() if e==left}; b={i:j for (e,i),j in items.items() if e==right}
@@ -40,8 +43,8 @@ def main():
             for axis in ('K','P','C','R'):
                 vals=[b[i]['scores'][axis]-a[i]['scores'][axis] for i in ids if a[i]['scores'][axis] is not None and b[i]['scores'][axis] is not None]
                 lo,hi=ci(vals)
-                output.append({'model':model,'model_config_hash':signature,'judge_signature':js,'scope':scope,'mode':mode,'split':split,'comparison':right+'-'+left,'axis':axis,'left_n':len(a),'right_n':len(b),'matched_ids':len(ids),'scored_pairs':len(vals),'mean_delta':statistics.mean(vals) if vals else None,'ci95_low':lo,'ci95_high':hi})
-    write('paired_deltas.csv',output,['model','model_config_hash','judge_signature','scope','mode','split','comparison','axis','left_n','right_n','matched_ids','scored_pairs','mean_delta','ci95_low','ci95_high'])
+                output.append({'model':model,'model_config_hash':signature,'judge_signature':js,'scope':scope,'mode':mode,'split':split,'cohort':cohort,'comparison':right+'-'+left,'axis':axis,'left_n':len(a),'right_n':len(b),'matched_ids':len(ids),'scored_pairs':len(vals),'mean_delta':statistics.mean(vals) if vals else None,'ci95_low':lo,'ci95_high':hi})
+    write('paired_deltas.csv',output,['model','model_config_hash','judge_signature','scope','mode','split','cohort','comparison','axis','left_n','right_n','matched_ids','scored_pairs','mean_delta','ci95_low','ci95_high'])
     # Corpus-level diagnostic reference similarity, per condition and split.
     g=collections.defaultdict(dict)
     for j in jud:

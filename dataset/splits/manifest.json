@@ -1,0 +1,18 @@
+{
+  "smoke_12": {
+    "count": 12,
+    "sha256": "a4c754aba1462555f3e8f8e6a8f6006bb5d62ca88e5b3e6ec7ab8a5f06825a76"
+  },
+  "calibration_100": {
+    "count": 100,
+    "sha256": "3a23989465e200534e036ef66b308a91d31eec5d1c44d537d47c209c07f1708a"
+  },
+  "full": {
+    "count": 1699,
+    "sha256": "88dc9de78b083dfc43525d5c6b56500e563532de0be468385204b6e51af65a2d"
+  },
+  "test_1599": {
+    "count": 1599,
+    "sha256": "dc22953c57ff28c439ba6bb16ab000c19626b47a5a843390bd85169e185388ec"
+  }
+}

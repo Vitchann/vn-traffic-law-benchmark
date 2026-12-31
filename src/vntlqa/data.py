@@ -49,13 +49,28 @@ def load_data(root):
     if set(questions)!=set(meta) or not set(temporal)<=set(questions): raise ValueError('ID mismatch')
     for k,r in temporal.items():
         if r['review_status']=='approved': validate_temporal(r)
+    split_dir=d/'splits'
+    if split_dir.exists():
+        exported=load_json(split_dir/'manifest.json')
+        expected={'smoke_12':{k for k,r in meta.items() if r['in_smoke']=='1'},
+                  'calibration_100':{k for k,r in meta.items() if r['split'] in ('calibration_dev','calibration_validation')},
+                  'full':set(meta),'test_1599':{k for k,r in meta.items() if r['split']=='test'}}
+        for name,ids in expected.items():
+            path=split_dir/(name+'.csv')
+            if sha(path)!=exported[name]['sha256']: raise ValueError(f'Split file changed: {name}')
+            rows=unique(read_csv(path),'Mã')
+            if set(rows)!=ids or len(rows)!=exported[name]['count']: raise ValueError(f'Split ID mismatch: {name}')
+            for k,r in rows.items():
+                if r['split']!=meta[k]['split'] or r['Câu hỏi']!=questions[k]['Câu hỏi']: raise ValueError(f'Split text mismatch: {k}')
     return questions,meta,temporal,m
 def select(meta,temporal,cohort,experiment,shard_id=0,shard_count=1):
     if not 0<=shard_id<shard_count: raise ValueError('Bad shard')
-    if cohort not in ('smoke','calibration_dev','calibration_validation','test','temporal','temporal_smoke','temporal_calibration_dev','temporal_calibration_validation'): raise ValueError('Bad cohort')
+    if cohort not in ('smoke','calibration_dev','calibration_validation','calibration_100','full','test','temporal','temporal_smoke','temporal_calibration_dev','temporal_calibration_validation'): raise ValueError('Bad cohort')
     if experiment in ('E3','E4') and not cohort.startswith('temporal'): raise ValueError('E3/E4 require validated temporal cohort')
     def approved(k): return k in temporal and temporal[k]['review_status']=='approved'
     def matches(k,r):
+        if cohort=='full': return True
+        if cohort=='calibration_100': return r['split'] in ('calibration_dev','calibration_validation')
         if cohort=='smoke': return r['in_smoke']=='1'
         if cohort=='temporal_smoke': return r['in_smoke']=='1' and approved(k)
         if cohort in ('temporal_calibration_dev','temporal_calibration_validation'): return r['split']==cohort.removeprefix('temporal_') and approved(k)

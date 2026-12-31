@@ -53,8 +53,8 @@ def main():
     for r in pred.values(): bysig[r['signature']].append(r)
     for sig,ids in plans.items():
         results=bysig[sig]; seen={r['id'] for r in results}
-        coverage.append(dict(signature=sig,model=manifests[sig]['model_key'],experiment=manifests[sig]['experiment'],planned=len(ids),received=len(seen),success=sum(r['status']=='ok' for r in results),length_cap=sum(r.get('finish_reason')=='length' for r in results),missing=len(ids-seen),mean_seconds=mean([r['seconds'] for r in results if r['status']=='ok'])))
-    write_csv(output/'coverage.csv',coverage,['signature','model','experiment','planned','received','success','length_cap','missing','mean_seconds'])
+        coverage.append(dict(signature=sig,model=manifests[sig]['model_key'],experiment=manifests[sig]['experiment'],cohort=manifests[sig]['cohort'],planned=len(ids),received=len(seen),success=sum(r['status']=='ok' for r in results),length_cap=sum(r.get('finish_reason')=='length' for r in results),missing=len(ids-seen),mean_seconds=mean([r['seconds'] for r in results if r['status']=='ok'])))
+    write_csv(output/'coverage.csv',coverage,['signature','model','experiment','cohort','planned','received','success','length_cap','missing','mean_seconds'])
     write_csv(output/'judge_coverage.csv',[{'signature':s,'planned':len([x for x in judge_plans if x[0]==s]),'received':sum(r['signature']==s for r in judge.values()),'success':sum(r['signature']==s and r['status']=='ok' for r in judge.values())} for s in sorted({x[0] for x in judge_plans})],['signature','planned','received','success'])
     groups=collections.defaultdict(list)
     for r in judge.values():
@@ -62,12 +62,12 @@ def main():
         if r['status']=='ok': groups[key].append(r)
     scores=[]
     for (ps,js,split),rs in groups.items():
-        row=dict(pred_signature=ps,judge_signature=js,model=manifests[ps]['model_key'],experiment=manifests[ps]['experiment'],judge=manifests[js]['judge_key'],scope=manifests[js]['scope'],mode=manifests[js]['mode'],split=split,n=len(rs))
+        row=dict(pred_signature=ps,judge_signature=js,model=manifests[ps]['model_key'],experiment=manifests[ps]['experiment'],judge=manifests[js]['judge_key'],scope=manifests[js]['scope'],mode=manifests[js]['mode'],split=split,cohort=manifests[ps].get('cohort','legacy'),n=len(rs))
         for a in AXES:
             v=[r['scores'][a] for r in rs if r['scores'][a] is not None]; row[a+'_mean']=mean(v); row[a+'_n']=len(v)
         for s in ('aligned_reference','valid_alternative','wrong_version','unsupported','underdetermined','not_assessed'): row['time_'+s]=sum(r['scores']['temporal_status']==s for r in rs)
         scores.append(row)
-    scorefields=['pred_signature','judge_signature','model','experiment','judge','scope','mode','split','n']+[x for a in AXES for x in (a+'_mean',a+'_n')]+['time_'+s for s in ('aligned_reference','valid_alternative','wrong_version','unsupported','underdetermined','not_assessed')]
+    scorefields=['pred_signature','judge_signature','model','experiment','judge','scope','mode','split','cohort','n']+[x for a in AXES for x in (a+'_mean',a+'_n')]+['time_'+s for s in ('aligned_reference','valid_alternative','wrong_version','unsupported','underdetermined','not_assessed')]
     write_csv(output/'judge_scores.csv',scores,scorefields)
     subgroup=collections.defaultdict(list)
     for r in judge.values():

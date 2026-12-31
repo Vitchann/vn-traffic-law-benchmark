@@ -1,0 +1,109 @@
+﻿Mã,split,Câu hỏi
+TT1056,calibration_dev,Để nâng hạng giấy phép lái xe quân sự từ hạng C lên hạng D1 cần thời gian lái xe bao lâu?
+TT1078,calibration_dev,"Từ 1/1/2025, không bắt buộc xét nghiệm nồng độ cồn khi khám sức khỏe lái xe? Hồ sơ khám sức khỏe người lái xe bao gồm những gì?"
+TT1094,calibration_dev,"Từ ngày 01/01/2025, Chi phí khám sức khỏe cho người lái xe là bao nhiêu? Từ ngày 01/01/2025, hồ sơ khám sức khỏe người lái xe gồm những gì?"
+TT1127,calibration_validation,"Từ 01/01/2025, tiêu chuẩn của cán bộ CSGT làm nhiệm vụ điều tra, xác minh, giải quyết tai nạn giao thông là gì?"
+TT1135,calibration_validation,06 việc CSGT cần làm trước khi khám nghiệm hiện trường vụ tai nạn giao thông đường bộ từ 01/01/2025? Tiến hành khám nghiệm hiện trường vụ tai nạn giao thông đường bộ từ 01/01/2025?
+TT1148,calibration_dev,Biển số xe 38 ở đâu? Thời hạn cấp mới biển số xe định danh tối đa bao nhiêu ngày?
+TT1150,calibration_validation,Người điều khiển xe đạp điện tham gia giao thông đường bộ phải đủ bao nhiêu tuổi? Người điều khiển xe đạp điện đi dàn hàng ngang trên đường bị phạt bao nhiêu tiền?
+TT1164,calibration_validation,Ban hành Nghị định 156/2024 quy định về đấu giá biển số xe? Các bước thực hiện một cuộc đấu giá biển số xe từ 01/01/2025? Lựa chọn tổ chức hành nghề đấu giá tài sản từ 01/01/2025?
+TT1165,calibration_dev,Biển số xe 75 ở tỉnh nào? Việc cấp mới chứng nhận đăng ký xe và biển số xe cơ giới phải đáp ứng điều kiện gì?
+TT1168,calibration_dev,"Quy định về giải quyết hóa đơn khi đăng ký, cấp biển số xe từ 01/01/2025? 06 trường hợp đổi chứng nhận đăng ký xe, biển số xe là gì?"
+TT1185,calibration_validation,"Quy định về số tiền đặt trước, bước giá để đưa ra đấu giá biển số xe từ 01/01/2025 là bao nhiêu? Các bước thực hiện một cuộc đấu giá biển số xe như thế nào?"
+TT1215,calibration_validation,Năm 2025 lái xe ô tô chạy quá tốc độ trên 35 km/h bị trừ mấy điểm bằng lái?
+TT1220,calibration_dev,02 người không đội mũ bảo hiểm phạt bao nhiêu năm 2025? Cài quai mũ bảo hiểm như thế nào là đúng quy cách? Tiêu chuẩn mũ bảo hiểm được quy định như thế nào?
+TT1223,calibration_validation,Giao xe cho người không đủ điều kiện điều khiển xe ô tô phạt bao nhiêu 2025? Giao xe cho người không đủ điều kiện điều khiển xe máy phạt bao nhiêu 2025?
+TT1227,calibration_dev,Xe máy rẽ phải khi đang đèn đỏ có được không? Lỗi rẽ phải khi đèn đỏ xe máy năm 2025 bị xử phạt bao nhiêu? Xe máy rẽ phải khi đang đèn đỏ bị trừ bao nhiêu điểm giấy phép lái xe?
+TT1233,calibration_dev,Năm 2025 lái xe ô tô chạy quá tốc độ từ 05 km/h đến dưới 10 km/h bị trừ mấy điểm bằng lái?
+TT1263,calibration_validation,Xe máy leo lề phạt bao nhiêu năm 2025? Các hành vi mà người đi xe máy không được thực hiện? Có những giấy phép lái xe dành cho xe máy?
+TT1264,calibration_dev,1 người không đội mũ bảo hiểm phạt bao nhiêu 2025? Người lái xe máy phải đội mũ bảo hiểm như thế nào?
+TT1266,calibration_dev,"Lỗi che biển số xe máy phạt bao nhiêu 2026? Hồ sơ cấp mới chứng nhận đăng ký xe, biển số xe gồm những giấy tờ nào?"
+TT1274,calibration_dev,"Từ 1/1/2025, xe máy mới mua chưa có biển số đi trên đường bị phạt bao nhiêu tiền? Biển số xe được phân loại như thế nào?"
+TT1278,calibration_validation,Xe ô tô dừng đèn đỏ quá vạch sơn 2025 bị phạt bao nhiêu tiền? Xe máy dừng đèn đỏ quá vạch sơn 2025 phạt bao nhiêu tiền? Xe đạp dừng đèn đỏ quá vạch sơn 2025 phạt bao nhiêu tiền?
+TT1294,calibration_validation,"Lỗi chạy xe chậm 2025 bị phạt bao nhiêu theo Nghị định 168? Từ 2025, tốc độ tối đa của xe máy trong khu vực đông dân cư là bao nhiêu?"
+TT1332,calibration_dev,Thẩm quyền xử phạt của Chủ tịch xã theo Nghị định 168? Tổng hợp lỗi vi phạm giao thông đến ngày 01/01/2026 mới bị xử phạt theo Nghị định 168?
+TT1354,calibration_validation,Trẻ em ngồi trước xe máy có bị phạt không? Lỗi chở trẻ em từ 06 tuổi trở lên ngồi trước xe máy mà gây tai nạn giao thông phạt đến 14 triệu?
+TT1360,calibration_validation,"Năm 2025, lỗi không thắt dây an toàn phạt bao nhiêu? Người lái xe ô tô phải quan sát, giảm tốc độ hoặc dừng lại trong trường hợp nào?"
+TT1364,calibration_validation,Xe máy chở 3 người phạt bao nhiêu tiền năm 2025? Các hành vi mà người đi xe máy không được thực hiện? Độ tuổi được cấp giấy phép lái xe máy là bao nhiêu?
+TT1401,calibration_dev,"Có bắt buộc đổi bằng lái xe máy theo quy định mới Luật Trật tự, an toàn giao thông đường bộ không? Có những bằng lái xe máy nào? Không bằng lái xe máy 2025 bị phạt bao nhiêu tiền?"
+TT1410,calibration_validation,Có được thay đổi kích cỡ lốp xe máy không? Lỗi sai kích cỡ lốp xe máy phạt bao nhiêu theo Nghị định 168? Có những bằng lái xe máy nào?
+TT1421,calibration_dev,Xe ô tô chuyển hướng không giảm tốc độ năm 2025 bị phạt bao nhiêu? Người điều khiển xe ô tô khi chuyển hướng không giảm tốc độ có trừ điểm giấy phép lái xe không?
+TT1426,calibration_validation,Hình ảnh giấy phép lái xe mới do Bộ Công an cấp 2025? Không cấp lại giấy phép lái xe đối với các trường hợp nào?
+TT1442,calibration_dev,"Thông tư 13 2025 trúng đấu giá biển số xe gắn máy đăng ký, cấp biển số xe ở đâu? Thời hạn cấp mới biển số xe trúng đấu giá là bao lâu?"
+TT1477,calibration_validation,Luật mới về gương xe máy 2026? Xe máy lắp 1 gương bên trái có bị phạt không? Ô tô không gương chiếu hậu bị phạt bao nhiêu 2026?
+TT1482,calibration_validation,Biển số 94 tỉnh nào từ ngày 1/7/2025? Thời hạn cấp biển số xe định danh là bao lâu?
+TT151,calibration_dev,"Ô tô gây tai nạn rồi bỏ trốn bị xử lý thế nào? Theo tôi được biết qua tin tức hàng ngày mà tôi theo dõi, việc lái xe ô tô gây tai nạn rồi bỏ trốn hiện ngày đang càng gia tăng. Vậy xin hỏi những người lái xe này sau khi gây tai nạn đã bỏ trốn thì sẽ bị xử lý thế nào?"
+TT1517,calibration_dev,"Biển số xe An Giang là bao nhiêu sau sáp nhập tỉnh thành từ 1/7/2025? Trách nhiệm của chủ xe trong việc đăng ký, cấp biển số xe như thế nào?"
+TT1518,calibration_dev,"Biển số xe Bắc Ninh là bao nhiêu từ ngày 1/7/2025? Biển số xe nền màu xanh, chữ và số màu trắng cấp cho cơ quan nào?"
+TT1533,calibration_dev,Biển số xe Hưng Yên là bao nhiêu từ ngày 01/7/2025? Hồ sơ cấp mới chứng nhận biển số xe gồm những loại giấy tờ nào?
+TT1541,calibration_validation,"Biển số xe Phú Thọ là bao nhiêu sau sáp nhập tỉnh thành từ 1/7/2025? Biển số xe nền màu đỏ, chữ và số màu trắng cấp cho xe nào?"
+TT1588,calibration_dev,Thay đổi lịch cấm đường ngày 21/8/2025 tại Hà Nội phục vụ diễu binh 2/9 chi tiết ra sao? Biển số xe nào được đưa ra đấu giá? Đổi biển số xe cơ giới trong trường hợp nào?
+TT1605,calibration_validation,"Có bao nhiêu trường hợp người lái xe được phép vượt xe khác về bên phải? Từ ngày 01/01/2025, biển số xe được phân loại thế nào? Người lái xe ô tô không được dừng xe ở đâu?"
+TT1616,calibration_validation,"Khi tránh xe đi ngược chiều, các xe phải nhường đường như thế nào là đúng quy tắc giao thông?"
+TT1660,calibration_dev,"Người điều khiển phương tiện tham giao thông đường bộ gây ra tai nạn giao thông đường bộ, người liên quan đến vụ tai nạn giao thông đường bộ có trách nhiệm gì?"
+TT1675,calibration_dev,Xe đầu kéo có mức thu phí sử dụng đường bộ là bao nhiêu? Xe đầu kéo bị tịch thu biển số xe thì có phải chịu phí sử dụng đường bộ không?
+TT1676,calibration_dev,"Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15 quy định người điều khiển xe gắn máy phải có độ tuổi tối thiểu là bao nhiêu?"
+TT1689,calibration_dev,Quỹ giảm thiểu thiệt hại tai nạn giao thông đường bộ là gì? Xem thông tin hoạt động của Quỹ giảm thiểu thiệt hại tai nạn giao thông đường bộ ở đâu?
+TT1714,calibration_validation,Lỗi chở hàng cồng kềnh xe máy bị trừ bao nhiêu điểm giấy phép lái xe? Quy định về chiều rộng và chiều dài xếp hàng hóa trên phương tiện giao thông đường bộ như thế nào?
+TT1743,calibration_validation,Khái niệm người điều khiển giao thông đường bộ là gì? Hiệu lệnh của người điều khiển giao thông đường bộ có phải là báo hiệu đường bộ không?
+TT1765,calibration_validation,Bùn đất che biển số xe có bị xử phạt không? Trường hợp nào không bị xử phạt?
+TT191,calibration_validation,Tôi muốn biết quy định của pháp luật về việc xử lý vi phạm đối với người đi bộ cũng như mức phạt áp dụng cho người đi bộ khi tham gia giao thông?
+TT211,calibration_validation,Dân phòng có quyền dừng xe kiểm tra không? Trong một lần về quê mình thấy biển số lạ tổ dân phòng đã yêu cầu mình dừng xe kiểm tra giấy tờ và phạt mình vì lỗi không gương không biết như thế có đúng không?
+TT235,calibration_validation,Quy định của pháp luật về Phạm tội cản trở giao thông đường không trong trường hợp không có các tình tiết định khung hình phạt?
+TT240,calibration_dev,"Tôi có hộ khẩu tại Thanh Hóa, đã mua xe máy tại Hà Nội và cửa hàng bán xe đã xuất hóa đơn VAT cho tôi theo địa chỉ tại Thanh Hóa, hiện tôi chưa làm đăng ký xe nhưng tôi muốn bán xe luôn cho một người có hộ khẩu tại Hà Nội có được không? Và người mua xe có hộ khẩu Hà Nội có thể làm đăng ký biển số xe tại Hà Nội được không?"
+TT266,calibration_validation,"Anh trai tôi ngồi sau xe gắn máy bị xe ô tô Hyundai gây tai nạn làm thiệt mạng ngay bên lề đường bên phải phần đường của mình tại đoạn đường thuộc huyện X tỉnh Nghệ An. Công an điều tra đã xác định xe ô tô sai hoàn toàn và tạm giữ xe ô tô lại. Tuy nhiên, vụ việc chưa được thỏa thuận và cũng chưa được giải quyết nhưng tôi lên công an để hỏi thì được biết công an đã trả xe ô tô cho chủ sở hữu. Bên công an huyện X trả xe như vậy đã đúng chưa?"
+TT320,calibration_dev,"Sắp tới tôi đăng ký học lái xe ô tô hạng B1, cho tôi hỏi bằng lái xe B1 có thời hạn bao lâu và khi hết hạn tôi có cần phải thi lại không? Câu hỏi từ chị Mi (Vũng Tàu)"
+TT333,calibration_dev,Cho hỏi: Hành vi điều khiển xe máy không nhường đường cho xe đi trên đường ưu tiên thì bị xử phạt như thế nào? Câu hỏi của bạn Hoài Vy ở Bình Thuận.
+TT340,calibration_dev,Cho hỏi: Biển số xe định danh là gì? Cấp biển số xe theo mã định danh cá nhân là cấp như thế nào? Câu hỏi của anh Huy (Hà Nội)
+TT345,calibration_dev,"Cho tôi hỏi sắp tới những trường hợp nào sẽ bị thu hồi chứng nhận đăng ký, biển số xe?
+Mong được giải đáp!"
+TT347,calibration_validation,"Cho tôi hỏi thực hiện thu hồi đăng ký xe, biển số xe để đăng ký sang tên sắp tới thực hiện như thế nào?
+Mong được giải đáp!"
+TT357,calibration_validation,"Hồ sơ đăng ký, cấp biển số xe trúng đấu giá từ ngày 15/8/2023 bao gồm những giây tờ nào?- Câu hỏi của anh Nghĩa (Hà Nội)."
+TT386,calibration_dev,Cho tôi hỏi người ngồi trên xe ô tô không thắc dây an toàn thì bị phạt bao nhiêu? Câu hỏi từ anh Quân (TP.Hồ Chí Minh)
+TT412,calibration_validation,"Cho tôi hỏi nếu biển số xe định danh bị mất, hỏng thì tôi có thể xin đổi lại không?
+Mong được giải đáp thắc mắc!"
+TT432,calibration_validation,"Cho tôi hỏi người điều khiển xe ô tô, xe máy bị tước giấy phép lái xe trong trường hợp nào? Câu hỏi từ anh Lăng (Đồng Nai)"
+TT434,calibration_validation,Cho hỏi: Đăng ký cấp biển số định danh bao lâu có kết quả? Câu hỏi của anh Can (Bình Phước)
+TT442,calibration_validation,"Cho tôi hỏi, người điều khiển giao thông đường bộ ra hiệu lệnh hai tay hoặc một tay dang ngang để báo hiệu gì? Nhờ anh chị giải đáp."
+TT448,calibration_validation,"Cho tôi hỏi nếu tôi mất căn cước công dân có được dự thi giấy phép lái xe được không?
+Mong được giải đáp!"
+TT450,calibration_validation,"Cho tôi hỏi tôi muốn thi bằng lái xe ô tô thì tôi phải học trong bao lâu?
+Mong được giải đáp!"
+TT478,calibration_validation,"Tôi muốn hỏi các mức phạt đối với lỗi xe ô tô, xe máy chạy quá tốc độ hiện nay là bao nhiêu? Tốc độ tối đa được phép chạy trên đường cao tốc của xe ô tô, xe máy là bao nhiêu?- Câu hỏi của anh Pháp (Tp.HCM)."
+TT495,calibration_validation,Cho hỏi: Quan điểm CSGT không được đuổi theo người vi phạm giao thông có đúng không? Được xử phạt tại chỗ người điều khiển xe máy mà không cần lập biên bản không? Anh An (Long An)
+TT498,calibration_dev,"Cho tôi hỏi: Vượt xe như thế nào để đảm bảo an toàn giao thông? Để đảm bảo an toàn giao thông người điều khiển phương tiện phải dừng xe, đỗ xe như thế nào? - Câu hỏi của chị Nguyệt (Long An)."
+TT499,calibration_dev,Cho tôi hỏi thời gian làm việc tối đa của người lái xe ô tô là bao nhiêu giờ? Điều khiển xe quá thời gian quy định thì bị xử phạt như thế nào? Câu hỏi từ anh Chí (Lâm Đồng)
+TT502,calibration_dev,Tôi có một thắc mắc muốn được giải đáp: Cận bao nhiêu độ thì không được thi bằng lái xe hạng A1? Có bằng lái xe hạng A1 thì được lái những xe gì? Câu hỏi của chị Tài (Đà Lạt)
+TT511,calibration_dev,"Cho tôi hỏi: Bằng lái xe B2 hết hạn khi sát hạch lại có cần nộp giấy khám sức khỏe hay không?
+Câu hỏi từ anh Thanh - Gia Lai"
+TT518,calibration_validation,"Cho tôi hỏi theo quy định pháp luật năm 2024 thì khi tham gia giao thông, xe ô tô đi sai làn đường sẽ bị phạt hành chính bao nhiêu tiền?
+Mong được giải đáp!"
+TT522,calibration_dev,Cho tôi hỏi: Xe không có gương chiếu hậu bị phạt bao nhiêu? Gương chiếu hậu của xe máy có kích thước như thế nào? - Câu hỏi của anh Hiền (Long An).
+TT550,calibration_validation,"Cho tôi hỏi: Tôi tự đi xe về quê ăn tết, sau đó bị cảnh sát giao thông ra quyết định xử phạt, vậy tôi đến đâu để nộp tiền phạt? Mong được giải đáp"
+TT556,calibration_validation,Cho tôi hỏi có được cầm cavet xe ô tô không chính chủ không? Cầm đồ nhận cầm cavet xe ô tô không chính chủ mà không có giấy ủy quyền thì bị phạt bao nhiêu? Mong được giải đáp!
+TT564,calibration_dev,"Xin chào, tôi được thuê lái xe khách 45 chỗ chạy tuyến từ Sài Gòn - Phan Thiết ước chừng 180km, cho tôi hỏi nếu tôi lái xe chở thêm 9 người nữa thì mức phạt tiền chở quá số người cho phép là bao nhiêu? Chủ xe có bị phạt không?"
+TT61,calibration_dev,"Em hộ khẩu ở tỉnh Thanh Hóa, hiện tại em đang làm ăn sinh sống ở tỉnh Đồng Nai và đã đăng ký tạm trú. Em muốn đăng ký chính chủ chiếc xe em đang đi. Chiếc xe này do em nhờ một người ở Đồng Nai đứng tên hộ từ trước thì giờ em có được đăng ký biển số Đồng Nai được không? Thủ tục ra sao?"
+TT613,calibration_validation,Xe ba gác có phải là xe cơ giới không? Xe ba gác có cần đăng ký biển số không? Quy định về kích thước của gương chiếu hậu xe ba gác ra sao?
+TT614,calibration_validation,Xe mô tô đi vào đường có biển báo cấm thì bị xử phạt bao nhiêu tiền? Điều khiển xe mô tô vào đường có biển báo cấm thì có bị tạm giữ phương tiện hay không?
+TT621,calibration_dev,"Xe cứu thương có được đi ngược chiều hay không? Và người điều khiển xe máy, xe ô tô không nhường đường cho xe cứu thương đang làm nhiệm vụ bị xử phạt hành chính bao nhiêu tiền?"
+TT651,calibration_dev,Cho tôi hỏi: Có mấy hạng bằng lái xe? Cho mượn bằng lái xe sẽ bị thu hồi bằng lái từ ngày 01/6/2024 đúng không?- Câu hỏi của anh Hoàng Quyết (Tp.HCM).
+TT655,calibration_dev,"Cho tôi hỏi: Người đi xe ô tô khi dừng, đỗ xe mà không có tín hiệu báo có thể bị phạt bao nhiêu tiền, có bị tước bằng lái không?
+Câu hỏi của anh Phương đến từ Kiên Giang."
+TT733,calibration_dev,Các lỗi nào bị trừ điểm trong bài sát hạch dừng và khởi hành xe ngang dốc mới nhất năm 2024? Người nước ngoài có được học lái xe tại Việt Nam không?
+TT740,calibration_validation,Xe mô tô vượt đèn đỏ phạt bao nhiêu tiền năm 2024? Xe mô tô vượt đèn đỏ có bị tạm giữ xe không? Điều khiển xe mô tô vượt đèn đỏ gây tai nạn giao thông có bị đi tù không?
+TT742,calibration_validation,Điều kiện để được nộp phạt giao thông tại chỗ là gì? Các lỗi vi phạm giao thông được nộp phạt tại chỗ? Không ra quyết định xử phạt vi phạm hành chính trong trường hợp nào?
+TT757,calibration_validation,Đỗ xe ô tô che khuất biển báo hiệu đường bộ bị phạt bao nhiêu tiền? Xe ô tô gặp đèn giao thông chuyển sang màu vàng có được đi tiếp không?
+TT758,calibration_dev,Mắc các bệnh tật nào về mắt thì không được thi cấp bằng lái xe hạng A1? Người có bằng lái xe hạng A1 chạy được những loại xe gì? Phần thi lý thuyết cấp bằng lái xe A1 có bao nhiêu câu?
+TT832,calibration_validation,"06 trường hợp được đổi, cấp lại bằng lái xe theo Luật Trật tự an toàn giao thông đường bộ mới nhất 2024? Có bao nhiêu hạng bằng lái xe từ ngày 01/01/2025?"
+TT845,calibration_dev,"Bằng lái xe các hạng từ ngày 01/01/2025 được chạy xe gì? Độ tuổi của người lái xe, người điều khiển xe máy chuyên dùng là bao nhiêu?"
+TT855,calibration_dev,Bằng lái xe hạng D1E lái được xe gì từ ngày 01/01/2025? Bao nhiêu tuổi thì được thi bằng lái hạng xe D1E? Bằng lái xe hạng D1E có thời hạn bao nhiêu năm?
+TT868,calibration_validation,Quy định độ tuổi lái xe máy từ ngày 01/01/2025? Có mấy loại bằng lái xe máy từ ngày 01/01/2025? Lái xe máy tham gia giao thông phải mang theo giấy tờ gì?
+TT869,calibration_dev,"Từ 2025, người bỏ cọc sẽ không được đấu giá biển số xe trong vòng 01 năm đúng không? Tiền đặt trước để đấu giá biển số là bao nhiêu? Biển số xe trúng đấu giá được tặng cho không?"
+TT87,calibration_validation,Tôi đang bị án treo về tội vi phạm quy định về điều khiển phương tiện giao thông đường bộ. Trong lúc đang thi hành án treo thì tôi lại bị xử phạt vi phạm hành chính về hành vi điều khiển xe chạy quá tốc độ. Đang trong quá trình thi hành án treo mà bị xử phạt vi phạm hành chính thì có ảnh hưởng gì không?
+TT875,calibration_dev,"Từ ngày 01/01/2025, bằng lái xe hạng D lái được xe gì? Thời hạn bao lâu? Người lái xe bao nhiêu tuổi thì được cấp bằng lái xe hạng D?"
+TT879,calibration_validation,"Có giấy phép lái xe hạng A1 thì năm 2025 có được tiếp tục lái xe 160cc không? Từ ngày 01/01/2025, giấy phép lái xe hạng A1 điều khiển được xe gì?"
+TT913,calibration_dev,Trường hợp nào được quyền đổi biển số xe máy? Hồ sơ cấp đổi biển số xe máy gồm những giấy tờ gì? Biển số xe máy có kích thước là bao nhiêu?
+TT956,calibration_validation,"Chuyển nơi cư trú có cần đổi biển số xe không? Chủ xe có được giữ lại giấy chứng nhận đăng ký xe, biển số xe khi bán xe không?"
+TT958,calibration_dev,Mức phạt tiền tối đa đối với xử phạt vi phạm hành chính giao thông không lập biên bản là bao nhiêu?
+TT98,calibration_dev,"Mẹ tôi đang tham gia giao thông thì có ông cụ đi bộ sang đường. Lúc đó, trước mặt mẹ tôi có 2 thanh niên đi trước. Họ thấy ông cụ sang đường nhưng vẫn lách lên. Theo đà, mẹ tôi vẫn đi và không kịp phản ứng gây ra va chạm. Lúc đó không rõ mẹ tôi đi với tốc độ khoảng 20 đến 30km/h. Ngay lập tức mẹ tôi đưa ông cụ đi viện và gọi người lên trông ông ở viện, sau đó quay lại hiện trường. Lúc quay lại hiện trường thì thấy công an lập biên bản và lấy khai của người dân xung quanh. Ông cụ vào viện được một lúc, chụp chiếu thì có hiện tượng tụ máu ở não. Hiện tại ông đang phẫu thuật. Cho tôi hỏi, nếu trường hợp xấu nhất ông cụ qua đời thì mẹ tôi sẽ phải chịu những trách nhiệm gi và có bị truy tố không?"

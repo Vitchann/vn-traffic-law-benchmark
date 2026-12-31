@@ -63,3 +63,39 @@ with tempfile.TemporaryDirectory() as tmp:
         text=build_prompt(q[item['Mã']],item,e,load_json(ROOT/'configs'/'prompts.json'))
         assert item['reference_answer'] not in text; assert ('TEST EVIDENCE' in text)==(e=='E4')
 print('PASS: immutable dataset, partition, prompt isolation, temporal gate, mock inference/resume/judges/archive/merge. No GPU tests.')
+
+# V3: fixed exported cohorts, all 13 dedicated notebooks and no leakage.
+from vntlqa.model import completion_prompt
+from vntlqa.runtime import export_run
+import ast
+registry=load_json(ROOT/'configs'/'models.json')
+primary={k:v for k,v in registry.items() if v.get('panel')=='inference_13'}
+assert len(primary)==13 and len({v['hf_secret'] for v in primary.values()})==13
+assert set(select(m,t,'calibration_100','E1'))==dev|val
+assert set(select(m,t,'full','E2'))==dev|val|test
+assert len(select(m,t,'full','E1'))==1699
+for mode in ('smoke','calibration_100','test','full'):
+    parts=[set(select(m,t,mode,'E1',j,3)) for j in range(3)]
+    assert set.union(*parts)==set(select(m,t,mode,'E1'))
+    assert sum(map(len,parts))==len(set.union(*parts))
+for file in (ROOT/'notebooks').glob('*.ipynb'):
+    nb=load_json(file)
+    for cell in nb['cells']:
+        if cell['cell_type']=='code': ast.parse(''.join(cell['source']))
+assert len(list((ROOT/'notebooks').glob('*.ipynb')))==16
+for kind in ('pho','lawvina','qa_completion','base_completion','gguf_vistral'):
+    assert 'SAMPLE QUESTION' in completion_prompt(kind,'SAMPLE QUESTION')
+with tempfile.TemporaryDirectory() as tmp:
+    base=Path(tmp)
+    for key,spec in primary.items():
+        p=infer(ROOT,base,key,key,'E1','smoke',reasoning=spec['adapter']=='r1',
+                model_factory=Stub,resolve_revision=revision)
+        assert len(read_jsonl(p/'predictions.jsonl'))==12
+        summary=export_run(p)
+        assert summary['planned']==12 and summary['status_counts']['ok']==12
+        assert (p/'predictions.csv').is_file() and (p/'coverage.csv').is_file()
+        cfg=load_json(p/'manifest.json')['config']
+        assert cfg['quantization']==spec.get('quantization','nf4')
+        if spec['adapter']=='r1': assert cfg['max_new_tokens']==4096
+        elif 'max_new_tokens' in spec: assert cfg['max_new_tokens']==spec['max_new_tokens']
+print('PASS: 13 generator smoke TEST DOUBLE, fixed cohorts, shards, notebook compile, CSV export. No GPU execution.')

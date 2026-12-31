@@ -59,3 +59,22 @@ Nhật ký là bằng chứng tái lập thực nghiệm. Không điền số li
 | | | | | | | | |
 
 Các mẫu trống là để team điền, không phải là kết quả.
+
+## 2026-12-31 — Tách notebook theo model và hỗ trợ Colab nhiều tài khoản
+- Panel đã cập nhật thành 13 generator, 2 judge; checkpoint cũ không chọn được giữ registry optional.
+- Giữ nguyên byte/hash v3 final và metadata. Xuất 4 CSV cohort cố định, không tái phân tập.
+- Mỗi notebook có Secret riêng, RUN_MODE, experiment, owner, shard, revision, run tag; export CSV/JSONL/manifest/ZIP và coverage.
+- Base CPT: completion (512 token; context bảo thủ). LawVinaLlama 1.024 token và 2.048 context bảo thủ. PhoGPT tải BF16/FP16, legacy custom code. Vistral-Legal native Q4_K_M (GGUF / llama.cpp GPU). R1 dùng reasoning 4.096 token. Không coi các ngoại lệ là môi trường đồng nhất.
+- Kiểm tra model card: xác định repo 5 Legal/Base, GGUF filename và hash, Vietnam-Law-Llama3 không xác minh được tree/weights độc lập; có gate kiểm tra repository trước chạy, không tự fallback.
+- Kiểm thử CPU bằng test double: 13 x 12 dòng smoke giả lập trong thư mục tạm, 16 notebook compile, partition/shards, prompt isolation, temporal gate, checkpoint, judge, merge, export. Không phải inference thật. Chưa có GPU test, chưa có điểm benchmark.
+- Chủ động tách signature theo cohort để không trộn các mẫu lặp giữa smoke/calibration/full. Khi phân tích chỉ sử dụng run/cohort đã đăng ký và tập test độc lập.
+
+## 2026-12-31 — Tích hợp VNTLQA_workspace_v3_colab.zip vào repository
+
+- Tích hợp trên `main` từ commit `b996982`. Thay sáu notebook điều phối cũ bằng 13 notebook inference theo model và hai notebook judge, cập nhật notebook 00, registry, adapters, script xuất split/kết quả, merge, phân tích và tài liệu. Tái sử dụng các file cấu hình và module không thay đổi. Các file cũ được sao lưu ngoài repository. Không thay đổi `results/` hoặc phiếu rà soát temporal.
+- Dataset V3 Final trước và sau tích hợp đều có 1.699 ID duy nhất, SHA256 `5f554c46528c59cfdfe2209cbb30d1f09bad9204549de97abfc5254b17515d50`. Metadata và audit giữ nguyên, khớp `dataset/split_manifest.json`. Bốn CSV split có lần lượt 12, 100, 1.699 và 1.599 câu, đúng ID, nguyên văn câu hỏi và hash trong `dataset/splits/manifest.json`.
+- Phát hiện cấu hình `core.autocrlf` trên Windows có thể chuẩn hóa xuống dòng của các CSV split mới. Bổ sung `dataset/splits/*.csv -text` trong `.gitattributes` để giữ nguyên byte và checksum qua Git. Không có xung đột dữ liệu hay thay đổi chưa commit trước tích hợp.
+- Bundle Colab tại root giữ nguyên byte như bản ZIP cấp, SHA256 `c16971dee4293e60df4fd3adc58a7915be94b38ca4b962b121d5c8a3b4796d23`. Đã kiểm tra 26 thành phần trong bundle khớp workspace. Giữ quy tắc `.gitignore` cho ZIP sinh ra từ `scripts/prepare_colab_bundle.py`.
+- Kiểm thử CPU `scripts/test_pipeline.py` PASS: phân tập và prompt isolation, temporal gate, resume, merge, paired analysis, 156 prediction smoke mô phỏng trên 13 generator, 24 prediction E1/E2 và 48 judgment mô phỏng trong bài kiểm thử bổ sung. Compile 16/16 notebook; chạy setup/kiểm tra cohort trên bundle giải nén tạm, tái tạo notebook và bốn split, đối chiếu kết quả thành công. Hai lần chạy kiểm tra bổ sung bị gián đoạn do bộ lọc cell của công cụ kiểm tra và encoding console Windows, đã chỉnh cách kiểm tra và chạy lại thành công.
+- Không tải trọng số, không chạy model thật, không gọi API trả phí. Chưa có kết quả benchmark GPU. Các candidate checkpoint và adapter vẫn cần kiểm tra thực tế trong giai đoạn smoke Colab.
+- Xác minh bản checkout từ Git index trong thư mục tạm: dataset, metadata, audit, temporal và bốn CSV split giữ nguyên byte. Quét mẫu credential trên toàn bộ file staged và nội dung bundle không phát hiện token thực hay file môi trường; các tên Secret trong registry chỉ là định danh biến.

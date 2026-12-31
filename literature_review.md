@@ -22,7 +22,7 @@ Nghiên cứu đề xuất VNTLQA tập trung vào câu hỏi về giao thông �
 |---|---|---|---|
 | [1] VLegal-Bench (2025, preprint) | Benchmark có grounding theo văn bản luật; 10.450 mẫu, nhiều tác vụ từ hỏi đáp, RAG đến suy luận và tình huống; gắn với các mức nhận thức theo Bloom, có quy trình chuyên gia gán nhãn và kiểm tra chéo. | Cung cấp một khung đánh giá rộng trên luật tiếng Việt. Không sao chép điểm model nếu chưa đọc bảng thực nghiệm đúng phiên bản. | Xác định tác vụ và rubric trước khi chạy; dùng câu hỏi tình huống cụ thể, giữ provenance. Bộ nguồn của VNTLQA không đạt cùng cấp chuyên gia mặc nhiên. |
 | [2] VLQA (2025, preprint) | Xây dựng dữ liệu legal QA tiếng Việt có gán nhãn, đánh giá retrieval và QA. | Dữ liệu gán nhãn và đánh giá retrieval/QA là nền tảng thực nghiệm. | Định nghĩa riêng nhiệm vụ sinh câu trả lời và căn cứ. Không gọi E4 là retrieval: luật đầu vào được người chuẩn bị sẵn. |
-| [3] ViLegalLM (2026, Findings of ACL) | Tiền huấn luyện tiếp ViLegal-BERT 135M và ViLegalQwen base 1.5B/1.7B trên corpus luật 16GB. Tạo thêm TFQA, MCQA, NLI bằng sinh dữ liệu LLM và hard negative mining; đánh giá bốn nhóm downstream task trên mười benchmark. | Tác giả báo cáo kết quả tốt trong nhóm mô hình mở và lợi ích của continual pretraining từ base so với thích nghi từ instruction-tuned. | Cho thấy vai trò của thích nghi miền. VNTLQA đánh giá các checkpoint chat/instruct; không dùng trực tiếp base checkpoint rồi kết luận chất lượng chat. Có thể nghiên cứu fine-tune riêng trong tương lai. |
+| [3] ViLegalLM (2026, Findings of ACL) | Tiền huấn luyện tiếp ViLegal-BERT 135M và ViLegalQwen base 1.5B/1.7B trên corpus luật 16GB. Tạo thêm TFQA, MCQA, NLI bằng sinh dữ liệu LLM và hard negative mining; đánh giá bốn nhóm downstream task trên mười benchmark. | Tác giả báo cáo kết quả tốt trong nhóm mô hình mở và lợi ích của continual pretraining từ base so với thích nghi từ instruction-tuned. | Cho thấy vai trò của thích nghi miền. VNTLQA bổ sung hai checkpoint ViLegalQwen base thành nhánh riêng (completion, không ép chat). Không quy kết điểm của base là chất lượng instruction following. Có thể nghiên cứu fine-tune riêng sau này. |
 
 **Nguồn/code:** [1](https://arxiv.org/abs/2512.14554), [2](https://arxiv.org/abs/2507.19995), [3](https://aclanthology.org/2026.findings-acl.1801/) — [repository ViLegalLM](https://github.com/ntphuc149/ViLegalLM). Không tự suy ra rằng tất cả dataset của các bài là hỏi đáp giao thông, hoặc cùng một điều kiện test.
 
@@ -85,3 +85,13 @@ Việc đánh giá sử dụng rubric thứ bậc K/P/C/R để chấm nội dun
 [8] L. Zheng et al., “Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena,” *NeurIPS 2023, Datasets and Benchmarks*, 2023. [Bài báo](https://arxiv.org/abs/2306.05685).
 
 **Phạm vi đối chiếu tại đợt chuẩn bị workspace:** [1], [2], [4]–[8] kiểm tra abstract/trích đoạn nguồn công bố tương ứng; [3] đối chiếu trang ACL và trích đoạn PDF. Không ghi rằng đã đọc toàn văn tất cả 8 công trình ở đợt này; trước nộp bài cần đối chiếu full text, table, phiên bản và citation. Không gán Scopus quartile cho arXiv preprint. Các con số cụ thể trong bản nháp chỉ dùng thông tin đã đối chiếu. Lưu ý [7] có nhiều revision; dùng v3 công bố 16/11/2026.
+
+
+### Bổ sung panel model pháp luật Việt Nam (31/12/2026)
+
+- [LawVinaLlama](https://huggingface.co/NLP-SoICT/LawVinaLlama): model card trích dẫn *Optimizing Answer Generator in Vietnamese Legal Question Answering Systems Using Language Models*, DOI [10.1145/3732938](https://doi.org/10.1145/3732938); công bố dữ liệu gồm Q&A TVPL. Nguy cơ trùng VNTLQA cần audit.
+- [Vistral-Legal](https://huggingface.co/chillies/vistral-legal-chat-q4): card mô tả QLoRA trên [vn-legal-conversation](https://huggingface.co/datasets/chillies/vn-legal-conversation), phân phối GGUF Q4_K_M. Không xác nhận điểm benchmark của card vì có placeholder.
+- [Vietnam-Law-Llama3](https://huggingface.co/phamff/vietnam-law-llama3): card nói fine-tune Llama-3-8B-Instruct, thiếu chi tiết corpus/metrics; tree/weights chưa được xác minh độc lập.
+- [ViLegalQwen3-1.7B-Base](https://huggingface.co/ntphuc149/ViLegalQwen3-1.7B-Base), [ViLegalQwen2.5-1.5B-Base](https://huggingface.co/ntphuc149/ViLegalQwen2.5-1.5B-Base): continual pretraining [3], 16 GB corpus luật, context công bố 4.096/2.048; nhánh base completion riêng.
+
+Nguồn mới là model card và phần mô tả repo; chưa tải trọng số hoặc thực nghiệm GPU. Không xem chiến thắng của legal model là hiệu quả fine-tuning thuần túy nếu backbone, quantization, dữ liệu train hoặc token budget khác.
