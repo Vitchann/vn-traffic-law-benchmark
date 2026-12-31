@@ -1,0 +1,9 @@
+transformers==5.25.0
+accelerate>=1.10,<2
+bitsandbytes>=0.48,<1
+huggingface_hub>=1,<2
+sentencepiece>=0.2,<1
+protobuf>=5,<7
+kernels
+openai-harmony
+librosa>=0.10

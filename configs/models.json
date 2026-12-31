@@ -1,0 +1,14 @@
+{
+  "qwen3_4b": {"id":"Qwen/Qwen3-4B","family":"Qwen","group":"general","adapter":"qwen3","context":32768,"environment":"standard"},
+  "qwen3_8b": {"id":"Qwen/Qwen3-8B","family":"Qwen","group":"general","adapter":"qwen3","context":32768,"environment":"standard"},
+  "qwen25_7b": {"id":"Qwen/Qwen2.5-7B-Instruct","family":"Qwen","group":"general","adapter":"chat","context":32768,"environment":"standard"},
+  "gemma3_4b": {"id":"google/gemma-3-4b-it","family":"Gemma","group":"general","adapter":"gemma3","context":32768,"environment":"standard"},
+  "gemma4_12b": {"id":"google/gemma-4-12B-it","family":"Gemma","group":"general","adapter":"gemma4","context":32768,"environment":"modern"},
+  "phogpt_4b": {"id":"vinai/PhoGPT-4B-Chat","family":"PhoGPT","group":"Vietnamese","adapter":"pho","context":8192,"environment":"standard","trust_remote_code":true},
+  "vistral_7b": {"id":"Viet-Mistral/Vistral-7B-Chat","family":"Mistral","group":"Vietnamese","adapter":"chat","context":8192,"environment":"standard"},
+  "sailor2_8b": {"id":"sail/Sailor2-8B-Chat","family":"Qwen-derived","group":"Southeast Asian","adapter":"chat","context":32768,"environment":"standard"},
+  "qwen3_14b": {"id":"Qwen/Qwen3-14B","family":"Qwen","group":"optional_reasoning_pair","adapter":"qwen3","context":32768,"environment":"standard"},
+  "deepseek_r1_14b": {"id":"deepseek-ai/DeepSeek-R1-Distill-Qwen-14B","family":"Qwen-derived","group":"optional_reasoning","adapter":"r1","context":32768,"environment":"standard"},
+  "gpt_oss_20b": {"id":"openai/gpt-oss-20b","family":"GPT-OSS","group":"judge","adapter":"harmony","context":32768,"environment":"modern","quantization":"native"},
+  "aya_32b": {"id":"CohereLabs/aya-expanse-32b","family":"Cohere","group":"judge","adapter":"chat","context":8192,"environment":"standard"}
+}

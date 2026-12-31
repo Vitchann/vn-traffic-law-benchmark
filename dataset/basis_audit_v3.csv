@@ -1,0 +1,1761 @@
+﻿Mã,Đợt xử lý,Trạng thái,Số căn cứ nguyên văn corpus,Số căn cứ có trích đoạn đã đối chiếu,Số căn cứ chỉ có link (đợt v3),Ghi chú phát hiện tự động
+TT16,v2,extracted_no_detected_issue,1,0,,
+TT17,v3,verified_excerpt_partial,0,1,0,15/1999/QH10 206: source_matched_user_excerpt
+TT18,v2,partial_or_needs_review,3,0,,document_without_article
+TT20,v2,extracted_no_detected_issue,1,0,,
+TT21,v2,partial_or_needs_review,1,0,,missing_document_or_article
+TT22,v2,partial_or_needs_review,3,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT23,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article
+TT24,v3,verified_excerpt_partial,0,2,0,33/2005/QH11 262: source_matched_user_excerpt | 33/2005/QH11 614: source_matched_user_excerpt
+TT25,v3,verified_excerpt_partial,0,1,2,15/1999/QH10 257: source_matched_user_excerpt | 15/1999/QH10 143: source_identified_no_full_text | 15/1999/QH10 245: source_identified_no_full_text
+TT26,v2,partial_or_needs_review,1,0,,unlinked_article; missing_document_or_article; document_without_article; web_document_link_only
+TT27,v2,partial_or_needs_review,1,0,,ambiguous_version; web_document_link_only; missing_document_or_article; ambiguous_document
+TT28,v3,verified_excerpt_partial,0,2,0,33/2005/QH11 623: source_matched_user_excerpt | 33/2005/QH11 605: source_matched_user_excerpt
+TT29,v3,verified_excerpt_partial,0,1,0,15/1999/QH10 202: source_matched_user_excerpt
+TT30,v3,verified_excerpt_partial,0,1,0,35/2009/QH12 26: source_matched_user_excerpt
+TT31,v3,verified_excerpt_partial,0,3,1,15/1999/QH10 2: source_matched_user_excerpt | 33/2005/QH11 281: source_identified_no_full_text | 33/2005/QH11 374: source_matched_user_excerpt | 33/2005/QH11 606: source_matched_user_excerpt
+TT32,v2,partial_or_needs_review,1,0,,missing_document_or_article
+TT33,v3,verified_excerpt_partial,0,3,4,33/2005/QH11 623: source_matched_user_excerpt | 33/2005/QH11 610: source_matched_user_excerpt | 33/2005/QH11 612: source_matched_user_excerpt | 24/2004/QH11 159: source_identified_no_full_text | 24/2004/QH11 25: source_identified_no_full_text | 24/2004/QH11 33: source_identified_no_full_text | 24/2004/QH11 35: source_identified_no_full_text
+TT34,v3,verified_excerpt_partial,0,1,1,15/1999/QH10 202: source_matched_user_excerpt | 19/2003/QH11 105: source_identified_no_full_text
+TT35,v3,verified_excerpt_partial,0,1,0,33/2005/QH11 604: source_matched_user_excerpt
+TT36,v3,verified_excerpt_partial,0,2,0,26/2008/QH12 51: source_matched_user_excerpt | 26/2008/QH12 30: source_matched_user_excerpt
+TT37,v3,verified_excerpt_partial,0,1,1,15/1999/QH10 202: source_matched_user_excerpt | 18/2007/QĐ-BCA 10: source_identified_no_full_text
+TT38,v2,partial_or_needs_review,2,0,,missing_document_or_article; web_document_link_only
+TT39,v3,verified_excerpt_partial,0,3,0,33/2005/QH11 609: source_matched_user_excerpt | 33/2005/QH11 610: source_matched_user_excerpt | 33/2005/QH11 611: source_matched_user_excerpt
+TT40,v2,partial_or_needs_review,2,0,,weak_document_association
+TT41,v2,partial_or_needs_review,1,0,,missing_document_or_article; inferred_article; document_without_article
+TT42,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article; document_without_article
+TT43,v3,source_identified_text_missing,0,0,1,15/1999/QH10 61: source_identified_no_full_text
+TT44,v3,verified_excerpt_partial,0,3,0,26/2008/QH12 44: source_matched_user_excerpt | 58/2009/NĐ-CP 6: source_matched_user_excerpt | 14/2010/TTLT-BTP-TANDTC-VKSNDTC 6: source_matched_user_excerpt
+TT45,v3,source_identified_text_missing,0,0,1,91/2001/NĐ-CP Văn bản: source_identified_no_full_text
+TT46,v3,verified_excerpt_partial,0,2,1,19/2003/QH11 51: source_matched_user_excerpt | 15/1999/QH10 308: source_identified_no_full_text | 15/1999/QH10 202: source_matched_user_excerpt
+TT48,v3,source_identified_text_missing,0,0,4,82/2006/QH11 56: source_identified_no_full_text | 82/2006/QH11 57: source_identified_no_full_text | 33/2005/QH11 581: source_identified_no_full_text | 33/2005/QH11 185: source_identified_no_full_text
+TT49,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article; document_without_article
+TT50,v3,source_identified_text_missing,0,0,2,33/2005/QH11 318: source_identified_no_full_text | 33/2005/QH11 326-340: source_identified_no_full_text
+TT51,v2,partial_or_needs_review,2,0,,weak_document_association; document_without_article
+TT52,v2,extracted_no_detected_issue,7,0,,
+TT53,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article; inferred_article
+TT54,v2,extracted_no_detected_issue,1,0,,
+TT55,v3,source_identified_text_missing,0,0,2,33/2005/QH11 164: source_identified_no_full_text | 36/2010/TT-BCA Văn bản: source_identified_no_full_text
+TT56,v2,partial_or_needs_review,3,0,,inferred_article
+TT57,v2,partial_or_needs_review,3,0,,unlinked_article; whole_article_fallback; document_without_article
+TT58,v2,partial_or_needs_review,2,0,,inferred_article
+TT59,v2,partial_or_needs_review,4,0,,ambiguous_version; unlinked_article; whole_article_fallback; ambiguous_document; document_without_article; inferred_article
+TT60,v2,extracted_no_detected_issue,1,0,,
+TT61,v2,partial_or_needs_review,3,0,,whole_article_fallback; inferred_article
+TT62,v2,partial_or_needs_review,3,0,,inferred_article
+TT63,v2,partial_or_needs_review,4,0,,unlinked_article; whole_article_fallback; document_without_article; inferred_article
+TT64,v2,extracted_no_detected_issue,1,0,,
+TT65,v2,partial_or_needs_review,3,0,,ambiguous_version; unlinked_article; whole_article_fallback; ambiguous_document; document_without_article
+TT66,v2,partial_or_needs_review,1,0,,unlinked_article; ambiguous_document; document_without_article
+TT67,v2,partial_or_needs_review,4,0,,ambiguous_version; unlinked_article; whole_article_fallback; ambiguous_document; inferred_article
+TT68,v2,partial_or_needs_review,4,0,,whole_article_fallback; document_without_article; inferred_article
+TT69,v3,verified_excerpt_partial,0,1,0,15/1999/QH10 202: source_matched_user_excerpt
+TT70,v2,partial_or_needs_review,4,0,,unlinked_article; inferred_article; document_without_article
+TT71,v3,source_identified_text_missing,0,0,3,65/2012/TT-BCA Văn bản: source_identified_no_full_text | 45/2012/TT-BCA Văn bản: source_identified_no_full_text | 27/2010/NĐ-CP Văn bản: source_identified_no_full_text
+TT72,v2,partial_or_needs_review,2,0,,inferred_article; document_without_article
+TT73,v2,partial_or_needs_review,1,0,,ambiguous_version; web_document_link_only; missing_document_or_article; ambiguous_document; document_without_article
+TT74,v2,partial_or_needs_review,1,0,,ambiguous_version; ambiguous_document
+TT75,v3,verified_excerpt_partial,0,1,0,33/2005/QH11 604: source_matched_user_excerpt
+TT76,v2,partial_or_needs_review,1,0,,ambiguous_version; unlinked_article; ambiguous_document; document_without_article; web_document_link_only
+TT77,v2,partial_or_needs_review,1,0,,ambiguous_version; web_document_link_only; missing_document_or_article; ambiguous_document; document_without_article
+TT78,v2,partial_or_needs_review,2,0,,ambiguous_version; unlinked_article; web_document_link_only; missing_document_or_article; ambiguous_document; document_without_article
+TT79,v3,source_identified_text_missing,0,0,2,173/2013/NĐ-CP 21: source_identified_no_full_text | 173/2013/NĐ-CP 6: source_identified_no_full_text
+TT80,v2,extracted_no_detected_issue,3,0,,
+TT81,v3,verified_excerpt_partial,0,2,1,15/1999/QH10 202: source_matched_user_excerpt | 33/2005/QH11 609: source_matched_user_excerpt | 03/2006/NQ-HĐTP Phần II mục 1: source_identified_no_full_text
+TT82,v2,extracted_no_detected_issue,1,0,,
+TT83,v3,verified_excerpt_partial,0,2,2,15/1999/QH10 202: source_matched_user_excerpt | 19/2003/QH11 105: source_matched_user_excerpt | 03/2006/NQ-HĐTP Phần II mục 2: source_identified_no_full_text | 33/2005/QH11 Văn bản: source_identified_no_full_text
+TT84,v3,verified_excerpt_partial,0,3,1,15/1999/QH10 12: source_matched_user_excerpt | 15/1999/QH10 202: source_matched_user_excerpt | 15/1999/QH10 8: source_identified_no_full_text | 15/1999/QH10 205: source_matched_user_excerpt
+TT85,v3,verified_excerpt_partial,0,2,2,81/2013/NĐ-CP 10: source_matched_user_excerpt | 15/2012/QH13 56: source_identified_no_full_text | 15/2012/QH13 78: source_identified_no_full_text | 153/2013/TT-BTC 3: source_matched_user_excerpt
+TT86,v3,source_identified_text_missing,0,0,1,11/2012/NĐ-CP 1: source_identified_no_full_text
+TT87,v3,verified_excerpt_partial,0,1,1,15/1999/QH10 60: source_matched_user_excerpt | 15/1999/QH10 51: source_identified_no_full_text
+TT88,v2,partial_or_needs_review,1,0,,ambiguous_version; ambiguous_document
+TT89,v3,source_identified_text_missing,0,0,1,26/2008/QH12 30: source_identified_no_full_text
+TT90,v3,source_identified_text_missing,0,0,1,167/2013/NĐ-CP 5: source_identified_no_full_text
+TT91,v2,partial_or_needs_review,1,0,,ambiguous_version; ambiguous_document
+TT92,v2,extracted_no_detected_issue,1,0,,
+TT93,v3,some_corpus_text,1,3,2,15/1999/QH10 202: source_matched_user_excerpt | 15/1999/QH10 203: source_matched_user_excerpt | 23/2008/QH12 35: corpus_full_text | 33/2005/QH11 604: source_matched_user_excerpt | 33/2005/QH11 610: source_identified_no_full_text | 171/2013/NĐ-CP Văn bản: source_identified_no_full_text
+TT94,v3,verified_excerpt_partial,0,2,0,15/1999/QH10 202: source_matched_user_excerpt | 33/2005/QH11 617: source_matched_user_excerpt
+TT95,v3,verified_excerpt_partial,0,1,0,26/2008/QH12 106: source_matched_user_excerpt
+TT96,v2,extracted_no_detected_issue,3,0,,
+TT97,v2,extracted_no_detected_issue,1,0,,
+TT98,v3,verified_excerpt_partial,0,3,2,15/1999/QH10 202: source_matched_user_excerpt | 91/2015/QH13 584: source_identified_no_full_text | 91/2015/QH13 590: source_matched_user_excerpt | 91/2015/QH13 591: source_matched_user_excerpt | 02/2003/NQ-HĐTP Văn bản: source_identified_no_full_text
+TT99,v3,source_identified_text_missing,0,0,2,33/2005/QH11 Văn bản: source_identified_no_full_text | 15/2014/TT-BCA Văn bản: source_identified_no_full_text
+TT100,v3,source_identified_text_missing,0,0,2,33/2005/QH11 676: source_identified_no_full_text | 33/2005/QH11 40: source_identified_no_full_text
+TT105,v2,partial_or_needs_review,1,0,,ambiguous_version; web_document_link_only; missing_document_or_article; ambiguous_document; document_without_article
+TT107,v3,source_identified_text_missing,0,0,2,171/2013/NĐ-CP 21: source_identified_no_full_text | 171/2013/NĐ-CP 75: source_identified_no_full_text
+TT108,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT109,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT111,v3,source_identified_text_missing,0,0,1,58/2015/TT-BGTVT Văn bản: source_identified_no_full_text
+TT112,v2,partial_or_needs_review,2,0,,unlinked_article; ambiguous_version; ambiguous_document
+TT113,v3,verified_excerpt_partial,0,2,0,19/2003/QH11 107: source_matched_user_excerpt | 101/2015/QH13 157: source_matched_user_excerpt
+TT114,v3,all_listed_refs_corpus_text,1,0,0,23/2008/QH12 35: corpus_full_text
+TT115,v3,verified_excerpt_partial,0,1,0,15/2012/QH13 5: source_matched_user_excerpt
+TT116,v3,source_identified_text_missing,0,0,2,03/2006/NQ-HĐTP Phần II mục 1: source_identified_no_full_text | 33/2005/QH11 Văn bản: source_identified_no_full_text
+TT118,v3,source_identified_text_missing,0,0,4,15/1999/QH10 202: source_identified_no_full_text | 15/1999/QH10 203: source_identified_no_full_text | 15/1999/QH10 204: source_identified_no_full_text | 15/1999/QH10 205: source_identified_no_full_text
+TT120,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT121,v3,verified_excerpt_partial,0,2,1,15/1999/QH10 204: source_matched_user_excerpt | 15/1999/QH10 205: source_matched_user_excerpt | 02/2001/TTLT-TANDTC-VKSNDTC-BCA-BTP Văn bản: source_identified_no_full_text
+TT122,v3,verified_excerpt_partial,0,1,0,58/2015/TT-BGTVT 48: source_matched_user_excerpt
+TT123,v3,verified_excerpt_partial,0,1,0,58/2015/TT-BGTVT 48: source_matched_user_excerpt
+TT124,v3,source_identified_text_missing,0,0,1,15/1999/QH10 Chương XIX: source_identified_no_full_text
+TT125,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT127,v3,verified_excerpt_partial,0,1,0,15/1999/QH10 202: source_matched_user_excerpt
+TT129,v2,extracted_no_detected_issue,1,0,,
+TT130,v3,source_identified_text_missing,0,0,4,33/2005/QH11 604: source_identified_no_full_text | 33/2005/QH11 605: source_identified_no_full_text | 33/2005/QH11 606: source_identified_no_full_text | 33/2005/QH11 610: source_identified_no_full_text
+TT131,v3,source_identified_text_missing,0,0,2,15/1999/QH10 57: source_identified_no_full_text | 01/2007/NQ-HĐTP Văn bản: source_identified_no_full_text
+TT132,v3,source_identified_text_missing,0,0,1,100/2008/TTLT-BTC-BGTVT-BCA-BTP-NHNNVN Mục I.2: source_identified_no_full_text
+TT134,v3,source_identified_text_missing,0,0,1,58/2015/TT 49: source_identified_no_full_text
+TT135,v3,source_identified_text_missing,0,0,1,58/2015/TT-BGTVT 49: source_identified_no_full_text
+TT136,v3,source_identified_text_missing,0,0,1,58/2015/TT-BGTVT 49: source_identified_no_full_text
+TT138,v3,source_identified_text_missing,0,0,2,15/1999/QH10 63: source_identified_no_full_text | 15/1999/QH10 64: source_identified_no_full_text
+TT139,v3,verified_excerpt_partial,0,1,1,15/1999/QH10 202: source_matched_user_excerpt | 02/2003/NQ-HĐTP Mục I.4: source_identified_no_full_text
+TT140,v3,verified_excerpt_partial,0,3,2,15/1999/QH10 15: source_matched_user_excerpt | 15/1999/QH10 96: source_matched_user_excerpt | 15/1999/QH10 104: source_identified_no_full_text | 167/2013/NĐ-CP 5: source_identified_no_full_text | 33/2005/QH11 610: source_matched_user_excerpt
+TT141,v3,verified_excerpt_partial,0,1,0,15/1999/QH10 202: source_matched_user_excerpt
+TT143,v3,verified_excerpt_partial,0,4,0,15/2012/QH13 58: source_matched_user_excerpt | 15/2012/QH13 56: source_matched_user_excerpt | 15/2012/QH13 15: source_matched_user_excerpt | 15/2012/QH13 73: source_matched_user_excerpt
+TT144,v2,partial_or_needs_review,1,0,,document_without_article
+TT145,v2,extracted_no_detected_issue,1,0,,
+TT147,v2,extracted_no_detected_issue,5,0,,
+TT150,v3,source_identified_text_missing,0,0,1,15/1999/QH10 61: source_identified_no_full_text
+TT151,v3,verified_excerpt_partial,0,1,3,15/1999/QH10 202: source_matched_user_excerpt | 19/2003/QH11 174: source_identified_no_full_text | 19/2003/QH11 76: source_identified_no_full_text | 02/2003/NQ-HĐTP Mục I.4: source_identified_no_full_text
+TT156,v3,source_identified_text_missing,0,0,1,15/1999/QH10 219: source_identified_no_full_text
+TT158,v3,source_identified_text_missing,0,0,1,2/2001/TTLT-TANDTC-VKSNDTC-BCA-BTP 219: source_identified_no_full_text
+TT159,v3,source_identified_text_missing,0,0,1,2/2001/TTLT-TANDTC-VKSNDTC-BCA-BTP 219: source_identified_no_full_text
+TT163,v3,all_listed_refs_corpus_text,3,0,0,15/2014/TT-BCA 9: corpus_full_text | 15/2014/TT-BCA 3: corpus_full_text | 15/2014/TT-BCA 7: corpus_full_text
+TT164,v3,verified_excerpt_partial,0,2,1,15/1999/QH10 133: source_matched_user_excerpt | 15/1999/QH10 135: source_matched_user_excerpt | 33/2005/QH11 122: source_identified_no_full_text
+TT165,v2,extracted_no_detected_issue,2,0,,
+TT167,v3,source_identified_text_missing,0,0,1,58/2015/TT-BGTVT 10: source_identified_no_full_text
+TT168,v3,source_identified_text_missing,0,0,3,44/2002/PL-UBTVQH10 55: source_identified_no_full_text | 44/2002/PL-UBTVQH10 56: source_identified_no_full_text | 100/2008/TTLT-BTC-BGTVT-BCA-BTP-NHNNVN Mục II.1: source_identified_no_full_text
+TT169,v2,extracted_no_detected_issue,1,0,,
+TT170,v3,verified_excerpt_partial,0,1,0,15/1999/QH10 219: source_matched_user_excerpt
+TT171,v3,verified_excerpt_partial,0,1,0,15/1999/QH10 205: source_matched_user_excerpt
+TT172,v3,verified_excerpt_partial,0,1,1,15/1999/QH10 202: source_matched_user_excerpt | 15/1999/QH10 48: source_identified_no_full_text
+TT174,v3,verified_excerpt_partial,0,1,0,15/1999/QH10 202: source_matched_user_excerpt
+TT176,v3,source_identified_text_missing,0,0,2,15/1999/QH10 143: source_identified_no_full_text | 15/1999/QH10 123: source_identified_no_full_text
+TT179,v3,source_identified_text_missing,0,0,1,34/2010/NĐ-CP Văn bản: source_identified_no_full_text
+TT180,v3,verified_excerpt_partial,0,2,0,15/1999/QH10 202: source_matched_user_excerpt | 19/2003/QH11 105: source_matched_user_excerpt
+TT181,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article; inferred_article
+TT182,v3,source_identified_text_missing,0,0,1,15/2012/QH13 23: source_identified_no_full_text
+TT183,v3,all_listed_refs_corpus_text,1,0,0,23/2008/QH12 6: corpus_full_text
+TT184,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT185,v3,source_identified_text_missing,0,0,1,15/2012/QH13 23: source_identified_no_full_text
+TT186,v2,partial_or_needs_review,1,0,,document_without_article
+TT187,v3,source_identified_text_missing,0,0,1,171/2013/NĐ-CP 7: source_identified_no_full_text
+TT188,v2,partial_or_needs_review,2,0,,inferred_article
+TT189,v3,source_identified_text_missing,0,0,1,171/2013/NĐ-CP 5: source_identified_no_full_text
+TT190,v2,partial_or_needs_review,4,0,,ambiguous_document
+TT191,v2,partial_or_needs_review,1,0,,unlinked_article; document_without_article
+TT192,v3,verified_excerpt_partial,0,1,2,171/2013/NĐ-CP 6: source_identified_no_full_text | 171/2013/NĐ-CP 8: source_identified_no_full_text | 15/2012/QH13 15: source_matched_user_excerpt
+TT193,v3,source_identified_text_missing,0,0,1,171/2013/NĐ-CP 5: source_identified_no_full_text
+TT194,v3,source_identified_text_missing,0,0,1,171/2013/NĐ-CP 5: source_identified_no_full_text
+TT195,v3,all_listed_refs_corpus_text,1,0,0,23/2008/QH12 6: corpus_full_text
+TT196,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT197,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT198,v3,some_corpus_text,1,0,1,32/2007/NQ-CP Mục 6: corpus_full_text | 15/1999/QH10 257: source_identified_no_full_text
+TT199,v3,source_identified_text_missing,0,0,4,15/1999/QH10 245: source_identified_no_full_text | 15/1999/QH10 203: source_identified_no_full_text | 15/1999/QH10 257: source_identified_no_full_text | 15/1999/QH10 143: source_identified_no_full_text
+TT200,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT201,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT203,v3,source_identified_text_missing,0,0,3,15/1999/QH10 220: source_identified_no_full_text | 15/1999/QH10 60: source_identified_no_full_text | 02/2001/TTLT-TANDTC-VKSNDTC-BCA-BTP Văn bản: source_identified_no_full_text
+TT208,v3,source_identified_text_missing,0,0,1,15/1999/QH10 202: source_identified_no_full_text
+TT209,v3,source_identified_text_missing,0,0,2,15/1999/QH10 202: source_identified_no_full_text | 02/2003/NQ-HĐTP Mục I.4: source_identified_no_full_text
+TT210,v2,partial_or_needs_review,1,0,,document_without_article
+TT211,v2,partial_or_needs_review,1,0,,document_without_article; web_document_link_only; inferred_article
+TT212,v3,source_identified_text_missing,0,0,1,2/2001/TTLT-TANDTC-VKSNDTC-BCA-BTP 220: source_identified_no_full_text
+TT213,v3,source_identified_text_missing,0,0,2,15/1999/QH10 220: source_identified_no_full_text | 02/2001/TTLT-TANDTC-VKSNDTC-BCA-BTP Văn bản: source_identified_no_full_text
+TT214,v3,source_identified_text_missing,0,0,1,27/2010/NĐ-CP Văn bản: source_identified_no_full_text
+TT215,v3,verified_excerpt_partial,0,1,3,24/2004/QH11 35: source_identified_no_full_text | 24/2004/QH11 36: source_identified_no_full_text | 121/2003/KHXX Công văn: source_identified_no_full_text | 19/2003/QH11 28: source_matched_user_excerpt
+TT216,v3,verified_excerpt_partial,0,2,0,15/1999/QH10 202: source_matched_user_excerpt | 33/2005/QH11 617: source_matched_user_excerpt
+TT218,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT219,v3,verified_excerpt_partial,0,2,3,19/2003/QH11 20: source_identified_no_full_text | 19/2003/QH11 273: source_matched_user_excerpt | 19/2003/QH11 274: source_identified_no_full_text | 19/2003/QH11 275: source_identified_no_full_text | 19/2003/QH11 278: source_matched_user_excerpt
+TT220,v3,verified_excerpt_partial,0,1,2,171/2013/NĐ-CP 5: source_identified_no_full_text | 171/2013/NĐ-CP 6: source_matched_user_excerpt | 171/2013/NĐ-CP 7: source_identified_no_full_text
+TT222,v3,source_identified_text_missing,0,0,4,19/2003/QH11 261: source_identified_no_full_text | 15/1999/QH10 61: source_identified_no_full_text | 01/2007/NQ-HĐTP Văn bản: source_identified_no_full_text | 02/2007/NQ-HĐTP Văn bản: source_identified_no_full_text
+TT223,v3,source_identified_text_missing,0,0,1,171/2013/NĐ-CP 23: source_identified_no_full_text
+TT224,v3,verified_excerpt_partial,0,1,2,171/2013/NĐ-CP 17: source_identified_no_full_text | 171/2013/NĐ-CP 6: source_matched_user_excerpt | 171/2013/NĐ-CP 21: source_identified_no_full_text
+TT225,v2,partial_or_needs_review,1,0,,inferred_article
+TT226,v3,verified_excerpt_partial,0,1,0,158/2013/NĐ-CP 51: source_matched_user_excerpt
+TT227,v3,verified_excerpt_partial,0,1,1,15/1999/QH10 202: source_matched_user_excerpt | 02/2003/NQ-HĐTP Mục I.4.1: source_identified_no_full_text
+TT229,v2,extracted_no_detected_issue,1,0,,
+TT230,v3,verified_excerpt_partial,0,1,1,15/1999/QH10 202: source_matched_user_excerpt | 02/2003/NQ-HĐTP Mục I.4: source_identified_no_full_text
+TT231,v3,source_identified_text_missing,0,0,1,171/2013/NĐ-CP Văn bản: source_identified_no_full_text
+TT232,v3,verified_excerpt_partial,0,1,0,15/1999/QH10 250: source_matched_user_excerpt
+TT234,v3,source_identified_text_missing,0,0,2,58/2015/TT-BGTVT 49: source_identified_no_full_text | 58/2015/TT-BGTVT 57: source_identified_no_full_text
+TT235,v3,verified_excerpt_partial,0,1,0,15/1999/QH10 217: source_matched_user_excerpt
+TT237,v2,partial_or_needs_review,1,0,,ambiguous_version; ambiguous_document; inferred_article
+TT238,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT239,v3,verified_excerpt_partial,0,2,0,05/1999/NĐ-CP 5: source_matched_user_excerpt | 81/2006/QH11 24: source_matched_user_excerpt
+TT240,v2,extracted_no_detected_issue,3,0,,
+TT242,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT243,v3,source_identified_text_missing,0,0,2,46/2016/NĐ-CP 12: source_identified_no_full_text | 100/2015/QH13 261: source_identified_no_full_text
+TT245,v3,verified_excerpt_partial,0,6,1,91/2015/QH13 584: source_matched_user_excerpt | 91/2015/QH13 586: source_identified_no_full_text | 91/2015/QH13 591: source_matched_user_excerpt | 91/2015/QH13 590: source_matched_user_excerpt | 91/2015/QH13 615: source_matched_user_excerpt | 91/2015/QH13 658: source_matched_user_excerpt | 91/2015/QH13 585: source_matched_user_excerpt
+TT246,v2,partial_or_needs_review,1,0,,missing_document_or_article
+TT247,v3,source_identified_text_missing,0,0,1,100/2015/QH13 260: source_identified_no_full_text
+TT248,v3,verified_excerpt_partial,0,1,0,91/2015/QH13 601: source_matched_user_excerpt
+TT249,v3,verified_excerpt_partial,0,2,1,15/2012/QH13 125: source_matched_user_excerpt | 15/2012/QH13 74: source_matched_user_excerpt | 15/2012/QH13 126: source_identified_no_full_text
+TT250,v3,source_identified_text_missing,0,0,1,91/2015/QH13 585: source_identified_no_full_text
+TT251,v3,verified_excerpt_partial,0,1,1,15/2012/QH13 7: source_matched_user_excerpt | 46/2016/NĐ-CP 6: source_identified_no_full_text
+TT252,v3,verified_excerpt_partial,0,2,1,100/2015/QH13 260: source_identified_no_full_text | 91/2015/QH13 584: source_matched_user_excerpt | 15/2012/QH13 2: source_matched_user_excerpt
+TT253,v2,partial_or_needs_review,3,0,,missing_document_or_article; weak_document_association
+TT254,v3,source_identified_text_missing,0,0,1,100/2015/QH13 260: source_identified_no_full_text
+TT255,v2,partial_or_needs_review,2,0,,unlinked_article; web_document_link_only; missing_document_or_article; amended_version_review; document_without_article
+TT256,v2,partial_or_needs_review,1,0,,document_without_article
+TT257,v3,verified_excerpt_partial,0,1,0,91/2015/QH13 591: source_matched_user_excerpt
+TT258,v2,partial_or_needs_review,2,0,,whole_article_fallback
+TT259,v3,verified_excerpt_partial,0,4,0,15/1999/QH10 202: source_matched_user_excerpt | 33/2005/QH11 605: source_matched_user_excerpt | 33/2005/QH11 606: source_matched_user_excerpt | 33/2005/QH11 610: source_matched_user_excerpt
+TT260,v2,partial_or_needs_review,2,0,,document_without_article
+TT261,v3,verified_excerpt_partial,0,1,0,15/1999/QH10 202: source_matched_user_excerpt
+TT262,v3,source_identified_text_missing,0,0,1,18/2007/QĐ-BCA 10: source_identified_no_full_text
+TT263,v2,partial_or_needs_review,2,0,,document_without_article
+TT264,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article; ambiguous_document
+TT265,v2,partial_or_needs_review,2,0,,document_without_article
+TT266,v3,verified_excerpt_partial,0,2,0,15/1999/QH10 202: source_matched_user_excerpt | 19/2003/QH11 76: source_matched_user_excerpt
+TT267,v2,partial_or_needs_review,3,0,,document_without_article
+TT268,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article; document_without_article
+TT269,v2,partial_or_needs_review,1,0,,ambiguous_version; document_without_article; ambiguous_document
+TT270,v2,partial_or_needs_review,6,0,,ambiguous_version; unlinked_article; whole_article_fallback; ambiguous_document; inferred_article
+TT271,v2,partial_or_needs_review,2,0,,inferred_article
+TT273,v2,partial_or_needs_review,3,0,,unlinked_article; web_document_link_only; missing_document_or_article; inferred_article; document_without_article
+TT274,v2,partial_or_needs_review,4,0,,amended_version_review; ambiguous_document
+TT275,v2,partial_or_needs_review,4,0,,unlinked_article; missing_document_or_article; amended_version_review
+TT276,v2,partial_or_needs_review,5,0,,unlinked_article; whole_article_fallback; amended_version_review
+TT277,v2,partial_or_needs_review,3,0,,amended_version_review
+TT278,v2,partial_or_needs_review,4,0,,unlinked_article; amended_version_review
+TT279,v2,partial_or_needs_review,4,0,,amended_version_review
+TT280,v2,partial_or_needs_review,5,0,,unlinked_article; whole_article_fallback; amended_version_review
+TT281,v2,partial_or_needs_review,6,0,,unlinked_article; amended_version_review
+TT282,v2,partial_or_needs_review,4,0,,whole_article_fallback; amended_version_review
+TT283,v2,partial_or_needs_review,4,0,,unlinked_article; whole_article_fallback; amended_version_review; ambiguous_document
+TT284,v2,partial_or_needs_review,3,0,,unlinked_article
+TT285,v2,extracted_no_detected_issue,5,0,,
+TT286,v2,partial_or_needs_review,2,0,,unlinked_article
+TT287,v3,some_corpus_text,3,0,2,58/2020/TT-BCA 4: corpus_full_text | 58/2020/TT-BCA 28: source_identified_no_full_text | 58/2020/TT-BCA 12: corpus_whole_article_scope_review | 58/2020/TT-BCA 13: corpus_full_text | 58/2020/TT-BCA 3: source_identified_no_full_text
+TT288,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT289,v2,extracted_no_detected_issue,3,0,,
+TT290,v2,partial_or_needs_review,3,0,,unlinked_article
+TT291,v2,partial_or_needs_review,3,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT292,v2,partial_or_needs_review,4,0,,unlinked_article; web_document_link_only; missing_document_or_article; amended_version_review
+TT293,v2,partial_or_needs_review,6,0,,unlinked_article; web_document_link_only; missing_document_or_article; weak_document_association
+TT294,v2,partial_or_needs_review,3,0,,unlinked_article; document_without_article; web_document_link_only
+TT295,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT296,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT297,v3,verified_excerpt_partial,0,3,3,144/2021/NĐ-CP 15: source_identified_no_full_text | 100/2015/QH13 318: source_matched_user_excerpt | 100/2015/QH13 174: source_identified_no_full_text | 100/2015/QH13 2: source_identified_no_full_text | 91/2015/QH13 589: source_matched_user_excerpt | 91/2015/QH13 590: source_matched_user_excerpt
+TT298,v2,partial_or_needs_review,3,0,,unlinked_article; weak_document_association
+TT299,v2,partial_or_needs_review,3,0,,unlinked_article
+TT300,v2,partial_or_needs_review,5,0,,whole_article_fallback; amended_version_review
+TT301,v2,partial_or_needs_review,3,0,,weak_document_association; whole_article_fallback
+TT305,v2,partial_or_needs_review,4,0,,unlinked_article
+TT306,v2,partial_or_needs_review,4,0,,whole_article_fallback; amended_version_review
+TT307,v2,partial_or_needs_review,4,0,,unlinked_article
+TT308,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article; document_without_article
+TT309,v2,partial_or_needs_review,4,0,,ambiguous_document
+TT310,v2,extracted_no_detected_issue,3,0,,
+TT311,v2,partial_or_needs_review,4,0,,unlinked_article; amended_version_review
+TT312,v3,verified_excerpt_partial,0,1,3,144/2021/NĐ-CP 7: source_identified_no_full_text | 144/2021/NĐ-CP 2: source_identified_no_full_text | 100/2015/QH13 306: source_matched_user_excerpt | 100/2015/QH13 1: source_identified_no_full_text
+TT313,v2,partial_or_needs_review,5,0,,unlinked_article; amended_version_review
+TT314,v2,extracted_no_detected_issue,5,0,,
+TT315,v2,partial_or_needs_review,5,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT316,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article; ambiguous_document; inferred_article
+TT317,v2,partial_or_needs_review,5,0,,amended_version_review; document_without_article
+TT318,v2,partial_or_needs_review,6,0,,web_document_link_only; missing_document_or_article
+TT319,v3,verified_excerpt_partial,0,3,3,15/2012/QH13 56: source_identified_no_full_text | 15/2012/QH13 78: source_identified_no_full_text | 15/2012/QH13 24: source_matched_user_excerpt | 15/2012/QH13 3: source_identified_no_full_text | 118/2021/NĐ-CP 20: source_matched_user_excerpt | 67/2020/QH14 1: source_matched_user_excerpt
+TT320,v2,partial_or_needs_review,5,0,,unlinked_article; amended_version_review
+TT321,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article
+TT322,v2,extracted_no_detected_issue,6,0,,
+TT323,v3,verified_excerpt_partial,0,2,2,91/2015/QH13 589: source_matched_user_excerpt | 100/2015/QH13 260: source_identified_no_full_text | 100/2015/QH13 1: source_identified_no_full_text | 91/2015/QH13 588: source_matched_user_excerpt
+TT324,v2,partial_or_needs_review,3,0,,unlinked_article
+TT325,v2,extracted_no_detected_issue,3,0,,
+TT326,v2,partial_or_needs_review,7,0,,amended_version_review
+TT327,v2,partial_or_needs_review,5,0,,whole_article_fallback
+TT328,v2,partial_or_needs_review,3,0,,unlinked_article
+TT329,v2,extracted_no_detected_issue,3,0,,
+TT330,v2,partial_or_needs_review,7,0,,unlinked_article; weak_document_association
+TT331,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT332,v2,partial_or_needs_review,3,0,,unlinked_article
+TT333,v2,partial_or_needs_review,3,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT334,v2,partial_or_needs_review,5,0,,web_document_link_only; missing_document_or_article
+TT335,v2,extracted_no_detected_issue,3,0,,
+TT336,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT337,v2,extracted_no_detected_issue,3,0,,
+TT338,v2,partial_or_needs_review,3,0,,ambiguous_document; inferred_article
+TT339,v2,partial_or_needs_review,3,0,,unlinked_article; document_without_article
+TT340,v2,partial_or_needs_review,2,0,,whole_article_fallback; document_without_article
+TT341,v2,extracted_no_detected_issue,4,0,,
+TT342,v2,partial_or_needs_review,5,0,,weak_document_association
+TT343,v2,partial_or_needs_review,2,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT344,v2,extracted_no_detected_issue,3,0,,
+TT345,v2,extracted_no_detected_issue,4,0,,
+TT346,v2,extracted_no_detected_issue,3,0,,
+TT347,v2,partial_or_needs_review,5,0,,weak_document_association
+TT348,v2,partial_or_needs_review,3,0,,missing_document_or_article
+TT349,v2,partial_or_needs_review,7,0,,unlinked_article; amended_version_review
+TT350,v2,extracted_no_detected_issue,7,0,,
+TT351,v2,partial_or_needs_review,3,0,,weak_document_association
+TT352,v2,partial_or_needs_review,5,0,,unlinked_article; missing_document_or_article
+TT353,v2,partial_or_needs_review,2,0,,missing_document_or_article; document_without_article
+TT354,v2,extracted_no_detected_issue,5,0,,
+TT355,v2,extracted_no_detected_issue,6,0,,
+TT356,v2,partial_or_needs_review,4,0,,inferred_article
+TT357,v2,extracted_no_detected_issue,7,0,,
+TT358,v2,extracted_no_detected_issue,5,0,,
+TT359,v2,partial_or_needs_review,5,0,,weak_document_association
+TT360,v2,partial_or_needs_review,7,0,,amended_version_review
+TT361,v2,extracted_no_detected_issue,3,0,,
+TT362,v2,partial_or_needs_review,8,0,,unlinked_article; web_document_link_only; missing_document_or_article; weak_document_association
+TT363,v2,extracted_no_detected_issue,2,0,,
+TT364,v2,partial_or_needs_review,7,0,,unlinked_article; web_document_link_only; missing_document_or_article; weak_document_association
+TT365,v2,partial_or_needs_review,5,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT366,v3,verified_excerpt_partial,0,3,3,118/2021/NĐ-CP 20: source_matched_user_excerpt | 15/2012/QH13 56: source_identified_no_full_text | 15/2012/QH13 78: source_identified_no_full_text | 15/2012/QH13 76: source_matched_user_excerpt | 15/2012/QH13 1: source_identified_no_full_text | 15/2012/QH13 79: source_matched_user_excerpt
+TT367,v2,partial_or_needs_review,4,0,,amended_version_review
+TT368,v2,partial_or_needs_review,7,0,,unlinked_article; weak_document_association
+TT369,v2,partial_or_needs_review,9,0,,unlinked_article; web_document_link_only; missing_document_or_article; weak_document_association; amended_version_review
+TT370,v2,extracted_no_detected_issue,2,0,,
+TT371,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article; amended_version_review
+TT372,v3,verified_excerpt_partial,0,4,0,118/2021/NĐ-CP 9: source_matched_user_excerpt | 15/2012/QH13 10: source_matched_user_excerpt | 15/2012/QH13 11: source_matched_user_excerpt | 15/2012/QH13 13: source_matched_user_excerpt
+TT373,v2,extracted_no_detected_issue,3,0,,
+TT374,v2,partial_or_needs_review,5,0,,document_without_article
+TT375,v2,partial_or_needs_review,8,0,,unlinked_article; web_document_link_only; missing_document_or_article; weak_document_association
+TT376,v2,extracted_no_detected_issue,3,0,,
+TT378,v2,partial_or_needs_review,3,0,,unlinked_article; web_document_link_only; missing_document_or_article; document_without_article
+TT379,v3,verified_excerpt_partial,0,3,7,15/2012/QH13 65: source_matched_user_excerpt | 15/2012/QH13 1: source_identified_no_full_text | 15/2012/QH13 11: source_identified_no_full_text | 15/2012/QH13 6: source_identified_no_full_text | 15/2012/QH13 63: source_identified_no_full_text | 15/2012/QH13 66: source_identified_no_full_text | 15/2012/QH13 62: source_identified_no_full_text | 15/2012/QH13 68: source_matched_user_excerpt | 15/2012/QH13 69: source_matched_user_excerpt | 15/2012/QH13 78: source_identified_no_full_text
+TT380,v3,verified_excerpt_partial,0,3,2,15/2012/QH13 73: source_matched_user_excerpt | 15/2012/QH13 78: source_matched_user_excerpt | 15/2012/QH13 1: source_identified_no_full_text | 15/2012/QH13 126: source_identified_no_full_text | 118/2021/NĐ-CP 20: source_matched_user_excerpt
+TT381,v2,partial_or_needs_review,9,0,,unlinked_article; web_document_link_only; missing_document_or_article; weak_document_association
+TT382,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT383,v2,extracted_no_detected_issue,5,0,,
+TT384,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT385,v2,extracted_no_detected_issue,2,0,,
+TT386,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article; amended_version_review
+TT387,v2,partial_or_needs_review,6,0,,unlinked_article; whole_article_fallback; amended_version_review
+TT388,v2,partial_or_needs_review,6,0,,unlinked_article; whole_article_fallback; amended_version_review
+TT389,v2,partial_or_needs_review,2,0,,unlinked_article; missing_document_or_article
+TT390,v2,partial_or_needs_review,5,0,,amended_version_review; ambiguous_document
+TT391,v2,partial_or_needs_review,8,0,,unlinked_article; web_document_link_only; missing_document_or_article; weak_document_association
+TT392,v2,partial_or_needs_review,6,0,,unlinked_article; web_document_link_only; missing_document_or_article; weak_document_association
+TT393,v2,partial_or_needs_review,4,0,,weak_document_association
+TT394,v2,partial_or_needs_review,6,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT395,v2,extracted_no_detected_issue,4,0,,
+TT396,v2,extracted_no_detected_issue,4,0,,
+TT397,v2,extracted_no_detected_issue,3,0,,
+TT398,v2,partial_or_needs_review,5,0,,weak_document_association
+TT399,v2,extracted_no_detected_issue,3,0,,
+TT400,v2,partial_or_needs_review,4,0,,unlinked_article
+TT401,v2,extracted_no_detected_issue,3,0,,
+TT402,v2,partial_or_needs_review,5,0,,whole_article_fallback; amended_version_review
+TT403,v2,extracted_no_detected_issue,2,0,,
+TT404,v2,partial_or_needs_review,3,0,,document_without_article
+TT405,v2,extracted_no_detected_issue,6,0,,
+TT406,v2,extracted_no_detected_issue,4,0,,
+TT407,v2,extracted_no_detected_issue,3,0,,
+TT408,v2,partial_or_needs_review,8,0,,unlinked_article
+TT409,v2,extracted_no_detected_issue,3,0,,
+TT410,v2,partial_or_needs_review,2,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT411,v2,partial_or_needs_review,3,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT412,v2,partial_or_needs_review,4,0,,weak_document_association
+TT413,v2,partial_or_needs_review,6,0,,weak_document_association
+TT414,v2,extracted_no_detected_issue,4,0,,
+TT415,v2,partial_or_needs_review,4,0,,amended_version_review
+TT416,v2,partial_or_needs_review,3,0,,document_without_article
+TT417,v2,extracted_no_detected_issue,5,0,,
+TT418,v3,source_identified_text_missing,0,0,4,100/2015/QH13 375: source_identified_no_full_text | 100/2015/QH13 1: source_identified_no_full_text | 100/2015/QH13 84: source_identified_no_full_text | 100/2015/QH13 89: source_identified_no_full_text
+TT419,v2,extracted_no_detected_issue,2,0,,
+TT420,v2,partial_or_needs_review,3,0,,document_without_article
+TT421,v2,partial_or_needs_review,5,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT422,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT423,v2,extracted_no_detected_issue,6,0,,
+TT424,v2,partial_or_needs_review,1,0,,missing_document_or_article; ambiguous_document; document_without_article; web_document_link_only
+TT425,v2,partial_or_needs_review,9,0,,weak_document_association
+TT426,v2,partial_or_needs_review,6,0,,amended_version_review; document_without_article
+TT427,v2,partial_or_needs_review,3,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT428,v2,partial_or_needs_review,6,0,,unlinked_article; amended_version_review
+TT429,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT430,v2,partial_or_needs_review,1,0,,unlinked_article; missing_document_or_article
+TT431,v2,extracted_no_detected_issue,8,0,,
+TT432,v2,partial_or_needs_review,5,0,,amended_version_review
+TT433,v2,extracted_no_detected_issue,4,0,,
+TT434,v2,partial_or_needs_review,4,0,,inferred_article
+TT435,v2,extracted_no_detected_issue,3,0,,
+TT436,v2,extracted_no_detected_issue,5,0,,
+TT437,v2,extracted_no_detected_issue,4,0,,
+TT438,v2,extracted_no_detected_issue,5,0,,
+TT439,v2,extracted_no_detected_issue,2,0,,
+TT440,v2,partial_or_needs_review,6,0,,unlinked_article; inferred_article
+TT441,v2,extracted_no_detected_issue,6,0,,
+TT442,v2,extracted_no_detected_issue,3,0,,
+TT443,v2,extracted_no_detected_issue,7,0,,
+TT444,v2,extracted_no_detected_issue,4,0,,
+TT445,v2,partial_or_needs_review,2,0,,missing_document_or_article
+TT446,v2,partial_or_needs_review,3,0,,unlinked_article; document_without_article; ambiguous_document; web_document_link_only
+TT447,v2,extracted_no_detected_issue,4,0,,
+TT448,v2,partial_or_needs_review,6,0,,amended_version_review; ambiguous_document
+TT449,v2,extracted_no_detected_issue,1,0,,
+TT450,v2,partial_or_needs_review,5,0,,amended_version_review
+TT451,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT452,v2,partial_or_needs_review,4,0,,unlinked_article
+TT453,v2,partial_or_needs_review,3,0,,whole_article_fallback; amended_version_review
+TT454,v2,partial_or_needs_review,8,0,,unlinked_article; web_document_link_only; missing_document_or_article; weak_document_association
+TT455,v2,extracted_no_detected_issue,6,0,,
+TT456,v2,extracted_no_detected_issue,8,0,,
+TT457,v2,partial_or_needs_review,1,0,,missing_document_or_article; document_without_article; web_document_link_only
+TT458,v3,verified_excerpt_partial,0,2,4,15/2012/QH13 78: source_identified_no_full_text | 15/2012/QH13 79: source_matched_user_excerpt | 15/2012/QH13 1: source_identified_no_full_text | 15/2012/QH13 76: source_matched_user_excerpt | 15/2012/QH13 68: source_identified_no_full_text | 15/2012/QH13 125: source_identified_no_full_text
+TT459,v2,partial_or_needs_review,3,0,,unlinked_article; whole_article_fallback; web_document_link_only; missing_document_or_article; amended_version_review
+TT460,v2,extracted_no_detected_issue,3,0,,
+TT461,v2,extracted_no_detected_issue,3,0,,
+TT462,v2,partial_or_needs_review,6,0,,unlinked_article; missing_document_or_article; amended_version_review
+TT463,v2,partial_or_needs_review,6,0,,amended_version_review; document_without_article
+TT464,v2,partial_or_needs_review,3,0,,unlinked_article; amended_version_review; ambiguous_document
+TT465,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article; amended_version_review
+TT466,v2,partial_or_needs_review,5,0,,unlinked_article
+TT467,v2,partial_or_needs_review,2,0,,unlinked_article
+TT468,v2,partial_or_needs_review,1,0,,unlinked_article; missing_document_or_article
+TT469,v2,partial_or_needs_review,7,0,,amended_version_review
+TT470,v3,verified_excerpt_partial,0,1,4,15/2012/QH13 125: source_matched_user_excerpt | 15/2012/QH13 1: source_identified_no_full_text | 15/2012/QH13 60: source_identified_no_full_text | 15/2012/QH13 66: source_identified_no_full_text | 15/2012/QH13 126: source_identified_no_full_text
+TT471,v2,partial_or_needs_review,5,0,,amended_version_review
+TT472,v3,verified_excerpt_partial,0,2,0,15/2012/QH13 70: source_matched_user_excerpt | 32/2023/TT-BCA 16: source_matched_user_excerpt
+TT473,v2,partial_or_needs_review,4,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT474,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article
+TT475,v2,extracted_no_detected_issue,4,0,,
+TT476,v2,partial_or_needs_review,3,0,,unlinked_article; document_without_article
+TT477,v2,partial_or_needs_review,7,0,,unlinked_article; missing_document_or_article; web_document_link_only; weak_document_association; document_without_article
+TT478,v2,extracted_no_detected_issue,5,0,,
+TT479,v2,partial_or_needs_review,6,0,,whole_article_fallback; amended_version_review
+TT480,v2,partial_or_needs_review,1,0,,missing_document_or_article
+TT481,v3,verified_excerpt_partial,0,4,2,144/2021/NĐ-CP 28: source_matched_user_excerpt | 144/2021/NĐ-CP 4: source_identified_no_full_text | 100/2015/QH13 321: source_matched_user_excerpt | 100/2015/QH13 1: source_identified_no_full_text | 100/2015/QH13 27: source_matched_user_excerpt | 100/2015/QH13 9: source_matched_user_excerpt
+TT482,v2,partial_or_needs_review,6,0,,unlinked_article; missing_document_or_article
+TT483,v2,partial_or_needs_review,4,0,,amended_version_review
+TT484,v2,partial_or_needs_review,6,0,,unlinked_article; amended_version_review
+TT485,v2,partial_or_needs_review,4,0,,weak_document_association
+TT486,v2,partial_or_needs_review,6,0,,weak_document_association; ambiguous_document; document_without_article
+TT487,v2,partial_or_needs_review,3,0,,missing_document_or_article; amended_version_review; document_without_article
+TT488,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT489,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article; document_without_article
+TT490,v2,partial_or_needs_review,6,0,,unlinked_article
+TT491,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT492,v2,extracted_no_detected_issue,4,0,,
+TT493,v2,partial_or_needs_review,3,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT494,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT495,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT496,v2,extracted_no_detected_issue,4,0,,
+TT497,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article; amended_version_review
+TT498,v2,extracted_no_detected_issue,2,0,,
+TT499,v2,extracted_no_detected_issue,6,0,,
+TT500,v2,partial_or_needs_review,4,0,,missing_document_or_article; amended_version_review
+TT501,v2,partial_or_needs_review,4,0,,amended_version_review
+TT502,v2,partial_or_needs_review,4,0,,amended_version_review; inferred_article
+TT503,v2,partial_or_needs_review,4,0,,missing_document_or_article; web_document_link_only; amended_version_review
+TT504,v2,partial_or_needs_review,5,0,,amended_version_review
+TT505,v2,partial_or_needs_review,7,0,,whole_article_fallback; amended_version_review
+TT506,v2,extracted_no_detected_issue,3,0,,
+TT507,v2,extracted_no_detected_issue,4,0,,
+TT508,v2,partial_or_needs_review,3,0,,unlinked_article; missing_document_or_article; whole_article_fallback; amended_version_review
+TT509,v2,partial_or_needs_review,4,0,,amended_version_review; document_without_article
+TT510,v2,extracted_no_detected_issue,4,0,,
+TT511,v2,partial_or_needs_review,7,0,,amended_version_review
+TT512,v2,partial_or_needs_review,4,0,,inferred_article
+TT513,v2,partial_or_needs_review,6,0,,unlinked_article; whole_article_fallback; amended_version_review; ambiguous_document
+TT514,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT515,v2,partial_or_needs_review,8,0,,whole_article_fallback; amended_version_review
+TT516,v2,extracted_no_detected_issue,4,0,,
+TT517,v2,partial_or_needs_review,4,0,,missing_document_or_article
+TT518,v2,extracted_no_detected_issue,5,0,,
+TT519,v2,partial_or_needs_review,3,0,,amended_version_review
+TT520,v2,extracted_no_detected_issue,4,0,,
+TT521,v2,partial_or_needs_review,6,0,,web_document_link_only; missing_document_or_article; document_without_article
+TT522,v2,partial_or_needs_review,3,0,,weak_document_association
+TT523,v2,partial_or_needs_review,5,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT524,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT525,v2,extracted_no_detected_issue,3,0,,
+TT526,v2,partial_or_needs_review,7,0,,unlinked_article; amended_version_review
+TT527,v2,partial_or_needs_review,5,0,,unlinked_article; missing_document_or_article
+TT528,v2,partial_or_needs_review,2,0,,missing_document_or_article
+TT529,v2,partial_or_needs_review,5,0,,web_document_link_only; missing_document_or_article; amended_version_review
+TT530,v2,extracted_no_detected_issue,4,0,,
+TT531,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT532,v2,partial_or_needs_review,5,0,,unlinked_article
+TT533,v2,partial_or_needs_review,2,0,,unlinked_article; missing_document_or_article; document_without_article
+TT534,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT535,v2,partial_or_needs_review,3,0,,unlinked_article
+TT536,v2,partial_or_needs_review,6,0,,unlinked_article; web_document_link_only; missing_document_or_article; weak_document_association
+TT537,v2,extracted_no_detected_issue,4,0,,
+TT538,v2,partial_or_needs_review,4,0,,inferred_article
+TT539,v2,partial_or_needs_review,4,0,,amended_version_review; document_without_article
+TT540,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article; whole_article_fallback; amended_version_review
+TT541,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT542,v2,extracted_no_detected_issue,5,0,,
+TT543,v2,partial_or_needs_review,2,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT544,v3,verified_excerpt_partial,0,3,29,100/2015/QH13 321: source_matched_user_excerpt | 100/2015/QH13 1: source_identified_no_full_text | 100/2015/QH13 322: source_identified_no_full_text | 100/2015/QH13 12: source_identified_no_full_text | 100/2015/QH13 123: source_identified_no_full_text | 100/2015/QH13 134: source_identified_no_full_text | 100/2015/QH13 141: source_identified_no_full_text | 100/2015/QH13 142: source_identified_no_full_text | 100/2015/QH13 143: source_identified_no_full_text | 100/2015/QH13 144: source_identified_no_full_text | 100/2015/QH13 150: source_identified_no_full_text | 100/2015/QH13 151: source_identified_no_full_text | 100/2015/QH13 168: source_identified_no_full_text | 100/2015/QH13 169: source_identified_no_full_text | 100/2015/QH13 170: source_identified_no_full_text | 100/2015/QH13 171: source_identified_no_full_text | 100/2015/QH13 173: source_identified_no_full_text | 100/2015/QH13 178: source_matched_user_excerpt | 100/2015/QH13 248: source_identified_no_full_text | 100/2015/QH13 249: source_identified_no_full_text | 100/2015/QH13 250: source_identified_no_full_text | 100/2015/QH13 251: source_identified_no_full_text | 100/2015/QH13 252: source_identified_no_full_text | 100/2015/QH13 265: source_matched_user_excerpt | 100/2015/QH13 266: source_identified_no_full_text | 100/2015/QH13 286: source_identified_no_full_text | 100/2015/QH13 287: source_identified_no_full_text | 100/2015/QH13 289: source_identified_no_full_text | 100/2015/QH13 290: source_identified_no_full_text | 100/2015/QH13 299: source_identified_no_full_text | 100/2015/QH13 303: source_identified_no_full_text | 100/2015/QH13 304: source_identified_no_full_text
+TT545,v3,verified_excerpt_partial,0,2,3,44/2019/QH14 2: source_identified_no_full_text | 15/2012/QH13 78: source_identified_no_full_text | 15/2012/QH13 79: source_matched_user_excerpt | 15/2012/QH13 1: source_identified_no_full_text | 100/2015/QH13 330: source_matched_user_excerpt
+TT546,v2,extracted_no_detected_issue,6,0,,
+TT547,v2,partial_or_needs_review,8,0,,unlinked_article; inferred_article
+TT548,v2,partial_or_needs_review,6,0,,unlinked_article
+TT549,v2,partial_or_needs_review,5,0,,whole_article_fallback; amended_version_review
+TT550,v3,verified_excerpt_partial,0,2,4,118/2021/NĐ-CP 20: source_matched_user_excerpt | 15/2012/QH13 73: source_matched_user_excerpt | 15/2012/QH13 125: source_identified_no_full_text | 15/2012/QH13 56: source_identified_no_full_text | 15/2012/QH13 78: source_identified_no_full_text | 15/2012/QH13 68: source_identified_no_full_text
+TT551,v3,verified_excerpt_partial,0,2,0,118/2021/NĐ-CP 20: source_matched_user_excerpt | 15/2012/QH13 10: source_matched_user_excerpt
+TT552,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article; amended_version_review
+TT553,v2,partial_or_needs_review,5,0,,amended_version_review
+TT554,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT555,v2,extracted_no_detected_issue,4,0,,
+TT556,v3,verified_excerpt_partial,0,2,3,91/2015/QH13 195: source_matched_user_excerpt | 91/2015/QH13 309: source_matched_user_excerpt | 96/2016/NĐ-CP 29: source_identified_no_full_text | 144/2021/NĐ-CP 12: source_identified_no_full_text | 144/2021/NĐ-CP 4: source_identified_no_full_text
+TT557,v2,partial_or_needs_review,7,0,,unlinked_article
+TT558,v2,partial_or_needs_review,7,0,,whole_article_fallback; amended_version_review
+TT559,v2,partial_or_needs_review,7,0,,amended_version_review
+TT560,v2,partial_or_needs_review,6,0,,unlinked_article; amended_version_review; document_without_article
+TT561,v2,extracted_no_detected_issue,4,0,,
+TT562,v2,partial_or_needs_review,4,0,,unlinked_article; ambiguous_document
+TT563,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT564,v2,extracted_no_detected_issue,5,0,,
+TT565,v2,partial_or_needs_review,4,0,,amended_version_review
+TT566,v3,verified_excerpt_partial,0,2,3,144/2021/NĐ-CP 12: source_identified_no_full_text | 144/2021/NĐ-CP 4: source_identified_no_full_text | 91/2015/QH13 313: source_matched_user_excerpt | 91/2015/QH13 314: source_matched_user_excerpt | 91/2015/QH13 315: source_identified_no_full_text
+TT567,v2,extracted_no_detected_issue,6,0,,
+TT568,v2,partial_or_needs_review,1,0,,inferred_article; document_without_article
+TT569,v2,partial_or_needs_review,3,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT570,v2,partial_or_needs_review,2,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT571,v2,partial_or_needs_review,2,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT572,v2,extracted_no_detected_issue,4,0,,
+TT573,v2,partial_or_needs_review,5,0,,whole_article_fallback; amended_version_review; ambiguous_document
+TT574,v2,extracted_no_detected_issue,4,0,,
+TT575,v2,partial_or_needs_review,7,0,,whole_article_fallback; amended_version_review; document_without_article
+TT576,v2,partial_or_needs_review,5,0,,unlinked_article; amended_version_review
+TT577,v2,partial_or_needs_review,3,0,,unlinked_article
+TT578,v2,extracted_no_detected_issue,4,0,,
+TT579,v2,partial_or_needs_review,10,0,,weak_document_association
+TT580,v2,partial_or_needs_review,3,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT581,v2,extracted_no_detected_issue,3,0,,
+TT582,v2,partial_or_needs_review,4,0,,amended_version_review
+TT583,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT584,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT585,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT586,v2,partial_or_needs_review,5,0,,amended_version_review
+TT587,v2,partial_or_needs_review,2,0,,whole_article_fallback; missing_document_or_article; amended_version_review
+TT588,v2,partial_or_needs_review,5,0,,unlinked_article; amended_version_review
+TT589,v2,partial_or_needs_review,7,0,,amended_version_review
+TT590,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT591,v2,partial_or_needs_review,4,0,,amended_version_review
+TT592,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article; inferred_article
+TT593,v2,partial_or_needs_review,5,0,,web_document_link_only; missing_document_or_article; whole_article_fallback; amended_version_review
+TT594,v2,partial_or_needs_review,3,0,,unlinked_article; amended_version_review
+TT595,v2,partial_or_needs_review,4,0,,unlinked_article
+TT596,v2,partial_or_needs_review,3,0,,unlinked_article; missing_document_or_article
+TT597,v2,extracted_no_detected_issue,3,0,,
+TT598,v2,extracted_no_detected_issue,3,0,,
+TT599,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article; amended_version_review
+TT600,v2,partial_or_needs_review,4,0,,unlinked_article
+TT601,v2,partial_or_needs_review,3,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT602,v3,verified_excerpt_partial,0,3,2,15/2012/QH13 21: source_matched_user_excerpt | 15/2012/QH13 78: source_matched_user_excerpt | 15/2012/QH13 1: source_identified_no_full_text | 15/2012/QH13 68: source_identified_no_full_text | 15/2012/QH13 79: source_matched_user_excerpt
+TT603,v2,partial_or_needs_review,3,0,,missing_document_or_article; amended_version_review
+TT604,v3,verified_excerpt_partial,0,2,2,15/2012/QH13 11: source_matched_user_excerpt | 15/2012/QH13 2: source_identified_no_full_text | 100/2015/QH13 21: source_identified_no_full_text | 91/2015/QH13 22: source_matched_user_excerpt
+TT605,v2,extracted_no_detected_issue,5,0,,
+TT606,v2,extracted_no_detected_issue,4,0,,
+TT607,v2,extracted_no_detected_issue,3,0,,
+TT608,v2,extracted_no_detected_issue,3,0,,
+TT609,v2,partial_or_needs_review,3,0,,unlinked_article; amended_version_review; document_without_article
+TT610,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT611,v2,partial_or_needs_review,6,0,,unlinked_article; web_document_link_only; missing_document_or_article; weak_document_association
+TT612,v2,partial_or_needs_review,2,0,,unlinked_article; web_document_link_only; missing_document_or_article; amended_version_review
+TT613,v2,extracted_no_detected_issue,2,0,,
+TT614,v2,partial_or_needs_review,5,0,,unlinked_article; web_document_link_only; missing_document_or_article; weak_document_association; whole_article_fallback
+TT615,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT616,v2,partial_or_needs_review,3,0,,unlinked_article
+TT617,v3,verified_excerpt_partial,0,3,6,15/2012/QH13 66: source_identified_no_full_text | 15/2012/QH13 1: source_identified_no_full_text | 15/2012/QH13 63: source_identified_no_full_text | 15/2012/QH13 59: source_identified_no_full_text | 15/2012/QH13 79: source_matched_user_excerpt | 15/2012/QH13 86: source_matched_user_excerpt | 15/2012/QH13 73: source_identified_no_full_text | 15/2012/QH13 85: source_identified_no_full_text | 15/2012/QH13 28: source_matched_user_excerpt
+TT618,v2,extracted_no_detected_issue,5,0,,
+TT619,v2,partial_or_needs_review,4,0,,amended_version_review
+TT620,v2,partial_or_needs_review,6,0,,amended_version_review
+TT621,v2,extracted_no_detected_issue,4,0,,
+TT622,v2,extracted_no_detected_issue,3,0,,
+TT623,v2,extracted_no_detected_issue,2,0,,
+TT624,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT625,v2,extracted_no_detected_issue,3,0,,
+TT626,v2,partial_or_needs_review,1,0,,missing_document_or_article; ambiguous_document
+TT627,v2,partial_or_needs_review,3,0,,amended_version_review; document_without_article
+TT628,v2,partial_or_needs_review,4,0,,amended_version_review; document_without_article
+TT629,v2,partial_or_needs_review,4,0,,unlinked_article; web_document_link_only; missing_document_or_article; document_without_article
+TT630,v2,partial_or_needs_review,6,0,,unlinked_article; web_document_link_only; missing_document_or_article; weak_document_association
+TT631,v2,partial_or_needs_review,2,0,,unlinked_article; missing_document_or_article
+TT632,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT633,v2,partial_or_needs_review,4,0,,amended_version_review
+TT634,v2,partial_or_needs_review,4,0,,amended_version_review; document_without_article
+TT635,v2,extracted_no_detected_issue,4,0,,
+TT636,v2,partial_or_needs_review,5,0,,unlinked_article; amended_version_review; inferred_article
+TT637,v2,partial_or_needs_review,3,0,,missing_document_or_article
+TT638,v2,partial_or_needs_review,5,0,,unlinked_article; missing_document_or_article; amended_version_review
+TT639,v2,partial_or_needs_review,5,0,,web_document_link_only; missing_document_or_article; amended_version_review
+TT640,v2,partial_or_needs_review,5,0,,missing_document_or_article; amended_version_review; document_without_article
+TT641,v2,extracted_no_detected_issue,3,0,,
+TT642,v2,partial_or_needs_review,3,0,,unlinked_article
+TT643,v2,partial_or_needs_review,6,0,,amended_version_review
+TT644,v2,extracted_no_detected_issue,6,0,,
+TT645,v2,extracted_no_detected_issue,5,0,,
+TT646,v2,partial_or_needs_review,4,0,,missing_document_or_article
+TT647,v2,extracted_no_detected_issue,3,0,,
+TT648,v2,extracted_no_detected_issue,6,0,,
+TT649,v2,partial_or_needs_review,3,0,,unlinked_article; amended_version_review
+TT650,v2,partial_or_needs_review,10,0,,weak_document_association
+TT651,v2,partial_or_needs_review,6,0,,missing_document_or_article
+TT653,v2,partial_or_needs_review,5,0,,missing_document_or_article; amended_version_review
+TT654,v2,partial_or_needs_review,2,0,,missing_document_or_article
+TT655,v2,extracted_no_detected_issue,4,0,,
+TT656,v2,extracted_no_detected_issue,6,0,,
+TT657,v2,partial_or_needs_review,6,0,,unlinked_article; amended_version_review
+TT658,v2,partial_or_needs_review,3,0,,amended_version_review; document_without_article; inferred_article
+TT659,v2,partial_or_needs_review,4,0,,missing_document_or_article
+TT660,v2,extracted_no_detected_issue,3,0,,
+TT661,v2,partial_or_needs_review,4,0,,missing_document_or_article; amended_version_review
+TT662,v2,extracted_no_detected_issue,8,0,,
+TT663,v2,partial_or_needs_review,9,0,,missing_document_or_article; whole_article_fallback; amended_version_review
+TT664,v2,partial_or_needs_review,4,0,,missing_document_or_article; amended_version_review; document_without_article
+TT665,v2,partial_or_needs_review,7,0,,unlinked_article; missing_document_or_article; amended_version_review; inferred_article
+TT666,v2,extracted_no_detected_issue,3,0,,
+TT667,v2,partial_or_needs_review,5,0,,unlinked_article; weak_document_association; document_without_article
+TT668,v2,extracted_no_detected_issue,5,0,,
+TT669,v2,partial_or_needs_review,3,0,,missing_document_or_article
+TT670,v2,extracted_no_detected_issue,4,0,,
+TT671,v2,partial_or_needs_review,2,0,,missing_document_or_article
+TT672,v2,partial_or_needs_review,4,0,,unlinked_article; missing_document_or_article
+TT673,v3,verified_excerpt_partial,0,5,1,118/2021/NĐ-CP 20: source_matched_user_excerpt | 15/2012/QH13 56: source_matched_user_excerpt | 15/2012/QH13 78: source_matched_user_excerpt | 15/2012/QH13 79: source_matched_user_excerpt | 15/2012/QH13 1: source_identified_no_full_text | 15/2012/QH13 73: source_matched_user_excerpt
+TT674,v2,partial_or_needs_review,5,0,,unlinked_article; web_document_link_only; missing_document_or_article; amended_version_review
+TT675,v2,partial_or_needs_review,4,0,,unlinked_article; missing_document_or_article; document_without_article
+TT676,v2,extracted_no_detected_issue,6,0,,
+TT677,v2,partial_or_needs_review,8,0,,missing_document_or_article; web_document_link_only; document_without_article
+TT678,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article; amended_version_review
+TT679,v2,partial_or_needs_review,2,0,,weak_document_association
+TT680,v2,partial_or_needs_review,2,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT681,v2,extracted_no_detected_issue,4,0,,
+TT682,v2,extracted_no_detected_issue,1,0,,
+TT683,v2,extracted_no_detected_issue,2,0,,
+TT684,v2,partial_or_needs_review,3,0,,document_without_article
+TT685,v2,partial_or_needs_review,6,0,,unlinked_article; missing_document_or_article
+TT686,v2,partial_or_needs_review,3,0,,inferred_article
+TT687,v2,extracted_no_detected_issue,2,0,,
+TT688,v2,partial_or_needs_review,4,0,,unlinked_article
+TT689,v2,partial_or_needs_review,6,0,,whole_article_fallback; amended_version_review; inferred_article
+TT690,v2,extracted_no_detected_issue,4,0,,
+TT691,v2,partial_or_needs_review,2,0,,missing_document_or_article; web_document_link_only; document_without_article; ambiguous_document
+TT692,v2,partial_or_needs_review,7,0,,amended_version_review
+TT693,v2,extracted_no_detected_issue,1,0,,
+TT694,v2,extracted_no_detected_issue,4,0,,
+TT695,v2,extracted_no_detected_issue,1,0,,
+TT696,v2,partial_or_needs_review,3,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT697,v2,partial_or_needs_review,3,0,,whole_article_fallback; amended_version_review; document_without_article
+TT698,v2,extracted_no_detected_issue,6,0,,
+TT699,v2,extracted_no_detected_issue,2,0,,
+TT700,v2,partial_or_needs_review,6,0,,unlinked_article; whole_article_fallback
+TT701,v2,partial_or_needs_review,5,0,,unlinked_article; weak_document_association
+TT702,v3,source_identified_text_missing,0,0,1,60/2023/TT-BTC 5: source_identified_no_full_text
+TT703,v2,partial_or_needs_review,7,0,,unlinked_article; web_document_link_only; missing_document_or_article; weak_document_association
+TT704,v2,partial_or_needs_review,6,0,,whole_article_fallback; missing_document_or_article; amended_version_review
+TT705,v2,extracted_no_detected_issue,2,0,,
+TT706,v2,partial_or_needs_review,1,0,,document_without_article
+TT707,v3,verified_excerpt_partial,0,1,0,60/2023/TT-BTC 6: source_matched_user_excerpt
+TT708,v2,partial_or_needs_review,4,0,,unlinked_article; missing_document_or_article
+TT709,v2,partial_or_needs_review,3,0,,missing_document_or_article; whole_article_fallback; amended_version_review; document_without_article
+TT710,v2,partial_or_needs_review,3,0,,unlinked_article; missing_document_or_article; web_document_link_only
+TT711,v2,partial_or_needs_review,8,0,,unlinked_article; missing_document_or_article
+TT712,v2,extracted_no_detected_issue,5,0,,
+TT713,v2,partial_or_needs_review,6,0,,unlinked_article; missing_document_or_article; amended_version_review
+TT714,v2,extracted_no_detected_issue,6,0,,
+TT715,v2,partial_or_needs_review,5,0,,missing_document_or_article; amended_version_review
+TT716,v2,partial_or_needs_review,4,0,,ambiguous_version; missing_document_or_article; ambiguous_document
+TT717,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article
+TT718,v2,extracted_no_detected_issue,5,0,,
+TT719,v2,partial_or_needs_review,3,0,,inferred_article
+TT720,v2,partial_or_needs_review,3,0,,unlinked_article; missing_document_or_article; web_document_link_only; inferred_article; document_without_article
+TT721,v2,partial_or_needs_review,9,0,,missing_document_or_article
+TT722,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article
+TT723,v2,partial_or_needs_review,7,0,,unlinked_article; missing_document_or_article; amended_version_review; document_without_article
+TT724,v2,partial_or_needs_review,4,0,,missing_document_or_article
+TT725,v2,partial_or_needs_review,4,0,,missing_document_or_article
+TT726,v2,partial_or_needs_review,7,0,,unlinked_article; missing_document_or_article; amended_version_review
+TT727,v2,partial_or_needs_review,4,0,,unlinked_article; missing_document_or_article
+TT728,v2,partial_or_needs_review,8,0,,web_document_link_only; missing_document_or_article; document_without_article
+TT729,v2,partial_or_needs_review,4,0,,unlinked_article; missing_document_or_article; web_document_link_only
+TT730,v2,partial_or_needs_review,6,0,,missing_document_or_article
+TT731,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT732,v2,extracted_no_detected_issue,4,0,,
+TT733,v2,partial_or_needs_review,4,0,,missing_document_or_article; amended_version_review
+TT734,v2,partial_or_needs_review,4,0,,unlinked_article
+TT735,v2,extracted_no_detected_issue,4,0,,
+TT736,v2,partial_or_needs_review,4,0,,unlinked_article; missing_document_or_article
+TT737,v2,extracted_no_detected_issue,2,0,,
+TT738,v2,extracted_no_detected_issue,4,0,,
+TT739,v2,partial_or_needs_review,6,0,,missing_document_or_article
+TT740,v2,partial_or_needs_review,2,0,,unlinked_article; web_document_link_only; missing_document_or_article; amended_version_review
+TT741,v2,partial_or_needs_review,5,0,,missing_document_or_article; amended_version_review
+TT742,v2,partial_or_needs_review,5,0,,web_document_link_only; missing_document_or_article
+TT743,v2,partial_or_needs_review,4,0,,missing_document_or_article; weak_document_association
+TT744,v2,extracted_no_detected_issue,3,0,,
+TT745,v2,partial_or_needs_review,4,0,,unlinked_article
+TT746,v2,partial_or_needs_review,2,0,,unlinked_article; document_without_article
+TT747,v2,partial_or_needs_review,3,0,,document_without_article
+TT748,v2,extracted_no_detected_issue,7,0,,
+TT749,v2,extracted_no_detected_issue,2,0,,
+TT750,v2,partial_or_needs_review,4,0,,unlinked_article; missing_document_or_article; amended_version_review
+TT751,v2,extracted_no_detected_issue,2,0,,
+TT752,v2,partial_or_needs_review,6,0,,missing_document_or_article; amended_version_review
+TT753,v2,extracted_no_detected_issue,6,0,,
+TT754,v2,extracted_no_detected_issue,2,0,,
+TT755,v2,partial_or_needs_review,4,0,,missing_document_or_article; amended_version_review; document_without_article
+TT756,v2,partial_or_needs_review,5,0,,missing_document_or_article; amended_version_review; document_without_article
+TT757,v2,partial_or_needs_review,3,0,,unlinked_article
+TT758,v2,partial_or_needs_review,1,0,,document_without_article
+TT760,v2,partial_or_needs_review,5,0,,unlinked_article
+TT761,v2,partial_or_needs_review,6,0,,unlinked_article; missing_document_or_article; amended_version_review; ambiguous_document
+TT762,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article; amended_version_review
+TT763,v2,extracted_no_detected_issue,5,0,,
+TT764,v2,partial_or_needs_review,4,0,,missing_document_or_article; amended_version_review
+TT765,v2,partial_or_needs_review,5,0,,unlinked_article; missing_document_or_article; inferred_article
+TT766,v2,partial_or_needs_review,5,0,,missing_document_or_article; amended_version_review
+TT767,v2,partial_or_needs_review,4,0,,ambiguous_document
+TT768,v2,partial_or_needs_review,1,0,,missing_document_or_article; document_without_article
+TT769,v2,extracted_no_detected_issue,2,0,,
+TT770,v2,partial_or_needs_review,1,0,,unlinked_article; missing_document_or_article; amended_version_review; ambiguous_document
+TT771,v2,extracted_no_detected_issue,6,0,,
+TT772,v2,partial_or_needs_review,3,0,,unlinked_article
+TT773,v2,extracted_no_detected_issue,7,0,,
+TT774,v2,extracted_no_detected_issue,4,0,,
+TT775,v2,extracted_no_detected_issue,5,0,,
+TT776,v2,partial_or_needs_review,4,0,,missing_document_or_article; web_document_link_only
+TT778,v2,partial_or_needs_review,4,0,,weak_document_association
+TT779,v2,extracted_no_detected_issue,4,0,,
+TT780,v2,partial_or_needs_review,5,0,,unlinked_article; missing_document_or_article; web_document_link_only; amended_version_review
+TT781,v2,extracted_no_detected_issue,1,0,,
+TT782,v2,extracted_no_detected_issue,6,0,,
+TT783,v2,partial_or_needs_review,3,0,,missing_document_or_article; web_document_link_only
+TT784,v2,extracted_no_detected_issue,3,0,,
+TT785,v2,partial_or_needs_review,6,0,,unlinked_article; whole_article_fallback; missing_document_or_article
+TT786,v2,partial_or_needs_review,4,0,,missing_document_or_article
+TT787,v2,partial_or_needs_review,5,0,,unlinked_article
+TT788,v2,extracted_no_detected_issue,3,0,,
+TT789,v2,partial_or_needs_review,5,0,,missing_document_or_article; amended_version_review; document_without_article
+TT790,v2,partial_or_needs_review,4,0,,unlinked_article; whole_article_fallback; web_document_link_only; missing_document_or_article; amended_version_review
+TT791,v2,partial_or_needs_review,1,0,,document_without_article; ambiguous_document
+TT792,v2,partial_or_needs_review,6,0,,unlinked_article; missing_document_or_article; amended_version_review
+TT793,v2,partial_or_needs_review,5,0,,missing_document_or_article; amended_version_review
+TT794,v2,partial_or_needs_review,5,0,,missing_document_or_article; amended_version_review; document_without_article
+TT795,v2,partial_or_needs_review,6,0,,unlinked_article; missing_document_or_article; document_without_article
+TT796,v2,partial_or_needs_review,5,0,,missing_document_or_article; document_without_article
+TT797,v2,partial_or_needs_review,3,0,,missing_document_or_article; document_without_article
+TT798,v2,partial_or_needs_review,7,0,,missing_document_or_article
+TT799,v2,extracted_no_detected_issue,6,0,,
+TT800,v2,partial_or_needs_review,6,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT801,v2,extracted_no_detected_issue,6,0,,
+TT802,v2,extracted_no_detected_issue,6,0,,
+TT803,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT804,v2,partial_or_needs_review,2,0,,weak_document_association
+TT805,v2,extracted_no_detected_issue,5,0,,
+TT806,v2,extracted_no_detected_issue,2,0,,
+TT807,v2,extracted_no_detected_issue,3,0,,
+TT808,v2,partial_or_needs_review,2,0,,weak_document_association
+TT809,v2,partial_or_needs_review,6,0,,unlinked_article
+TT810,v2,partial_or_needs_review,3,0,,weak_document_association
+TT811,v2,extracted_no_detected_issue,3,0,,
+TT812,v2,extracted_no_detected_issue,5,0,,
+TT813,v2,extracted_no_detected_issue,4,0,,
+TT814,v2,extracted_no_detected_issue,4,0,,
+TT815,v2,extracted_no_detected_issue,4,0,,
+TT816,v2,partial_or_needs_review,4,0,,unlinked_article
+TT817,v2,extracted_no_detected_issue,3,0,,
+TT818,v2,extracted_no_detected_issue,3,0,,
+TT819,v2,extracted_no_detected_issue,4,0,,
+TT820,v2,partial_or_needs_review,4,0,,weak_document_association
+TT821,v2,extracted_no_detected_issue,3,0,,
+TT822,v2,extracted_no_detected_issue,4,0,,
+TT823,v2,partial_or_needs_review,3,0,,weak_document_association
+TT824,v2,extracted_no_detected_issue,3,0,,
+TT825,v2,extracted_no_detected_issue,5,0,,
+TT826,v2,partial_or_needs_review,3,0,,missing_document_or_article; amended_version_review; document_without_article
+TT827,v2,extracted_no_detected_issue,4,0,,
+TT828,v2,extracted_no_detected_issue,3,0,,
+TT829,v2,extracted_no_detected_issue,4,0,,
+TT830,v2,extracted_no_detected_issue,4,0,,
+TT831,v2,extracted_no_detected_issue,3,0,,
+TT832,v2,extracted_no_detected_issue,3,0,,
+TT833,v2,extracted_no_detected_issue,4,0,,
+TT834,v2,extracted_no_detected_issue,4,0,,
+TT835,v2,extracted_no_detected_issue,3,0,,
+TT836,v2,extracted_no_detected_issue,3,0,,
+TT837,v2,extracted_no_detected_issue,3,0,,
+TT838,v2,partial_or_needs_review,4,0,,unlinked_article
+TT839,v2,extracted_no_detected_issue,2,0,,
+TT840,v2,extracted_no_detected_issue,3,0,,
+TT841,v2,extracted_no_detected_issue,2,0,,
+TT842,v2,extracted_no_detected_issue,2,0,,
+TT843,v2,extracted_no_detected_issue,4,0,,
+TT844,v2,partial_or_needs_review,8,0,,amended_version_review
+TT845,v2,extracted_no_detected_issue,5,0,,
+TT846,v2,extracted_no_detected_issue,2,0,,
+TT847,v2,extracted_no_detected_issue,2,0,,
+TT848,v2,extracted_no_detected_issue,2,0,,
+TT849,v3,all_listed_refs_corpus_text,2,0,0,36/2024/QH15 37: corpus_full_text | 36/2024/QH15 38: corpus_full_text
+TT850,v2,extracted_no_detected_issue,1,0,,
+TT851,v2,extracted_no_detected_issue,3,0,,
+TT852,v2,extracted_no_detected_issue,3,0,,
+TT853,v2,extracted_no_detected_issue,2,0,,
+TT854,v2,extracted_no_detected_issue,3,0,,
+TT855,v2,extracted_no_detected_issue,3,0,,
+TT856,v2,extracted_no_detected_issue,3,0,,
+TT857,v2,partial_or_needs_review,5,0,,unlinked_article
+TT858,v2,extracted_no_detected_issue,5,0,,
+TT859,v2,partial_or_needs_review,4,0,,unlinked_article; document_without_article
+TT860,v2,extracted_no_detected_issue,3,0,,
+TT861,v2,partial_or_needs_review,2,0,,unlinked_article
+TT862,v2,extracted_no_detected_issue,3,0,,
+TT863,v2,extracted_no_detected_issue,5,0,,
+TT864,v2,partial_or_needs_review,4,0,,weak_document_association
+TT865,v2,partial_or_needs_review,4,0,,unlinked_article; missing_document_or_article
+TT866,v2,extracted_no_detected_issue,4,0,,
+TT867,v2,extracted_no_detected_issue,3,0,,
+TT868,v2,extracted_no_detected_issue,3,0,,
+TT869,v2,partial_or_needs_review,3,0,,weak_document_association
+TT870,v2,extracted_no_detected_issue,2,0,,
+TT871,v2,extracted_no_detected_issue,5,0,,
+TT872,v2,extracted_no_detected_issue,2,0,,
+TT873,v2,partial_or_needs_review,5,0,,unlinked_article; missing_document_or_article
+TT874,v2,extracted_no_detected_issue,3,0,,
+TT875,v2,partial_or_needs_review,2,0,,document_without_article
+TT876,v2,extracted_no_detected_issue,4,0,,
+TT877,v2,partial_or_needs_review,4,0,,inferred_article
+TT878,v2,extracted_no_detected_issue,3,0,,
+TT879,v2,extracted_no_detected_issue,3,0,,
+TT880,v2,partial_or_needs_review,2,0,,weak_document_association
+TT881,v2,extracted_no_detected_issue,3,0,,
+TT882,v2,partial_or_needs_review,8,0,,missing_document_or_article
+TT883,v2,extracted_no_detected_issue,2,0,,
+TT884,v2,partial_or_needs_review,5,0,,missing_document_or_article; document_without_article
+TT885,v2,extracted_no_detected_issue,2,0,,
+TT886,v2,partial_or_needs_review,5,0,,missing_document_or_article; whole_article_fallback; amended_version_review
+TT887,v2,extracted_no_detected_issue,4,0,,
+TT888,v2,extracted_no_detected_issue,2,0,,
+TT889,v2,partial_or_needs_review,5,0,,whole_article_fallback; missing_document_or_article; amended_version_review
+TT890,v2,extracted_no_detected_issue,3,0,,
+TT891,v2,extracted_no_detected_issue,3,0,,
+TT892,v2,extracted_no_detected_issue,3,0,,
+TT893,v2,extracted_no_detected_issue,4,0,,
+TT894,v2,extracted_no_detected_issue,2,0,,
+TT895,v2,extracted_no_detected_issue,3,0,,
+TT896,v2,extracted_no_detected_issue,2,0,,
+TT897,v2,extracted_no_detected_issue,3,0,,
+TT898,v2,extracted_no_detected_issue,3,0,,
+TT899,v2,extracted_no_detected_issue,5,0,,
+TT900,v2,extracted_no_detected_issue,3,0,,
+TT901,v2,partial_or_needs_review,5,0,,whole_article_fallback; amended_version_review
+TT902,v2,partial_or_needs_review,5,0,,missing_document_or_article
+TT903,v2,extracted_no_detected_issue,2,0,,
+TT904,v2,partial_or_needs_review,3,0,,unlinked_article; missing_document_or_article; web_document_link_only
+TT905,v2,extracted_no_detected_issue,4,0,,
+TT906,v2,extracted_no_detected_issue,4,0,,
+TT907,v2,partial_or_needs_review,6,0,,missing_document_or_article
+TT908,v2,partial_or_needs_review,4,0,,unlinked_article; missing_document_or_article
+TT909,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article
+TT910,v2,partial_or_needs_review,3,0,,missing_document_or_article; amended_version_review
+TT911,v2,partial_or_needs_review,8,0,,inferred_article
+TT912,v2,extracted_no_detected_issue,2,0,,
+TT913,v2,extracted_no_detected_issue,5,0,,
+TT914,v2,partial_or_needs_review,5,0,,missing_document_or_article; amended_version_review
+TT915,v2,extracted_no_detected_issue,5,0,,
+TT916,v2,extracted_no_detected_issue,3,0,,
+TT917,v2,extracted_no_detected_issue,3,0,,
+TT918,v2,extracted_no_detected_issue,3,0,,
+TT919,v2,partial_or_needs_review,4,0,,inferred_article
+TT920,v2,partial_or_needs_review,4,0,,unlinked_article; document_without_article; inferred_article
+TT921,v2,extracted_no_detected_issue,5,0,,
+TT922,v3,verified_excerpt_partial,0,3,2,44/2019/QH14 5: source_matched_user_excerpt | 15/2012/QH13 78: source_identified_no_full_text | 15/2012/QH13 79: source_matched_user_excerpt | 15/2012/QH13 1: source_identified_no_full_text | 100/2015/QH13 330: source_matched_user_excerpt
+TT923,v2,extracted_no_detected_issue,2,0,,
+TT924,v2,extracted_no_detected_issue,5,0,,
+TT925,v3,verified_excerpt_partial,0,3,1,15/2012/QH13 77: source_matched_user_excerpt | 15/2012/QH13 1: source_identified_no_full_text | 15/2012/QH13 76: source_matched_user_excerpt | 15/2012/QH13 3: source_matched_user_excerpt
+TT926,v2,partial_or_needs_review,3,0,,missing_document_or_article
+TT927,v2,partial_or_needs_review,3,0,,unlinked_article; document_without_article
+TT928,v2,partial_or_needs_review,5,0,,unlinked_article
+TT929,v2,partial_or_needs_review,5,0,,document_without_article
+TT930,v2,extracted_no_detected_issue,5,0,,
+TT931,v2,extracted_no_detected_issue,4,0,,
+TT932,v2,partial_or_needs_review,5,0,,inferred_article
+TT933,v2,partial_or_needs_review,3,0,,missing_document_or_article; amended_version_review; ambiguous_document; document_without_article
+TT934,v2,extracted_no_detected_issue,3,0,,
+TT935,v2,partial_or_needs_review,3,0,,inferred_article
+TT936,v2,partial_or_needs_review,3,0,,document_without_article
+TT937,v2,partial_or_needs_review,3,0,,unlinked_article; amended_version_review
+TT938,v2,partial_or_needs_review,3,0,,unlinked_article; web_document_link_only; missing_document_or_article; ambiguous_document; inferred_article; document_without_article
+TT939,v2,extracted_no_detected_issue,5,0,,
+TT940,v2,partial_or_needs_review,3,0,,unlinked_article; whole_article_fallback; missing_document_or_article; amended_version_review
+TT941,v2,partial_or_needs_review,5,0,,missing_document_or_article; whole_article_fallback; amended_version_review
+TT942,v2,extracted_no_detected_issue,3,0,,
+TT943,v2,partial_or_needs_review,1,0,,missing_document_or_article
+TT944,v2,partial_or_needs_review,1,0,,missing_document_or_article; document_without_article; web_document_link_only
+TT945,v2,partial_or_needs_review,6,0,,unlinked_article; missing_document_or_article; web_document_link_only; whole_article_fallback; amended_version_review
+TT946,v2,extracted_no_detected_issue,4,0,,
+TT947,v2,extracted_no_detected_issue,3,0,,
+TT948,v2,extracted_no_detected_issue,3,0,,
+TT949,v2,extracted_no_detected_issue,4,0,,
+TT950,v2,extracted_no_detected_issue,4,0,,
+TT951,v2,extracted_no_detected_issue,3,0,,
+TT952,v2,extracted_no_detected_issue,2,0,,
+TT953,v2,partial_or_needs_review,4,0,,weak_document_association
+TT954,v2,partial_or_needs_review,6,0,,unlinked_article; document_without_article
+TT955,v2,partial_or_needs_review,3,0,,document_without_article
+TT956,v2,partial_or_needs_review,5,0,,web_document_link_only; missing_document_or_article; amended_version_review
+TT957,v2,extracted_no_detected_issue,5,0,,
+TT958,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT959,v2,extracted_no_detected_issue,2,0,,
+TT960,v2,partial_or_needs_review,3,0,,unlinked_article; missing_document_or_article; web_document_link_only
+TT961,v2,extracted_no_detected_issue,5,0,,
+TT962,v2,partial_or_needs_review,6,0,,missing_document_or_article
+TT963,v2,extracted_no_detected_issue,2,0,,
+TT964,v2,partial_or_needs_review,5,0,,document_without_article
+TT965,v2,extracted_no_detected_issue,4,0,,
+TT966,v2,partial_or_needs_review,1,0,,missing_document_or_article; ambiguous_document; document_without_article; web_document_link_only
+TT967,v2,partial_or_needs_review,3,0,,unlinked_article
+TT968,v2,partial_or_needs_review,3,0,,missing_document_or_article; amended_version_review; document_without_article; web_document_link_only; ambiguous_document
+TT969,v3,verified_excerpt_partial,0,3,1,15/2012/QH13 5: source_matched_user_excerpt | 100/2015/QH13 12: source_identified_no_full_text | 15/2012/QH13 9: source_matched_user_excerpt | 15/2012/QH13 10: source_matched_user_excerpt
+TT970,v2,extracted_no_detected_issue,3,0,,
+TT971,v2,extracted_no_detected_issue,5,0,,
+TT972,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT973,v2,partial_or_needs_review,8,0,,unlinked_article; amended_version_review
+TT974,v2,extracted_no_detected_issue,5,0,,
+TT975,v2,partial_or_needs_review,3,0,,inferred_article
+TT976,v2,extracted_no_detected_issue,3,0,,
+TT977,v2,partial_or_needs_review,5,0,,unlinked_article
+TT978,v2,extracted_no_detected_issue,5,0,,
+TT979,v2,extracted_no_detected_issue,4,0,,
+TT980,v2,partial_or_needs_review,6,0,,missing_document_or_article
+TT981,v2,extracted_no_detected_issue,6,0,,
+TT982,v2,extracted_no_detected_issue,3,0,,
+TT983,v2,extracted_no_detected_issue,1,0,,
+TT984,v2,extracted_no_detected_issue,2,0,,
+TT985,v2,partial_or_needs_review,7,0,,missing_document_or_article
+TT986,v2,extracted_no_detected_issue,4,0,,
+TT987,v2,extracted_no_detected_issue,5,0,,
+TT988,v2,extracted_no_detected_issue,3,0,,
+TT989,v2,extracted_no_detected_issue,3,0,,
+TT990,v3,verified_excerpt_partial,0,3,5,15/2012/QH13 74: source_matched_user_excerpt | 15/2012/QH13 1: source_identified_no_full_text | 15/2012/QH13 86: source_matched_user_excerpt | 15/2012/QH13 73: source_identified_no_full_text | 15/2012/QH13 85: source_identified_no_full_text | 15/2012/QH13 126: source_identified_no_full_text | 15/2012/QH13 125: source_identified_no_full_text | 15/2012/QH13 3: source_matched_user_excerpt
+TT991,v2,extracted_no_detected_issue,3,0,,
+TT992,v2,extracted_no_detected_issue,2,0,,
+TT993,v2,extracted_no_detected_issue,5,0,,
+TT994,v2,extracted_no_detected_issue,4,0,,
+TT995,v2,partial_or_needs_review,3,0,,weak_document_association
+TT996,v2,extracted_no_detected_issue,5,0,,
+TT997,v2,extracted_no_detected_issue,3,0,,
+TT998,v2,extracted_no_detected_issue,3,0,,
+TT999,v2,extracted_no_detected_issue,5,0,,
+TT1000,v2,extracted_no_detected_issue,4,0,,
+TT1001,v2,extracted_no_detected_issue,6,0,,
+TT1002,v2,extracted_no_detected_issue,3,0,,
+TT1003,v2,extracted_no_detected_issue,3,0,,
+TT1004,v2,extracted_no_detected_issue,3,0,,
+TT1005,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1006,v2,extracted_no_detected_issue,6,0,,
+TT1007,v2,partial_or_needs_review,3,0,,missing_document_or_article; amended_version_review; document_without_article; web_document_link_only; ambiguous_document
+TT1008,v2,extracted_no_detected_issue,1,0,,
+TT1009,v2,extracted_no_detected_issue,5,0,,
+TT1010,v2,extracted_no_detected_issue,5,0,,
+TT1011,v2,extracted_no_detected_issue,4,0,,
+TT1012,v2,extracted_no_detected_issue,5,0,,
+TT1013,v2,partial_or_needs_review,3,0,,unlinked_article; ambiguous_document
+TT1014,v3,verified_excerpt_partial,0,1,0,QCVN 41:2019/BGTVT 32: source_matched_user_excerpt
+TT1015,v3,verified_excerpt_partial,0,2,2,15/2012/QH13 10: source_matched_user_excerpt | 118/2021/NĐ-CP 20: source_matched_user_excerpt | 15/2012/QH13 56: source_identified_no_full_text | 15/2012/QH13 78: source_identified_no_full_text
+TT1016,v2,partial_or_needs_review,7,0,,unlinked_article; amended_version_review; document_without_article; web_document_link_only
+TT1017,v2,extracted_no_detected_issue,3,0,,
+TT1018,v2,extracted_no_detected_issue,3,0,,
+TT1019,v2,extracted_no_detected_issue,2,0,,
+TT1020,v2,partial_or_needs_review,3,0,,weak_document_association
+TT1021,v2,extracted_no_detected_issue,5,0,,
+TT1022,v2,extracted_no_detected_issue,3,0,,
+TT1023,v2,extracted_no_detected_issue,3,0,,
+TT1024,v2,extracted_no_detected_issue,5,0,,
+TT1025,v2,extracted_no_detected_issue,6,0,,
+TT1026,v2,extracted_no_detected_issue,5,0,,
+TT1027,v2,extracted_no_detected_issue,2,0,,
+TT1028,v2,partial_or_needs_review,4,0,,missing_document_or_article; web_document_link_only; amended_version_review
+TT1029,v2,partial_or_needs_review,3,0,,weak_document_association
+TT1030,v2,partial_or_needs_review,3,0,,unlinked_article; document_without_article
+TT1031,v2,partial_or_needs_review,5,0,,unlinked_article
+TT1032,v2,extracted_no_detected_issue,4,0,,
+TT1033,v2,partial_or_needs_review,5,0,,unlinked_article; inferred_article
+TT1034,v2,extracted_no_detected_issue,3,0,,
+TT1035,v2,extracted_no_detected_issue,4,0,,
+TT1036,v2,extracted_no_detected_issue,6,0,,
+TT1037,v2,partial_or_needs_review,6,0,,unlinked_article; inferred_article
+TT1038,v2,partial_or_needs_review,5,0,,inferred_article; document_without_article
+TT1039,v2,partial_or_needs_review,4,0,,whole_article_fallback; ambiguous_document; document_without_article; inferred_article
+TT1040,v2,extracted_no_detected_issue,3,0,,
+TT1041,v2,partial_or_needs_review,5,0,,unlinked_article; inferred_article; document_without_article
+TT1042,v2,extracted_no_detected_issue,3,0,,
+TT1043,v2,extracted_no_detected_issue,3,0,,
+TT1044,v2,extracted_no_detected_issue,6,0,,
+TT1045,v2,partial_or_needs_review,5,0,,unlinked_article; missing_document_or_article; document_without_article
+TT1046,v2,partial_or_needs_review,3,0,,document_without_article
+TT1047,v2,partial_or_needs_review,4,0,,unlinked_article; document_without_article
+TT1048,v2,partial_or_needs_review,3,0,,weak_document_association
+TT1049,v2,extracted_no_detected_issue,2,0,,
+TT1050,v2,partial_or_needs_review,4,0,,unlinked_article; document_without_article
+TT1051,v2,partial_or_needs_review,4,0,,document_without_article
+TT1052,v2,partial_or_needs_review,5,0,,unlinked_article; missing_document_or_article
+TT1053,v2,partial_or_needs_review,4,0,,unlinked_article; document_without_article
+TT1054,v2,partial_or_needs_review,4,0,,unlinked_article; document_without_article
+TT1055,v2,partial_or_needs_review,4,0,,weak_document_association
+TT1056,v2,partial_or_needs_review,3,0,,document_without_article
+TT1057,v2,extracted_no_detected_issue,2,0,,
+TT1058,v2,extracted_no_detected_issue,4,0,,
+TT1059,v2,extracted_no_detected_issue,4,0,,
+TT1060,v2,extracted_no_detected_issue,3,0,,
+TT1061,v2,extracted_no_detected_issue,2,0,,
+TT1062,v2,extracted_no_detected_issue,4,0,,
+TT1063,v2,extracted_no_detected_issue,4,0,,
+TT1064,v2,extracted_no_detected_issue,4,0,,
+TT1065,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article; document_without_article
+TT1066,v2,partial_or_needs_review,3,0,,missing_document_or_article
+TT1067,v2,extracted_no_detected_issue,5,0,,
+TT1068,v2,extracted_no_detected_issue,4,0,,
+TT1069,v2,partial_or_needs_review,10,0,,missing_document_or_article
+TT1070,v2,extracted_no_detected_issue,6,0,,
+TT1071,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT1072,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1073,v2,partial_or_needs_review,5,0,,whole_article_fallback; missing_document_or_article; amended_version_review
+TT1074,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article; inferred_article
+TT1075,v2,extracted_no_detected_issue,1,0,,
+TT1076,v3,verified_excerpt_partial,0,5,1,15/2012/QH13 73: source_matched_user_excerpt | 118/2021/NĐ-CP 20: source_matched_user_excerpt | 15/2012/QH13 56: source_matched_user_excerpt | 15/2012/QH13 78: source_matched_user_excerpt | 15/2012/QH13 79: source_matched_user_excerpt | 15/2012/QH13 1: source_identified_no_full_text
+TT1077,v2,partial_or_needs_review,2,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT1078,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article; inferred_article
+TT1079,v2,extracted_no_detected_issue,4,0,,
+TT1080,v3,verified_excerpt_partial,0,3,0,71/2024/TT-BCA 3: source_matched_user_excerpt | 71/2024/TT-BCA 6: source_matched_user_excerpt | 71/2024/TT-BCA 7: source_matched_user_excerpt
+TT1081,v2,extracted_no_detected_issue,3,0,,
+TT1082,v2,partial_or_needs_review,4,0,,unlinked_article; web_document_link_only; missing_document_or_article; amended_version_review; document_without_article
+TT1083,v3,verified_excerpt_partial,0,2,1,71/2024/TT-BCA 11: source_identified_no_full_text | 71/2024/TT-BCA 6: source_matched_user_excerpt | 71/2024/TT-BCA 8: source_matched_user_excerpt
+TT1084,v2,partial_or_needs_review,2,0,,document_without_article; web_document_link_only
+TT1085,v2,partial_or_needs_review,1,0,,document_without_article; web_document_link_only
+TT1086,v2,partial_or_needs_review,2,0,,document_without_article; web_document_link_only
+TT1087,v2,partial_or_needs_review,2,0,,missing_document_or_article; document_without_article; inferred_article
+TT1088,v2,extracted_no_detected_issue,3,0,,
+TT1089,v2,extracted_no_detected_issue,5,0,,
+TT1090,v2,extracted_no_detected_issue,3,0,,
+TT1091,v2,extracted_no_detected_issue,2,0,,
+TT1092,v2,extracted_no_detected_issue,3,0,,
+TT1093,v2,partial_or_needs_review,2,0,,document_without_article
+TT1094,v3,verified_excerpt_partial,0,4,1,36/2024/TT-BYT 6: source_matched_user_excerpt | 32/2023/TT-BYT 33: source_matched_user_excerpt | 36/2024/TT-BYT 4: source_matched_user_excerpt | 32/2023/TT-BYT 34: source_identified_no_full_text | 36/2024/TT-BYT 2: source_matched_user_excerpt
+TT1095,v2,extracted_no_detected_issue,3,0,,
+TT1096,v2,extracted_no_detected_issue,3,0,,
+TT1097,v2,partial_or_needs_review,2,0,,missing_document_or_article
+TT1098,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT1099,v2,extracted_no_detected_issue,2,0,,
+TT1100,v2,extracted_no_detected_issue,4,0,,
+TT1101,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT1102,v2,extracted_no_detected_issue,2,0,,
+TT1103,v2,extracted_no_detected_issue,5,0,,
+TT1104,v2,extracted_no_detected_issue,4,0,,
+TT1105,v2,extracted_no_detected_issue,3,0,,
+TT1106,v2,extracted_no_detected_issue,3,0,,
+TT1107,v2,extracted_no_detected_issue,3,0,,
+TT1108,v2,extracted_no_detected_issue,3,0,,
+TT1109,v2,partial_or_needs_review,2,0,,document_without_article; web_document_link_only
+TT1110,v2,extracted_no_detected_issue,4,0,,
+TT1111,v2,extracted_no_detected_issue,4,0,,
+TT1112,v3,verified_excerpt_partial,0,1,0,71/2024/TT-BCA 6: source_matched_user_excerpt
+TT1113,v2,extracted_no_detected_issue,4,0,,
+TT1114,v2,extracted_no_detected_issue,3,0,,
+TT1115,v2,partial_or_needs_review,4,0,,document_without_article
+TT1116,v2,partial_or_needs_review,2,0,,unlinked_article; amended_version_review
+TT1117,v2,extracted_no_detected_issue,2,0,,
+TT1118,v2,extracted_no_detected_issue,3,0,,
+TT1119,v2,partial_or_needs_review,5,0,,inferred_article
+TT1120,v2,extracted_no_detected_issue,3,0,,
+TT1121,v2,extracted_no_detected_issue,5,0,,
+TT1122,v2,partial_or_needs_review,5,0,,unlinked_article
+TT1123,v2,extracted_no_detected_issue,4,0,,
+TT1124,v2,partial_or_needs_review,2,0,,unlinked_article
+TT1125,v2,extracted_no_detected_issue,3,0,,
+TT1126,v2,partial_or_needs_review,3,0,,document_without_article
+TT1127,v2,extracted_no_detected_issue,3,0,,
+TT1128,v2,partial_or_needs_review,4,0,,amended_version_review; document_without_article
+TT1129,v2,extracted_no_detected_issue,6,0,,
+TT1130,v2,extracted_no_detected_issue,5,0,,
+TT1131,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT1132,v2,extracted_no_detected_issue,5,0,,
+TT1133,v2,partial_or_needs_review,5,0,,unlinked_article; inferred_article
+TT1134,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1135,v2,extracted_no_detected_issue,1,0,,
+TT1136,v2,partial_or_needs_review,5,0,,inferred_article
+TT1137,v2,partial_or_needs_review,2,0,,document_without_article
+TT1138,v2,partial_or_needs_review,2,0,,unlinked_article; ambiguous_document
+TT1139,v2,extracted_no_detected_issue,6,0,,
+TT1140,v2,extracted_no_detected_issue,5,0,,
+TT1141,v2,partial_or_needs_review,4,0,,unlinked_article; web_document_link_only; missing_document_or_article; amended_version_review
+TT1142,v2,partial_or_needs_review,14,0,,web_document_link_only; missing_document_or_article; document_without_article; inferred_article
+TT1143,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article; document_without_article
+TT1144,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT1145,v2,extracted_no_detected_issue,3,0,,
+TT1146,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT1147,v2,extracted_no_detected_issue,2,0,,
+TT1148,v2,extracted_no_detected_issue,2,0,,
+TT1149,v2,extracted_no_detected_issue,7,0,,
+TT1150,v2,partial_or_needs_review,5,0,,unlinked_article; document_without_article
+TT1151,v2,partial_or_needs_review,4,0,,unlinked_article
+TT1152,v2,extracted_no_detected_issue,4,0,,
+TT1153,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1154,v2,extracted_no_detected_issue,2,0,,
+TT1155,v2,partial_or_needs_review,1,0,,multiple_article_matches
+TT1156,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article
+TT1157,v2,extracted_no_detected_issue,4,0,,
+TT1158,v2,extracted_no_detected_issue,3,0,,
+TT1159,v2,extracted_no_detected_issue,2,0,,
+TT1160,v2,extracted_no_detected_issue,2,0,,
+TT1161,v2,extracted_no_detected_issue,3,0,,
+TT1162,v2,partial_or_needs_review,4,0,,unlinked_article; inferred_article
+TT1163,v2,extracted_no_detected_issue,5,0,,
+TT1164,v2,extracted_no_detected_issue,6,0,,
+TT1165,v2,partial_or_needs_review,1,0,,unlinked_article; missing_document_or_article; inferred_article
+TT1166,v2,extracted_no_detected_issue,3,0,,
+TT1167,v2,extracted_no_detected_issue,2,0,,
+TT1168,v2,extracted_no_detected_issue,3,0,,
+TT1169,v2,extracted_no_detected_issue,4,0,,
+TT1170,v2,extracted_no_detected_issue,5,0,,
+TT1171,v2,extracted_no_detected_issue,5,0,,
+TT1172,v2,extracted_no_detected_issue,6,0,,
+TT1173,v2,extracted_no_detected_issue,5,0,,
+TT1174,v2,extracted_no_detected_issue,2,0,,
+TT1175,v2,partial_or_needs_review,9,0,,missing_document_or_article
+TT1176,v2,partial_or_needs_review,6,0,,missing_document_or_article
+TT1177,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1178,v2,extracted_no_detected_issue,2,0,,
+TT1179,v2,extracted_no_detected_issue,4,0,,
+TT1180,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article; document_without_article
+TT1181,v2,extracted_no_detected_issue,3,0,,
+TT1182,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT1183,v2,partial_or_needs_review,3,0,,weak_document_association
+TT1184,v2,extracted_no_detected_issue,3,0,,
+TT1185,v2,extracted_no_detected_issue,4,0,,
+TT1186,v2,extracted_no_detected_issue,3,0,,
+TT1187,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1188,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1189,v2,extracted_no_detected_issue,2,0,,
+TT1190,v2,extracted_no_detected_issue,3,0,,
+TT1191,v2,partial_or_needs_review,9,0,,unlinked_article; missing_document_or_article; web_document_link_only; whole_article_fallback
+TT1192,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article; document_without_article; inferred_article
+TT1193,v2,extracted_no_detected_issue,5,0,,
+TT1194,v2,partial_or_needs_review,1,0,,unlinked_article; document_without_article
+TT1195,v2,extracted_no_detected_issue,6,0,,
+TT1196,v2,partial_or_needs_review,3,0,,inferred_article
+TT1197,v2,extracted_no_detected_issue,4,0,,
+TT1198,v2,extracted_no_detected_issue,6,0,,
+TT1199,v2,partial_or_needs_review,3,0,,unlinked_article; missing_document_or_article; web_document_link_only; ambiguous_document
+TT1200,v2,extracted_no_detected_issue,3,0,,
+TT1201,v2,extracted_no_detected_issue,5,0,,
+TT1202,v2,partial_or_needs_review,4,0,,whole_article_fallback; amended_version_review
+TT1203,v2,extracted_no_detected_issue,6,0,,
+TT1204,v2,extracted_no_detected_issue,3,0,,
+TT1205,v2,extracted_no_detected_issue,4,0,,
+TT1206,v2,extracted_no_detected_issue,6,0,,
+TT1207,v2,extracted_no_detected_issue,4,0,,
+TT1208,v2,extracted_no_detected_issue,3,0,,
+TT1209,v2,partial_or_needs_review,5,0,,unlinked_article; document_without_article; inferred_article
+TT1210,v2,partial_or_needs_review,1,0,,missing_document_or_article
+TT1211,v2,extracted_no_detected_issue,5,0,,
+TT1212,v2,extracted_no_detected_issue,2,0,,
+TT1213,v2,partial_or_needs_review,4,0,,missing_document_or_article; amended_version_review; document_without_article
+TT1214,v2,extracted_no_detected_issue,4,0,,
+TT1215,v2,partial_or_needs_review,5,0,,unlinked_article; document_without_article; inferred_article
+TT1216,v2,extracted_no_detected_issue,5,0,,
+TT1217,v2,extracted_no_detected_issue,3,0,,
+TT1218,v2,partial_or_needs_review,5,0,,unlinked_article
+TT1219,v2,extracted_no_detected_issue,3,0,,
+TT1220,v2,partial_or_needs_review,1,0,,missing_document_or_article
+TT1221,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT1222,v2,extracted_no_detected_issue,4,0,,
+TT1223,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1224,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT1225,v2,extracted_no_detected_issue,4,0,,
+TT1226,v2,partial_or_needs_review,3,0,,weak_document_association
+TT1227,v2,extracted_no_detected_issue,2,0,,
+TT1228,v2,extracted_no_detected_issue,4,0,,
+TT1229,v2,extracted_no_detected_issue,3,0,,
+TT1230,v2,extracted_no_detected_issue,7,0,,
+TT1231,v2,extracted_no_detected_issue,2,0,,
+TT1232,v2,extracted_no_detected_issue,3,0,,
+TT1233,v2,partial_or_needs_review,12,0,,unlinked_article; weak_document_association; inferred_article
+TT1234,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1235,v3,source_identified_text_missing,0,0,1,35/2024/TT-BGTVT 39: source_identified_no_full_text
+TT1236,v2,extracted_no_detected_issue,3,0,,
+TT1237,v2,partial_or_needs_review,2,0,,missing_document_or_article
+TT1238,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1239,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT1240,v2,extracted_no_detected_issue,3,0,,
+TT1241,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1242,v2,extracted_no_detected_issue,2,0,,
+TT1243,v2,extracted_no_detected_issue,3,0,,
+TT1244,v2,extracted_no_detected_issue,4,0,,
+TT1245,v2,extracted_no_detected_issue,3,0,,
+TT1246,v2,partial_or_needs_review,5,0,,unlinked_article
+TT1247,v2,partial_or_needs_review,3,0,,missing_document_or_article
+TT1248,v2,extracted_no_detected_issue,4,0,,
+TT1249,v2,extracted_no_detected_issue,2,0,,
+TT1250,v2,extracted_no_detected_issue,3,0,,
+TT1251,v2,extracted_no_detected_issue,3,0,,
+TT1252,v2,extracted_no_detected_issue,3,0,,
+TT1253,v2,extracted_no_detected_issue,2,0,,
+TT1254,v2,partial_or_needs_review,4,0,,unlinked_article
+TT1255,v2,partial_or_needs_review,1,0,,missing_document_or_article
+TT1256,v2,extracted_no_detected_issue,3,0,,
+TT1257,v2,extracted_no_detected_issue,3,0,,
+TT1258,v2,extracted_no_detected_issue,3,0,,
+TT1259,v2,extracted_no_detected_issue,3,0,,
+TT1260,v2,extracted_no_detected_issue,3,0,,
+TT1261,v2,extracted_no_detected_issue,3,0,,
+TT1262,v2,extracted_no_detected_issue,3,0,,
+TT1263,v2,extracted_no_detected_issue,3,0,,
+TT1264,v2,extracted_no_detected_issue,3,0,,
+TT1265,v2,extracted_no_detected_issue,4,0,,
+TT1266,v2,extracted_no_detected_issue,4,0,,
+TT1267,v2,extracted_no_detected_issue,3,0,,
+TT1268,v2,extracted_no_detected_issue,3,0,,
+TT1269,v2,extracted_no_detected_issue,2,0,,
+TT1270,v2,partial_or_needs_review,2,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT1271,v2,partial_or_needs_review,4,0,,unlinked_article; missing_document_or_article
+TT1272,v2,extracted_no_detected_issue,3,0,,
+TT1273,v2,partial_or_needs_review,2,0,,document_without_article
+TT1274,v2,extracted_no_detected_issue,5,0,,
+TT1275,v2,extracted_no_detected_issue,2,0,,
+TT1276,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT1277,v2,extracted_no_detected_issue,3,0,,
+TT1278,v2,extracted_no_detected_issue,6,0,,
+TT1279,v2,extracted_no_detected_issue,3,0,,
+TT1280,v2,extracted_no_detected_issue,4,0,,
+TT1281,v2,extracted_no_detected_issue,2,0,,
+TT1282,v2,extracted_no_detected_issue,3,0,,
+TT1283,v2,extracted_no_detected_issue,3,0,,
+TT1284,v2,extracted_no_detected_issue,3,0,,
+TT1285,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1286,v2,extracted_no_detected_issue,3,0,,
+TT1287,v2,extracted_no_detected_issue,3,0,,
+TT1288,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1289,v2,extracted_no_detected_issue,4,0,,
+TT1290,v2,extracted_no_detected_issue,2,0,,
+TT1291,v2,extracted_no_detected_issue,2,0,,
+TT1292,v2,extracted_no_detected_issue,3,0,,
+TT1293,v2,partial_or_needs_review,5,0,,unlinked_article
+TT1294,v2,extracted_no_detected_issue,7,0,,
+TT1295,v2,extracted_no_detected_issue,3,0,,
+TT1296,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1297,v2,extracted_no_detected_issue,3,0,,
+TT1298,v2,extracted_no_detected_issue,3,0,,
+TT1299,v2,extracted_no_detected_issue,3,0,,
+TT1300,v2,extracted_no_detected_issue,3,0,,
+TT1301,v2,extracted_no_detected_issue,3,0,,
+TT1302,v2,extracted_no_detected_issue,4,0,,
+TT1303,v2,extracted_no_detected_issue,5,0,,
+TT1304,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT1305,v2,extracted_no_detected_issue,3,0,,
+TT1306,v2,partial_or_needs_review,4,0,,unlinked_article; inferred_article; document_without_article
+TT1307,v2,extracted_no_detected_issue,2,0,,
+TT1308,v2,extracted_no_detected_issue,3,0,,
+TT1309,v2,extracted_no_detected_issue,2,0,,
+TT1310,v2,extracted_no_detected_issue,3,0,,
+TT1311,v2,extracted_no_detected_issue,6,0,,
+TT1312,v2,extracted_no_detected_issue,6,0,,
+TT1313,v2,partial_or_needs_review,2,0,,unlinked_article
+TT1314,v2,extracted_no_detected_issue,3,0,,
+TT1315,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article; document_without_article
+TT1316,v2,partial_or_needs_review,3,0,,unlinked_article; weak_document_association; web_document_link_only; missing_document_or_article
+TT1317,v2,extracted_no_detected_issue,3,0,,
+TT1318,v2,extracted_no_detected_issue,3,0,,
+TT1319,v2,extracted_no_detected_issue,4,0,,
+TT1320,v2,extracted_no_detected_issue,3,0,,
+TT1321,v2,partial_or_needs_review,7,0,,whole_article_fallback
+TT1322,v2,extracted_no_detected_issue,6,0,,
+TT1323,v2,extracted_no_detected_issue,1,0,,
+TT1324,v2,extracted_no_detected_issue,3,0,,
+TT1325,v2,partial_or_needs_review,2,0,,unlinked_article; web_document_link_only; missing_document_or_article; ambiguous_document
+TT1326,v2,extracted_no_detected_issue,2,0,,
+TT1327,v2,extracted_no_detected_issue,2,0,,
+TT1328,v2,extracted_no_detected_issue,4,0,,
+TT1329,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT1330,v2,partial_or_needs_review,3,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT1331,v2,extracted_no_detected_issue,5,0,,
+TT1332,v2,partial_or_needs_review,11,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT1333,v2,extracted_no_detected_issue,3,0,,
+TT1334,v2,partial_or_needs_review,2,0,,unlinked_article
+TT1335,v2,extracted_no_detected_issue,3,0,,
+TT1336,v2,extracted_no_detected_issue,4,0,,
+TT1337,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article; document_without_article
+TT1338,v2,extracted_no_detected_issue,4,0,,
+TT1339,v2,extracted_no_detected_issue,3,0,,
+TT1340,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1341,v2,extracted_no_detected_issue,2,0,,
+TT1342,v2,extracted_no_detected_issue,3,0,,
+TT1343,v2,extracted_no_detected_issue,2,0,,
+TT1344,v2,extracted_no_detected_issue,3,0,,
+TT1345,v2,extracted_no_detected_issue,3,0,,
+TT1346,v3,some_corpus_text,2,0,1,168/2024/NĐ-CP 7: corpus_full_text | 168/2024/NĐ-CP 12: corpus_full_text | TCVN 5756:2017 Mục 3.1: source_identified_no_full_text
+TT1347,v2,partial_or_needs_review,3,0,,inferred_article; document_without_article
+TT1348,v2,extracted_no_detected_issue,3,0,,
+TT1349,v2,extracted_no_detected_issue,3,0,,
+TT1350,v2,extracted_no_detected_issue,3,0,,
+TT1351,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT1352,v2,extracted_no_detected_issue,3,0,,
+TT1353,v2,extracted_no_detected_issue,2,0,,
+TT1354,v2,partial_or_needs_review,2,0,,unlinked_article
+TT1355,v2,extracted_no_detected_issue,2,0,,
+TT1356,v2,extracted_no_detected_issue,3,0,,
+TT1357,v2,extracted_no_detected_issue,2,0,,
+TT1358,v2,extracted_no_detected_issue,2,0,,
+TT1359,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT1360,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article
+TT1361,v2,partial_or_needs_review,2,0,,unlinked_article
+TT1362,v2,extracted_no_detected_issue,3,0,,
+TT1363,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1364,v2,extracted_no_detected_issue,3,0,,
+TT1365,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT1366,v2,partial_or_needs_review,2,0,,unlinked_article
+TT1367,v2,partial_or_needs_review,7,0,,unlinked_article
+TT1368,v2,extracted_no_detected_issue,4,0,,
+TT1369,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1370,v2,extracted_no_detected_issue,2,0,,
+TT1371,v2,extracted_no_detected_issue,2,0,,
+TT1372,v2,partial_or_needs_review,2,0,,unlinked_article; web_document_link_only; missing_document_or_article; document_without_article
+TT1373,v2,extracted_no_detected_issue,2,0,,
+TT1374,v2,partial_or_needs_review,11,0,,unlinked_article
+TT1375,v2,extracted_no_detected_issue,11,0,,
+TT1376,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT1377,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article
+TT1378,v2,extracted_no_detected_issue,3,0,,
+TT1379,v2,extracted_no_detected_issue,2,0,,
+TT1380,v2,extracted_no_detected_issue,2,0,,
+TT1381,v2,extracted_no_detected_issue,3,0,,
+TT1382,v2,extracted_no_detected_issue,3,0,,
+TT1383,v2,extracted_no_detected_issue,2,0,,
+TT1384,v2,partial_or_needs_review,1,0,,weak_document_association
+TT1385,v2,partial_or_needs_review,5,0,,web_document_link_only; missing_document_or_article; inferred_article
+TT1386,v2,extracted_no_detected_issue,3,0,,
+TT1387,v2,extracted_no_detected_issue,2,0,,
+TT1388,v2,extracted_no_detected_issue,3,0,,
+TT1389,v2,extracted_no_detected_issue,3,0,,
+TT1390,v2,extracted_no_detected_issue,3,0,,
+TT1391,v2,extracted_no_detected_issue,4,0,,
+TT1392,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1393,v2,extracted_no_detected_issue,4,0,,
+TT1394,v2,extracted_no_detected_issue,3,0,,
+TT1395,v2,extracted_no_detected_issue,4,0,,
+TT1396,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT1397,v2,extracted_no_detected_issue,3,0,,
+TT1398,v2,partial_or_needs_review,2,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT1399,v2,partial_or_needs_review,4,0,,unlinked_article
+TT1400,v2,extracted_no_detected_issue,3,0,,
+TT1401,v2,extracted_no_detected_issue,4,0,,
+TT1402,v2,extracted_no_detected_issue,4,0,,
+TT1403,v2,extracted_no_detected_issue,2,0,,
+TT1404,v2,extracted_no_detected_issue,3,0,,
+TT1405,v2,extracted_no_detected_issue,3,0,,
+TT1406,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT1407,v2,extracted_no_detected_issue,3,0,,
+TT1408,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1409,v2,extracted_no_detected_issue,3,0,,
+TT1410,v2,extracted_no_detected_issue,3,0,,
+TT1411,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1412,v2,extracted_no_detected_issue,2,0,,
+TT1413,v2,extracted_no_detected_issue,2,0,,
+TT1414,v2,extracted_no_detected_issue,5,0,,
+TT1415,v2,extracted_no_detected_issue,3,0,,
+TT1416,v2,extracted_no_detected_issue,3,0,,
+TT1417,v2,extracted_no_detected_issue,2,0,,
+TT1418,v2,extracted_no_detected_issue,2,0,,
+TT1419,v2,extracted_no_detected_issue,4,0,,
+TT1420,v2,extracted_no_detected_issue,3,0,,
+TT1421,v2,extracted_no_detected_issue,2,0,,
+TT1422,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1423,v2,extracted_no_detected_issue,4,0,,
+TT1424,v2,extracted_no_detected_issue,3,0,,
+TT1425,v2,partial_or_needs_review,1,0,,document_without_article; web_document_link_only
+TT1426,v2,extracted_no_detected_issue,2,0,,
+TT1427,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1428,v2,partial_or_needs_review,4,0,,unlinked_article
+TT1429,v2,extracted_no_detected_issue,3,0,,
+TT1430,v2,partial_or_needs_review,7,0,,unlinked_article; amended_version_review
+TT1431,v2,extracted_no_detected_issue,4,0,,
+TT1432,v2,extracted_no_detected_issue,4,0,,
+TT1433,v2,extracted_no_detected_issue,2,0,,
+TT1434,v2,extracted_no_detected_issue,4,0,,
+TT1435,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT1436,v2,extracted_no_detected_issue,4,0,,
+TT1437,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1438,v2,extracted_no_detected_issue,2,0,,
+TT1439,v2,extracted_no_detected_issue,1,0,,
+TT1440,v2,extracted_no_detected_issue,1,0,,
+TT1441,v2,partial_or_needs_review,4,0,,unlinked_article; document_without_article
+TT1442,v2,partial_or_needs_review,5,0,,amended_version_review
+TT1443,v2,extracted_no_detected_issue,3,0,,
+TT1444,v2,extracted_no_detected_issue,1,0,,
+TT1445,v2,extracted_no_detected_issue,3,0,,
+TT1446,v2,partial_or_needs_review,3,0,,weak_document_association
+TT1447,v2,extracted_no_detected_issue,3,0,,
+TT1448,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article
+TT1449,v2,extracted_no_detected_issue,2,0,,
+TT1450,v2,extracted_no_detected_issue,3,0,,
+TT1451,v2,partial_or_needs_review,3,0,,missing_document_or_article
+TT1452,v2,partial_or_needs_review,3,0,,document_without_article
+TT1453,v2,extracted_no_detected_issue,4,0,,
+TT1454,v2,extracted_no_detected_issue,2,0,,
+TT1455,v2,partial_or_needs_review,3,0,,missing_document_or_article
+TT1456,v2,extracted_no_detected_issue,3,0,,
+TT1457,v2,extracted_no_detected_issue,2,0,,
+TT1458,v2,extracted_no_detected_issue,2,0,,
+TT1459,v2,extracted_no_detected_issue,2,0,,
+TT1460,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1461,v2,extracted_no_detected_issue,3,0,,
+TT1462,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1463,v2,partial_or_needs_review,3,0,,inferred_article
+TT1464,v2,extracted_no_detected_issue,3,0,,
+TT1465,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1466,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1467,v2,extracted_no_detected_issue,3,0,,
+TT1468,v2,extracted_no_detected_issue,3,0,,
+TT1469,v2,extracted_no_detected_issue,3,0,,
+TT1470,v2,extracted_no_detected_issue,2,0,,
+TT1471,v3,verified_excerpt_partial,0,1,4,35/2024/TT-BGTVT 34: source_identified_no_full_text | 35/2024/TT-BGTVT 17: source_identified_no_full_text | 35/2024/TT-BGTVT 29: source_identified_no_full_text | 35/2024/TT-BGTVT 36: source_matched_user_excerpt | 35/2024/TT-BGTVT 33: source_identified_no_full_text
+TT1472,v2,extracted_no_detected_issue,3,0,,
+TT1473,v2,partial_or_needs_review,4,0,,amended_version_review; inferred_article; document_without_article
+TT1474,v2,partial_or_needs_review,4,0,,unlinked_article
+TT1475,v2,extracted_no_detected_issue,3,0,,
+TT1476,v2,extracted_no_detected_issue,4,0,,
+TT1477,v2,partial_or_needs_review,4,0,,weak_document_association
+TT1478,v2,partial_or_needs_review,4,0,,unlinked_article; web_document_link_only; missing_document_or_article; ambiguous_document; inferred_article; document_without_article
+TT1479,v2,partial_or_needs_review,3,0,,weak_document_association; amended_version_review; document_without_article
+TT1480,v2,partial_or_needs_review,1,0,,unlinked_article; document_without_article
+TT1481,v2,partial_or_needs_review,4,0,,document_without_article
+TT1482,v2,partial_or_needs_review,3,0,,weak_document_association; amended_version_review; document_without_article
+TT1483,v2,partial_or_needs_review,7,0,,amended_version_review; document_without_article
+TT1484,v2,partial_or_needs_review,2,0,,document_without_article
+TT1485,v2,partial_or_needs_review,4,0,,weak_document_association; amended_version_review; inferred_article; document_without_article
+TT1486,v2,partial_or_needs_review,4,0,,inferred_article; document_without_article
+TT1487,v2,partial_or_needs_review,3,0,,unlinked_article; amended_version_review; document_without_article
+TT1488,v2,partial_or_needs_review,2,0,,unlinked_article; amended_version_review; document_without_article
+TT1489,v3,source_identified_text_missing,0,0,5,51/2025/TT-BCA 36: source_identified_no_full_text | 51/2025/TT-BCA 37: source_identified_no_full_text | 51/2025/TT-BCA 39: source_identified_no_full_text | 51/2025/TT-BCA 55: source_identified_no_full_text | 51/2025/TT-BCA 42: source_identified_no_full_text
+TT1490,v2,partial_or_needs_review,2,0,,document_without_article
+TT1491,v2,partial_or_needs_review,2,0,,amended_version_review; document_without_article
+TT1492,v2,partial_or_needs_review,3,0,,document_without_article
+TT1493,v2,partial_or_needs_review,2,0,,amended_version_review; document_without_article
+TT1494,v2,partial_or_needs_review,8,0,,weak_document_association; amended_version_review; document_without_article
+TT1495,v2,partial_or_needs_review,2,0,,document_without_article
+TT1496,v2,partial_or_needs_review,2,0,,unlinked_article; document_without_article
+TT1497,v2,partial_or_needs_review,2,0,,unlinked_article; amended_version_review; document_without_article
+TT1498,v2,partial_or_needs_review,2,0,,unlinked_article; amended_version_review; document_without_article
+TT1499,v2,partial_or_needs_review,7,0,,document_without_article
+TT1500,v2,partial_or_needs_review,2,0,,unlinked_article; document_without_article
+TT1501,v2,partial_or_needs_review,2,0,,weak_document_association; amended_version_review; document_without_article
+TT1502,v2,partial_or_needs_review,3,0,,amended_version_review; inferred_article; document_without_article
+TT1503,v2,partial_or_needs_review,2,0,,weak_document_association; document_without_article
+TT1504,v2,partial_or_needs_review,3,0,,document_without_article; inferred_article
+TT1505,v2,partial_or_needs_review,2,0,,amended_version_review; document_without_article
+TT1506,v2,partial_or_needs_review,2,0,,unlinked_article; amended_version_review; document_without_article
+TT1507,v2,partial_or_needs_review,3,0,,amended_version_review; inferred_article; document_without_article
+TT1508,v2,partial_or_needs_review,2,0,,weak_document_association; document_without_article
+TT1509,v2,partial_or_needs_review,2,0,,unlinked_article; document_without_article
+TT1510,v2,partial_or_needs_review,2,0,,unlinked_article; document_without_article
+TT1511,v2,partial_or_needs_review,3,0,,document_without_article; inferred_article
+TT1512,v2,partial_or_needs_review,2,0,,unlinked_article; document_without_article
+TT1513,v2,partial_or_needs_review,4,0,,weak_document_association; amended_version_review; inferred_article; document_without_article
+TT1514,v2,partial_or_needs_review,3,0,,document_without_article
+TT1515,v2,partial_or_needs_review,3,0,,weak_document_association; amended_version_review; document_without_article
+TT1516,v2,partial_or_needs_review,4,0,,weak_document_association; amended_version_review; inferred_article; document_without_article
+TT1517,v2,partial_or_needs_review,3,0,,amended_version_review; inferred_article; document_without_article
+TT1518,v2,partial_or_needs_review,3,0,,weak_document_association; amended_version_review; document_without_article
+TT1519,v2,partial_or_needs_review,2,0,,unlinked_article; document_without_article
+TT1520,v2,partial_or_needs_review,4,0,,unlinked_article; weak_document_association; amended_version_review; document_without_article
+TT1521,v2,partial_or_needs_review,6,0,,amended_version_review; document_without_article
+TT1522,v3,source_identified_text_missing,0,0,2,1659/NQ-UBTVQH15 1: source_identified_no_full_text | 202/2025/QH15 1: source_identified_no_full_text
+TT1523,v2,partial_or_needs_review,3,0,,weak_document_association; amended_version_review; document_without_article
+TT1524,v2,partial_or_needs_review,4,0,,unlinked_article; amended_version_review; document_without_article
+TT1525,v3,source_identified_text_missing,0,0,2,1662/NQ-UBTVQH15 1: source_identified_no_full_text | 202/2025/QH15 1: source_identified_no_full_text
+TT1526,v2,partial_or_needs_review,3,0,,unlinked_article; amended_version_review; document_without_article
+TT1527,v2,partial_or_needs_review,2,0,,document_without_article
+TT1528,v2,partial_or_needs_review,1,0,,unlinked_article; document_without_article
+TT1529,v2,partial_or_needs_review,2,0,,unlinked_article; document_without_article
+TT1530,v2,partial_or_needs_review,4,0,,document_without_article
+TT1531,v2,partial_or_needs_review,7,0,,missing_document_or_article; amended_version_review; inferred_article; document_without_article
+TT1532,v2,partial_or_needs_review,4,0,,weak_document_association; amended_version_review; inferred_article; document_without_article
+TT1533,v2,partial_or_needs_review,3,0,,amended_version_review; document_without_article
+TT1534,v2,partial_or_needs_review,2,0,,document_without_article
+TT1535,v2,partial_or_needs_review,3,0,,document_without_article
+TT1536,v2,partial_or_needs_review,2,0,,amended_version_review; document_without_article
+TT1537,v2,partial_or_needs_review,3,0,,unlinked_article; document_without_article
+TT1538,v2,partial_or_needs_review,4,0,,inferred_article; document_without_article
+TT1539,v2,partial_or_needs_review,2,0,,amended_version_review; document_without_article
+TT1540,v2,partial_or_needs_review,2,0,,unlinked_article; document_without_article
+TT1541,v2,partial_or_needs_review,5,0,,amended_version_review; inferred_article; document_without_article
+TT1542,v2,partial_or_needs_review,3,0,,unlinked_article; document_without_article; inferred_article
+TT1543,v2,partial_or_needs_review,3,0,,unlinked_article; amended_version_review; document_without_article
+TT1544,v2,partial_or_needs_review,2,0,,amended_version_review; document_without_article
+TT1545,v2,partial_or_needs_review,2,0,,amended_version_review; document_without_article
+TT1546,v3,verified_excerpt_partial,0,1,1,1682/NQ-UBTVQH15 1: source_matched_user_excerpt | 202/2025/QH15 1: source_identified_no_full_text
+TT1547,v2,partial_or_needs_review,4,0,,inferred_article; document_without_article
+TT1548,v2,partial_or_needs_review,3,0,,unlinked_article; document_without_article
+TT1549,v2,partial_or_needs_review,6,0,,amended_version_review; document_without_article
+TT1550,v2,partial_or_needs_review,4,0,,amended_version_review; document_without_article
+TT1551,v2,partial_or_needs_review,3,0,,amended_version_review; document_without_article
+TT1552,v2,partial_or_needs_review,8,0,,inferred_article; document_without_article
+TT1553,v2,partial_or_needs_review,3,0,,weak_document_association; amended_version_review; document_without_article
+TT1554,v2,partial_or_needs_review,3,0,,amended_version_review; inferred_article; document_without_article
+TT1555,v2,partial_or_needs_review,3,0,,amended_version_review; inferred_article; document_without_article
+TT1556,v2,partial_or_needs_review,2,0,,unlinked_article; document_without_article
+TT1557,v2,partial_or_needs_review,4,0,,weak_document_association; amended_version_review; inferred_article; document_without_article
+TT1558,v2,partial_or_needs_review,2,0,,weak_document_association; amended_version_review; document_without_article
+TT1559,v2,partial_or_needs_review,2,0,,weak_document_association; amended_version_review; document_without_article
+TT1560,v2,partial_or_needs_review,3,0,,amended_version_review; inferred_article; document_without_article
+TT1561,v2,partial_or_needs_review,3,0,,document_without_article; inferred_article
+TT1562,v2,partial_or_needs_review,3,0,,amended_version_review; inferred_article; document_without_article
+TT1563,v2,partial_or_needs_review,4,0,,weak_document_association; amended_version_review; inferred_article; document_without_article
+TT1564,v2,partial_or_needs_review,3,0,,weak_document_association; amended_version_review; document_without_article
+TT1565,v2,partial_or_needs_review,2,0,,amended_version_review; document_without_article
+TT1566,v2,partial_or_needs_review,3,0,,document_without_article; inferred_article
+TT1567,v2,partial_or_needs_review,3,0,,unlinked_article; amended_version_review; document_without_article
+TT1568,v2,partial_or_needs_review,3,0,,unlinked_article; web_document_link_only; missing_document_or_article; document_without_article
+TT1569,v2,partial_or_needs_review,3,0,,amended_version_review; inferred_article; document_without_article
+TT1570,v2,partial_or_needs_review,3,0,,unlinked_article; amended_version_review; document_without_article
+TT1571,v2,partial_or_needs_review,2,0,,weak_document_association; amended_version_review; document_without_article
+TT1572,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article; amended_version_review; document_without_article
+TT1573,v3,some_corpus_text,1,0,1,3059/CĐBVN-TCGT Công văn: corpus_full_text | QCVN 41:2024/BGTVT 38: source_identified_no_full_text
+TT1574,v2,extracted_no_detected_issue,2,0,,
+TT1576,v2,extracted_no_detected_issue,2,0,,
+TT1577,v2,partial_or_needs_review,1,0,,document_without_article
+TT1579,v2,partial_or_needs_review,1,0,,document_without_article
+TT1580,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1581,v2,extracted_no_detected_issue,3,0,,
+TT1582,v2,extracted_no_detected_issue,2,0,,
+TT1583,v2,extracted_no_detected_issue,2,0,,
+TT1584,v2,extracted_no_detected_issue,2,0,,
+TT1585,v2,extracted_no_detected_issue,2,0,,
+TT1586,v2,partial_or_needs_review,1,0,,weak_document_association
+TT1587,v2,extracted_no_detected_issue,2,0,,
+TT1588,v2,extracted_no_detected_issue,3,0,,
+TT1589,v2,extracted_no_detected_issue,2,0,,
+TT1590,v2,extracted_no_detected_issue,2,0,,
+TT1591,v2,extracted_no_detected_issue,2,0,,
+TT1592,v2,extracted_no_detected_issue,2,0,,
+TT1593,v2,extracted_no_detected_issue,2,0,,
+TT1594,v2,extracted_no_detected_issue,2,0,,
+TT1595,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1596,v2,extracted_no_detected_issue,5,0,,
+TT1597,v2,extracted_no_detected_issue,3,0,,
+TT1598,v2,partial_or_needs_review,3,0,,unlinked_article; document_without_article
+TT1599,v2,extracted_no_detected_issue,3,0,,
+TT1600,v2,partial_or_needs_review,3,0,,weak_document_association
+TT1601,v2,extracted_no_detected_issue,2,0,,
+TT1602,v2,extracted_no_detected_issue,4,0,,
+TT1603,v2,partial_or_needs_review,5,0,,document_without_article
+TT1604,v2,partial_or_needs_review,3,0,,document_without_article
+TT1605,v2,extracted_no_detected_issue,3,0,,
+TT1606,v2,extracted_no_detected_issue,3,0,,
+TT1607,v2,extracted_no_detected_issue,3,0,,
+TT1608,v2,extracted_no_detected_issue,3,0,,
+TT1609,v2,extracted_no_detected_issue,3,0,,
+TT1610,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT1611,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1612,v2,extracted_no_detected_issue,3,0,,
+TT1613,v2,extracted_no_detected_issue,3,0,,
+TT1614,v2,extracted_no_detected_issue,4,0,,
+TT1615,v2,extracted_no_detected_issue,3,0,,
+TT1616,v2,extracted_no_detected_issue,3,0,,
+TT1617,v2,extracted_no_detected_issue,3,0,,
+TT1618,v2,extracted_no_detected_issue,4,0,,
+TT1619,v2,extracted_no_detected_issue,3,0,,
+TT1620,v2,extracted_no_detected_issue,3,0,,
+TT1621,v2,partial_or_needs_review,3,0,,ambiguous_document
+TT1622,v2,extracted_no_detected_issue,3,0,,
+TT1623,v2,extracted_no_detected_issue,3,0,,
+TT1624,v2,extracted_no_detected_issue,3,0,,
+TT1625,v2,extracted_no_detected_issue,2,0,,
+TT1626,v2,partial_or_needs_review,3,0,,weak_document_association
+TT1627,v2,partial_or_needs_review,2,0,,weak_document_association
+TT1628,v3,all_listed_refs_corpus_text,3,0,0,36/2024/QH15 24: corpus_full_text | 36/2024/QH15 5: corpus_full_text | 36/2024/QH15 11: corpus_full_text
+TT1629,v2,extracted_no_detected_issue,3,0,,
+TT1630,v2,extracted_no_detected_issue,3,0,,
+TT1631,v2,extracted_no_detected_issue,3,0,,
+TT1632,v2,partial_or_needs_review,3,0,,document_without_article
+TT1633,v2,extracted_no_detected_issue,3,0,,
+TT1634,v2,extracted_no_detected_issue,3,0,,
+TT1635,v2,extracted_no_detected_issue,3,0,,
+TT1636,v2,extracted_no_detected_issue,3,0,,
+TT1637,v2,extracted_no_detected_issue,3,0,,
+TT1638,v2,extracted_no_detected_issue,3,0,,
+TT1639,v2,extracted_no_detected_issue,2,0,,
+TT1640,v2,extracted_no_detected_issue,3,0,,
+TT1641,v2,extracted_no_detected_issue,4,0,,
+TT1642,v2,extracted_no_detected_issue,3,0,,
+TT1643,v2,extracted_no_detected_issue,3,0,,
+TT1644,v2,extracted_no_detected_issue,4,0,,
+TT1645,v2,extracted_no_detected_issue,3,0,,
+TT1646,v2,extracted_no_detected_issue,3,0,,
+TT1647,v2,extracted_no_detected_issue,3,0,,
+TT1648,v2,extracted_no_detected_issue,3,0,,
+TT1649,v2,partial_or_needs_review,3,0,,weak_document_association
+TT1650,v2,extracted_no_detected_issue,3,0,,
+TT1651,v2,partial_or_needs_review,4,0,,unlinked_article
+TT1652,v2,extracted_no_detected_issue,3,0,,
+TT1653,v2,extracted_no_detected_issue,2,0,,
+TT1654,v2,extracted_no_detected_issue,3,0,,
+TT1655,v2,extracted_no_detected_issue,3,0,,
+TT1656,v2,extracted_no_detected_issue,3,0,,
+TT1657,v2,extracted_no_detected_issue,3,0,,
+TT1658,v2,extracted_no_detected_issue,3,0,,
+TT1659,v2,extracted_no_detected_issue,3,0,,
+TT1660,v2,extracted_no_detected_issue,4,0,,
+TT1661,v2,extracted_no_detected_issue,3,0,,
+TT1662,v2,extracted_no_detected_issue,3,0,,
+TT1663,v2,extracted_no_detected_issue,3,0,,
+TT1664,v2,extracted_no_detected_issue,4,0,,
+TT1665,v2,extracted_no_detected_issue,3,0,,
+TT1666,v2,extracted_no_detected_issue,3,0,,
+TT1667,v2,extracted_no_detected_issue,3,0,,
+TT1670,v2,partial_or_needs_review,3,0,,web_document_link_only; missing_document_or_article
+TT1671,v2,extracted_no_detected_issue,2,0,,
+TT1672,v2,extracted_no_detected_issue,2,0,,
+TT1673,v2,extracted_no_detected_issue,2,0,,
+TT1674,v3,verified_excerpt_partial,0,3,2,100/2015/QH13 263: source_matched_user_excerpt | 100/2015/QH13 1: source_identified_no_full_text | 100/2015/QH13 29: source_matched_user_excerpt | 100/2015/QH13 2: source_identified_no_full_text | 100/2015/QH13 31: source_matched_user_excerpt
+TT1675,v2,extracted_no_detected_issue,2,0,,
+TT1676,v2,extracted_no_detected_issue,3,0,,
+TT1677,v2,extracted_no_detected_issue,3,0,,
+TT1678,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1679,v2,extracted_no_detected_issue,3,0,,
+TT1680,v2,partial_or_needs_review,3,0,,weak_document_association
+TT1681,v2,extracted_no_detected_issue,3,0,,
+TT1682,v2,extracted_no_detected_issue,3,0,,
+TT1683,v2,extracted_no_detected_issue,6,0,,
+TT1684,v2,extracted_no_detected_issue,4,0,,
+TT1685,v2,extracted_no_detected_issue,4,0,,
+TT1686,v2,extracted_no_detected_issue,4,0,,
+TT1687,v2,extracted_no_detected_issue,7,0,,
+TT1688,v2,extracted_no_detected_issue,4,0,,
+TT1689,v2,partial_or_needs_review,2,0,,missing_document_or_article
+TT1690,v2,partial_or_needs_review,4,0,,unlinked_article
+TT1691,v2,extracted_no_detected_issue,3,0,,
+TT1692,v2,extracted_no_detected_issue,3,0,,
+TT1693,v2,partial_or_needs_review,2,0,,document_without_article
+TT1694,v2,extracted_no_detected_issue,4,0,,
+TT1695,v2,partial_or_needs_review,4,0,,unlinked_article
+TT1696,v2,extracted_no_detected_issue,3,0,,
+TT1697,v2,extracted_no_detected_issue,4,0,,
+TT1698,v2,extracted_no_detected_issue,3,0,,
+TT1699,v2,extracted_no_detected_issue,2,0,,
+TT1700,v2,extracted_no_detected_issue,4,0,,
+TT1701,v2,extracted_no_detected_issue,5,0,,
+TT1702,v2,extracted_no_detected_issue,4,0,,
+TT1703,v2,extracted_no_detected_issue,2,0,,
+TT1704,v2,extracted_no_detected_issue,2,0,,
+TT1705,v2,extracted_no_detected_issue,3,0,,
+TT1708,v2,extracted_no_detected_issue,2,0,,
+TT1709,v2,extracted_no_detected_issue,3,0,,
+TT1710,v2,extracted_no_detected_issue,4,0,,
+TT1712,v2,partial_or_needs_review,3,0,,weak_document_association
+TT1713,v2,extracted_no_detected_issue,3,0,,
+TT1714,v2,extracted_no_detected_issue,4,0,,
+TT1715,v2,extracted_no_detected_issue,2,0,,
+TT1716,v2,extracted_no_detected_issue,2,0,,
+TT1717,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT1718,v2,extracted_no_detected_issue,3,0,,
+TT1719,v2,extracted_no_detected_issue,3,0,,
+TT1721,v2,partial_or_needs_review,2,0,,weak_document_association
+TT1722,v2,extracted_no_detected_issue,5,0,,
+TT1723,v2,extracted_no_detected_issue,3,0,,
+TT1724,v2,extracted_no_detected_issue,4,0,,
+TT1725,v2,partial_or_needs_review,3,0,,unlinked_article; document_without_article
+TT1726,v2,partial_or_needs_review,5,0,,unlinked_article; web_document_link_only; missing_document_or_article; ambiguous_document; document_without_article
+TT1727,v2,extracted_no_detected_issue,3,0,,
+TT1728,v2,extracted_no_detected_issue,3,0,,
+TT1729,v2,extracted_no_detected_issue,1,0,,
+TT1730,v2,extracted_no_detected_issue,1,0,,
+TT1731,v2,extracted_no_detected_issue,4,0,,
+TT1732,v2,extracted_no_detected_issue,4,0,,
+TT1733,v2,partial_or_needs_review,4,0,,missing_document_or_article; document_without_article; web_document_link_only
+TT1734,v2,extracted_no_detected_issue,7,0,,
+TT1735,v2,extracted_no_detected_issue,1,0,,
+TT1736,v2,extracted_no_detected_issue,3,0,,
+TT1737,v2,partial_or_needs_review,2,0,,missing_document_or_article
+TT1738,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article; document_without_article
+TT1739,v2,extracted_no_detected_issue,2,0,,
+TT1740,v2,partial_or_needs_review,1,0,,weak_document_association
+TT1741,v2,extracted_no_detected_issue,3,0,,
+TT1742,v2,partial_or_needs_review,4,0,,web_document_link_only; missing_document_or_article
+TT1743,v2,extracted_no_detected_issue,2,0,,
+TT1744,v2,extracted_no_detected_issue,3,0,,
+TT1745,v2,partial_or_needs_review,3,0,,unlinked_article; missing_document_or_article
+TT1746,v2,partial_or_needs_review,13,0,,unlinked_article; weak_document_association; document_without_article
+TT1747,v2,partial_or_needs_review,6,0,,whole_article_fallback
+TT1748,v2,extracted_no_detected_issue,4,0,,
+TT1749,v2,extracted_no_detected_issue,4,0,,
+TT1750,v2,extracted_no_detected_issue,2,0,,
+TT1751,v2,extracted_no_detected_issue,2,0,,
+TT1752,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1753,v2,extracted_no_detected_issue,4,0,,
+TT1754,v2,extracted_no_detected_issue,6,0,,
+TT1755,v2,partial_or_needs_review,3,0,,unlinked_article; missing_document_or_article; whole_article_fallback; document_without_article
+TT1756,v2,partial_or_needs_review,8,0,,whole_article_fallback
+TT1757,v3,verified_excerpt_partial,0,4,2,15/2012/QH13 86: source_matched_user_excerpt | 15/2012/QH13 1: source_identified_no_full_text | 15/2012/QH13 73: source_matched_user_excerpt | 296/2025/NĐ-CP 10: source_matched_user_excerpt | 296/2025/NĐ-CP 13: source_identified_no_full_text | 296/2025/NĐ-CP 12: source_matched_user_excerpt
+TT1758,v2,partial_or_needs_review,4,0,,document_without_article
+TT1759,v2,extracted_no_detected_issue,4,0,,
+TT1760,v2,partial_or_needs_review,2,0,,document_without_article
+TT1761,v2,extracted_no_detected_issue,3,0,,
+TT1762,v2,extracted_no_detected_issue,2,0,,
+TT1763,v2,partial_or_needs_review,5,0,,unlinked_article; whole_article_fallback
+TT1764,v2,partial_or_needs_review,2,0,,document_without_article
+TT1765,v2,partial_or_needs_review,6,0,,web_document_link_only; missing_document_or_article
+TT1766,v2,partial_or_needs_review,7,0,,document_without_article
+TT1767,v2,extracted_no_detected_issue,4,0,,
+TT1768,v2,extracted_no_detected_issue,4,0,,
+TT1769,v2,partial_or_needs_review,2,0,,document_without_article
+TT1770,v2,extracted_no_detected_issue,4,0,,
+TT1771,v2,extracted_no_detected_issue,3,0,,
+TT1772,v2,partial_or_needs_review,3,0,,weak_document_association
+TT1773,v2,partial_or_needs_review,1,0,,weak_document_association
+TT1774,v2,extracted_no_detected_issue,3,0,,
+TT1775,v3,source_identified_text_missing,0,0,2,QCVN 41:2024/BGTVT Phụ lục A Mục A.1: source_identified_no_full_text | QCVN 41:2024/BGTVT 6: source_identified_no_full_text
+TT1776,v2,extracted_no_detected_issue,3,0,,
+TT1777,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1778,v2,partial_or_needs_review,4,0,,whole_article_fallback
+TT1779,v2,extracted_no_detected_issue,4,0,,
+TT1780,v2,partial_or_needs_review,4,0,,inferred_article
+TT1781,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1782,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1783,v2,partial_or_needs_review,2,0,,unlinked_article
+TT1784,v2,partial_or_needs_review,1,0,,unlinked_article; missing_document_or_article; inferred_article; document_without_article
+TT1785,v2,partial_or_needs_review,3,0,,inferred_article
+TT1786,v2,extracted_no_detected_issue,3,0,,
+TT1787,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1788,v3,verified_excerpt_partial,0,2,1,81/2026/NĐ-CP 13: source_identified_no_full_text | 81/2026/NĐ-CP 41: source_matched_user_excerpt | Luật Đường sắt 2025 6: source_matched_user_excerpt
+TT1789,v3,verified_excerpt_partial,0,2,1,81/2026/NĐ-CP 13: source_identified_no_full_text | 81/2026/NĐ-CP 41: source_matched_user_excerpt | Luật Đường sắt 2025 4: source_matched_user_excerpt
+TT1790,v2,partial_or_needs_review,4,0,,unlinked_article; web_document_link_only; missing_document_or_article; inferred_article
+TT1791,v2,partial_or_needs_review,8,0,,web_document_link_only; missing_document_or_article; document_without_article; inferred_article
+TT1795,v2,extracted_no_detected_issue,3,0,,
+TT1796,v2,extracted_no_detected_issue,3,0,,
+TT1798,v2,partial_or_needs_review,2,0,,document_without_article
+TT1799,v2,partial_or_needs_review,3,0,,unlinked_article; document_without_article
+TT1800,v2,extracted_no_detected_issue,2,0,,
+TT1801,v2,partial_or_needs_review,1,0,,unlinked_article; web_document_link_only; missing_document_or_article
+TT1802,v3,verified_excerpt_partial,0,3,2,81/2026/NĐ-CP 13: source_identified_no_full_text | 81/2026/NĐ-CP 40: source_matched_user_excerpt | 81/2026/NĐ-CP 41: source_identified_no_full_text | 81/2026/NĐ-CP 3: source_matched_user_excerpt | 81/2026/NĐ-CP 47: source_matched_user_excerpt
+TT1803,v2,partial_or_needs_review,2,0,,web_document_link_only; missing_document_or_article
+TT1804,v3,verified_excerpt_partial,0,2,1,81/2026/NĐ-CP 13: source_identified_no_full_text | 81/2026/NĐ-CP 41: source_matched_user_excerpt | Luật Đường sắt 2025 53: source_matched_user_excerpt
+TT1806,v2,partial_or_needs_review,3,0,,unlinked_article
+TT1807,v2,partial_or_needs_review,1,0,,web_document_link_only; missing_document_or_article
+TT1808,v2,extracted_no_detected_issue,8,0,,
+TT1809,v2,partial_or_needs_review,2,0,,missing_document_or_article
+TT1810,v2,partial_or_needs_review,2,0,,missing_document_or_article
+TT1811,v2,partial_or_needs_review,2,0,,missing_document_or_article
+TT1812,v2,partial_or_needs_review,5,0,,whole_article_fallback
+TT1813,v2,partial_or_needs_review,4,0,,whole_article_fallback
+TT1814,v2,partial_or_needs_review,3,0,,multiple_article_matches; inferred_article
+TT1815,v2,partial_or_needs_review,2,0,,missing_document_or_article; document_without_article
+TT1816,v2,partial_or_needs_review,7,0,,web_document_link_only; missing_document_or_article; weak_document_association
+TT1817,v2,partial_or_needs_review,7,0,,whole_article_fallback
+TT1818,v2,partial_or_needs_review,5,0,,missing_document_or_article
+TT1819,v2,extracted_no_detected_issue,5,0,,
+TT1820,v2,partial_or_needs_review,1,0,,missing_document_or_article
+TT1821,v2,partial_or_needs_review,4,0,,missing_document_or_article; web_document_link_only
+TT1822,v2,partial_or_needs_review,6,0,,missing_document_or_article; whole_article_fallback; web_document_link_only
+TT1823,v2,extracted_no_detected_issue,4,0,,
+TT1824,v2,extracted_no_detected_issue,1,0,,
+TT1825,v2,partial_or_needs_review,6,0,,web_document_link_only; missing_document_or_article
+TT1826,v2,extracted_no_detected_issue,2,0,,
+TT1827,v2,partial_or_needs_review,4,0,,missing_document_or_article
+TT1828,v2,partial_or_needs_review,5,0,,missing_document_or_article
+TT1829,v2,partial_or_needs_review,3,0,,unlinked_article; missing_document_or_article
+TT1830,v2,partial_or_needs_review,2,0,,unlinked_article; inferred_article
+TT1831,v2,extracted_no_detected_issue,4,0,,
+TT1832,v2,partial_or_needs_review,2,0,,multiple_article_matches
+TT1833,v2,partial_or_needs_review,1,0,,multiple_article_matches
+TT1834,v2,partial_or_needs_review,1,0,,multiple_article_matches
+TT1835,v2,partial_or_needs_review,1,0,,multiple_article_matches
+TT1836,v2,partial_or_needs_review,1,0,,multiple_article_matches
+TT1837,v2,extracted_no_detected_issue,3,0,,
+TT1838,v2,extracted_no_detected_issue,2,0,,
+TT1839,v2,partial_or_needs_review,4,0,,unlinked_article

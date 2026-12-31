@@ -1,0 +1,34 @@
+{
+  "dataset_sha256": "5f554c46528c59cfdfe2209cbb30d1f09bad9204549de97abfc5254b17515d50",
+  "metadata_sha256": "aa97a6fc80e4d71b96b6631b1b7d25c1588e068c8e44bd449290d03b717f4b51",
+  "audit_sha256": "d73e50db0e64ea1b4f3e4adec26646241ab010fd09c6261db0be48f7152c3239",
+  "seed": 42,
+  "n": 1699,
+  "split_counts": {
+    "test": 1599,
+    "calibration_dev": 50,
+    "calibration_validation": 50
+  },
+  "smoke": 12,
+  "temporal_candidates": 200,
+  "reserve": 50,
+  "date_range": [
+    "2007-04-10",
+    "2026-08-13"
+  ],
+  "period_counts": {
+    "before_2025": 1090,
+    "from_2025": 609
+  },
+  "source_counts": {
+    "pbgdpl.gov.vn": 97,
+    "thuvienphapluat.vn": 1602
+  },
+  "basis_status_counts": {
+    "extracted_no_detected_issue": 739,
+    "verified_excerpt_partial": 105,
+    "partial_or_needs_review": 844,
+    "some_corpus_text": 5,
+    "all_listed_refs_corpus_text": 6
+  }
+}

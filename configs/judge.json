@@ -1,0 +1,1 @@
+{"max_new_tokens":2048,"do_sample":false,"reasoning_effort":"low","rubric_version":"1.0","quantization":"nf4","rules_version":"1.0"}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "seed": 42,
+  "quantization": "nf4",
+  "max_new_tokens": 1536,
+  "do_sample": true,
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "batch_size": 1,
+  "attention": "eager",
+  "variants": ["E1","E2","E3","E4"],
+  "strict_context": true
+}
