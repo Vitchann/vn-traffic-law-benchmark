@@ -15,4 +15,5 @@ results/merged/*
 results/local/
 *.safetensors
 
+results/evaluation/
 results/eval_v2/

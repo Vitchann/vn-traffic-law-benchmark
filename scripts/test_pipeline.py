@@ -92,6 +92,8 @@ with tempfile.TemporaryDirectory() as tmp:
         archive_run(p,incoming/(j+'.zip'))
     subprocess.run([sys.executable,str(ROOT/'scripts'/'merge_results.py'),'--incoming',str(incoming),'--output',str(out)],check=True)
     assert len(read_jsonl(out/'predictions.jsonl'))==24 and len(read_jsonl(out/'judgments.jsonl'))==48
+    with (out/'human_scores_template.csv').open(encoding='utf-8-sig',newline='') as f:
+        assert all(row['score_max']=='4' for row in csv.DictReader(f))
     with (out/'dual_judge.csv').open(encoding='utf-8-sig',newline='') as f: assert len(list(csv.DictReader(f)))==24
     subprocess.run([sys.executable,str(ROOT/'scripts'/'analyze_pairs.py'),str(out)],check=True)
     with (out/'paired_deltas.csv').open(encoding='utf-8-sig',newline='') as f: assert len(list(csv.DictReader(f)))==8
@@ -173,7 +175,7 @@ eval_dir=ROOT/'notebooks'/'evaluation'
 assert len(list(eval_dir.glob('*.ipynb')))==3
 for file in eval_dir.glob('*.ipynb'):
     cells=[''.join(c['source']) for c in load_json(file)['cells'] if c['cell_type']=='code']
-    assert sha(eval_dir/'vntlqa-eval-v2.zip') in ''.join(cells)
+    assert sha(eval_dir/'vntlqa-eval.zip') in ''.join(cells)
     assert 'notebooks/evaluation/' in ''.join(cells)
 for kind in ('pho','lawvina','qa_completion','base_completion','gguf_vistral'):
     assert 'SAMPLE QUESTION' in completion_prompt(kind,'SAMPLE QUESTION')

@@ -3,19 +3,19 @@ from pathlib import Path
 import json,hashlib,re
 from make_notebooks import CHECK_SETUP,AUTH,INSTALL,md,code
 ROOT=Path(__file__).resolve().parents[1];NB=ROOT/'notebooks'/'evaluation'
-bundle=NB/'vntlqa-eval-v2.zip'
+bundle=NB/'vntlqa-eval.zip'
 hash_=hashlib.sha256(bundle.read_bytes()).hexdigest()
 setup=re.sub(r'COMMIT_SHA = "[0-9a-f]+"','COMMIT_SHA = GITHUB_REF',CHECK_SETUP)
-setup=setup.replace('BUNDLE_NAME = "vntlqa-colab-bundle.zip"','BUNDLE_NAME = "vntlqa-eval-v2.zip"')
+setup=setup.replace('BUNDLE_NAME = "vntlqa-colab-bundle.zip"','BUNDLE_NAME = "vntlqa-eval.zip"')
 setup=setup.replace('notebooks/smoke_test/{BUNDLE_NAME}','notebooks/evaluation/{BUNDLE_NAME}')
 setup=re.sub(r'BUNDLE_SHA256 = "[0-9a-f]+"',f'BUNDLE_SHA256 = "{hash_}"',setup)
 setup += '''if COLAB:
     drive.mount("/content/drive")
     INPUT_RUNS = Path("/content/drive/MyDrive/VNTLQA_runs_v3")
-    RUNS = Path("/content/drive/MyDrive/VNTLQA_eval_v2")
+    RUNS = Path("/content/drive/MyDrive/VNTLQA_eval")
 else:
     INPUT_RUNS = Path.cwd() / "results/incoming"
-    RUNS = Path.cwd() / "results/eval_v2"
+    RUNS = Path.cwd() / "results/evaluation"
 RUNS.mkdir(parents=True,exist_ok=True)
 sources = PREDICTION_PATHS or [INPUT_RUNS]
 print("Prediction sources:",sources,"| output:",RUNS)
@@ -41,7 +41,7 @@ DEVICE = None         # None tự chọn CUDA / CPU.
 '''
 py_run='''from pathlib import Path
 cmd = [sys.executable, str(ROOT/"scripts/evaluate_predictions.py"),
-       "--incoming", *map(str,sources), "--output", str(RUNS/f"python_v2_{EXPERIMENT}_{COHORT}_{SCOPE}_{RUN_TAG}"),
+       "--incoming", *map(str,sources), "--output", str(RUNS/f"python_{EXPERIMENT}_{COHORT}_{SCOPE}_{RUN_TAG}"),
        "--cohort",COHORT,"--experiment",EXPERIMENT,"--scope",SCOPE,"--batch-size",str(BATCH_SIZE)]
 if not BERTSCORE: cmd.append("--skip-bertscore")
 if BERT_REVISION: cmd += ["--bert-revision", BERT_REVISION]
@@ -56,7 +56,7 @@ write('00_python_metrics.ipynb',[md('# Python evaluation v2\nĐọc kết quả 
     code('''if BERTSCORE:
     subprocess.check_call([sys.executable,"-m","pip","install","-r",str(ROOT/"requirements-evaluation.txt")])
 '''),code(py_run),code('''import pandas as pd
-out = RUNS/f"python_v2_{EXPERIMENT}_{COHORT}_{SCOPE}_{RUN_TAG}"
+out = RUNS/f"python_{EXPERIMENT}_{COHORT}_{SCOPE}_{RUN_TAG}"
 report = pd.read_csv(out/"summary.csv")
 display(report[report["split"]=="ALL"])
 print("BERTScore:",json.loads((out/"manifest.json").read_text())["bertscore"])
@@ -66,7 +66,7 @@ for name,key in [('90_judge_gptoss','gpt_oss_20b'),('91_judge_aya','aya_32b')]:
 MODE = "plain"       # plain (chính) / rule (ablation: thêm tín hiệu Python)
 REVISION = None      # SHA của judge, pin ở validation/test/full
 RETRY_FAILED = False
-RUN_NAME = f"{{MODEL_KEY}}_v2_{{EXPERIMENT}}_{{COHORT}}_{{MODE}}_{{SCOPE}}_{{RUN_TAG}}"
+RUN_NAME = f"{{MODEL_KEY}}_{{EXPERIMENT}}_{{COHORT}}_{{MODE}}_{{SCOPE}}_{{RUN_TAG}}"
 '''
     run='''from vntlqa.judge import run
 from vntlqa.runtime import export_run

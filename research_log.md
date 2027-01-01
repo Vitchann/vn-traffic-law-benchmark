@@ -103,3 +103,8 @@ Các mẫu trống là để team điền, không phải là kết quả.
 
 - Đồng bộ 30 file theo UPDATE_CODEX.md, chuyển hai Judge sang `notebooks/evaluation/`. Kiểm tra SHA256 trước và sau đồng bộ của 34 file được bảo vệ, gồm dataset/splits, inference prompts, 14 notebook inference/check, inference bundle và kết quả hiện có; tất cả giữ nguyên byte.
 - Chạy `python scripts/test_evaluation_v2.py` và `python scripts/test_pipeline.py` thành công. Evaluation bundle SHA256 `3ca22a2a89057395ad596b75608f6a1eb0b420541e20ab36edad79a05a314c28` khớp cả ba notebook và toàn bộ 34 thành phần trong bundle khớp workspace. Không chạy inference GPU, BERTScore thật hoặc Judge thật trong lần đồng bộ này.
+
+### Chuẩn hóa tên file và thư mục
+
+- Đổi tên thành `dataset/basis_audit.csv`, `configs/rubric.json`, `scripts/test_evaluation.py`, `notebooks/evaluation/vntlqa-eval.zip`. Nội dung audit CSV và rubric JSON giữ nguyên byte. Các output mới dùng `results/evaluation/`, `MyDrive/VNTLQA_eval` và `human_scores_template.csv`. Đường dẫn inference Drive hiện có giữ nguyên để đọc checkpoint.
+- Tạo lại evaluation bundle SHA256 `06e9043f80bedaa252314ed4215f41e0bd802d324a520bdf3fd1b8fa3dc4afec` và đồng bộ ba notebook. Giữ nguyên SHA256 dataset và inference bundle. Phiên bản rubric/metrics vẫn được ghi trong cấu hình và manifest.

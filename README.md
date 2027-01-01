@@ -37,7 +37,7 @@ Xem [literature_review.md](literature_review.md) để biết nguồn, lập lu�
 |---|---|
 | `dataset/vntlqa.csv` | Bộ v3 final đổi tên, giữ nguyên từng byte; 1.699 dòng, 9 cột |
 | `dataset/vntlqa_metadata.csv` | ID, ngày đăng ISO, nguồn, độ dài, chất lượng căn cứ theo audit, phân tập |
-| `dataset/basis_audit_v3.csv` | Audit gốc v3 phục vụ truy xuất provenance, gồm cả ID đã loại; không làm đầu vào mô hình |
+| `dataset/basis_audit.csv` | Audit gốc v3 phục vụ truy xuất provenance, gồm cả ID đã loại; không làm đầu vào mô hình |
 | `dataset/split_manifest.json` | SHA256, seed, thống kê phân tập |
 | `dataset/temporal_review.csv` | Mẫu phiếu rà soát theo thời điểm (350 dòng ứng viên; đang pending) |
 | `dataset/splits/` | CSV cố định chứa ID, split và câu hỏi; 12, 100, 1.699 và test 1.599; hash trong manifest riêng |
@@ -102,7 +102,7 @@ Token riêng là tên Secrets, không phải 13 token khác nhau: có thể dùn
 | `configs/reasoning.json` | 4.096 output tokens, temperature 0.6 / top_p 0.95 / top_k 20, chế độ thinking |
 | `configs/judge.json` | rubric 2.0 (0–4), 2.048 output tokens; Aya greedy; GPT-OSS native, reasoning effort low, sampling ghi trong manifest |
 | `configs/prompts.json` | prompt inference E1–E4 giữ nguyên; trường judge 1.0 lưu provenance lịch sử |
-| configs/rubric_v2.json | rubric và prompt riêng của judge v2 |
+| configs/rubric.json | rubric và prompt riêng của judge v2 |
 | configs/metrics.json | cấu hình Python metrics, BLEU, BERTScore |
 
 **Shared config:** đây là một bộ JSON tập trung, không tạo thêm shared_config.py trùng lặp. Notebook chỉ khai báo model, split, experiment, shard; src/vntlqa đọc toàn bộ config và ghi manifest. Mọi thay đổi prompt/seed phải thực hiện một lần ở configs rồi đóng gói lại cùng SHA; không sửa riêng trong notebook.
@@ -163,7 +163,7 @@ VNTLQA/
 ├── dataset/
 │   ├── vntlqa.csv
 │   ├── vntlqa_metadata.csv
-│   ├── basis_audit_v3.csv
+│   ├── basis_audit.csv
 │   ├── split_manifest.json
 │   ├── temporal_review.csv
 │   ├── splits/                 # smoke_12.csv, calibration_100.csv, full.csv, test_1599.csv
@@ -207,8 +207,8 @@ VNTLQA/
 
 6. Phân công từng model một runtime. Nếu chia cùng một model, đặt SHARD_COUNT giống nhau (ví dụ 2), SHARD_ID riêng 0/1; ID chia quyết định bằng băm. Để hợp nhất cùng chữ ký cần cùng revision, config, GPU class/precision, phiên bản dependencies và bundle. Khác môi trường sẽ thành signature khác; không tự hợp nhất như một run đồng nhất.
 7. Ví dụ thư mục `qwen3_4b_E1_smoke12_r01`. Tên có `_reason` khi bật reasoning và `_s0of2` khi chia shard. Checkpoint mỗi câu vào `MyDrive/VNTLQA_runs_v3/<RUN_NAME>/predictions.jsonl`. Resume với cùng run name, revision, config, shard, bundle và môi trường; RETRY_FAILED=True chạy lại lỗi. Đổi RUN_TAG khi thay môi trường hoặc chạy lượt mới. Mỗi run inference xuất đúng ba file `predictions.jsonl`, `predictions.csv`, `manifest.json`; thống kê nằm ở `manifest.summary`, CSV có trạng thái từng câu kể cả `missing`.
-8. Sau khi push thư mục notebooks/evaluation lên GitHub, mở 00_python_metrics.ipynb, rồi 90_judge_gptoss.ipynb và 91_judge_aya.ipynb. Notebook tự đọc ZIP/folder trong MyDrive/VNTLQA_runs_v3, chọn cohort/experiment theo manifest, gồm cả r02. Lưu riêng ở MyDrive/VNTLQA_eval_v2. Python xuất metrics.csv, summary.csv, manifest.json; judge xuất judgments.jsonl, judgments.csv, manifest.json.
-9. Copy prediction và judge vào results/incoming/; chạy python scripts/merge_results.py rồi python scripts/analyze_pairs.py. Python metrics chạy độc lập bằng python scripts/evaluate_predictions.py --incoming results/incoming --output results/eval_v2/python_smoke --cohort smoke --experiment E1. Thêm --skip-bertscore chỉ để kiểm tra nhanh. Phiếu chấm người: human_scores_template_v2.csv. Không ghi đè phiếu cũ, không trộn rubric.
+8. Sau khi push thư mục notebooks/evaluation lên GitHub, mở 00_python_metrics.ipynb, rồi 90_judge_gptoss.ipynb và 91_judge_aya.ipynb. Notebook tự đọc ZIP/folder trong MyDrive/VNTLQA_runs_v3, chọn cohort/experiment theo manifest, gồm cả r02. Lưu riêng ở MyDrive/VNTLQA_eval. Python xuất metrics.csv, summary.csv, manifest.json; judge xuất judgments.jsonl, judgments.csv, manifest.json.
+9. Copy prediction và judge vào results/incoming/; chạy python scripts/merge_results.py rồi python scripts/analyze_pairs.py. Python metrics chạy độc lập bằng python scripts/evaluate_predictions.py --incoming results/incoming --output results/evaluation/python_smoke --cohort smoke --experiment E1. Thêm --skip-bertscore chỉ để kiểm tra nhanh. Phiếu chấm người: human_scores_template.csv. Không ghi đè phiếu cũ, không trộn rubric.
 10. Log mỗi đợt trong research_log.md; giữ nguyên thư mục run và revision. Không phát hành dữ liệu/trọng số khi chưa kiểm tra điều khoản nguồn.
 
 ### Gợi ý phân công 3 tài khoản Colab Pro

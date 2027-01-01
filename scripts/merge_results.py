@@ -136,7 +136,13 @@ def main():
             tr=temporal.get(r['id'],{})
             if scope=='gold' and tr.get('review_status')!='approved': continue
             human.append({'prediction_id':pid,'scope':scope,'rubric_version':'2.0','score_max':4,'question':q['Câu hỏi'],'candidate_answer':r['answer'],'reference':tr['reference_answer'] if scope=='gold' else q['Câu trả lời'],'evidence':tr['reference_evidence'] if scope=='gold' else q['Căn cứ pháp lý'],'reference_date':tr['reference_date'] if scope=='gold' else '', 'comparison_evidence':tr.get('comparison_evidence','') if scope=='gold' else '', 'comparison_date':tr.get('comparison_date','') if scope=='gold' else '', 'comparison_answer':tr.get('comparison_answer','') if scope=='gold' else '', 'reference_citations_json':tr.get('reference_citations_json','') if scope=='gold' else '', 'comparison_citations_json':tr.get('comparison_citations_json','') if scope=='gold' else '', 'event_date':tr.get('event_date','') if scope=='gold' else '', 'transition_rule':tr.get('transition_rule','') if scope=='gold' else ''})
-    hp=output/'human_scores_template_v2.csv'
+    hp=output/'human_scores_template.csv'
+    # Preserve a legacy template using the same filename and the 0–2 rubric.
+    if hp.exists():
+        with hp.open(encoding='utf-8-sig',newline='') as f:
+            fields=csv.DictReader(f).fieldnames or []
+        if 'rubric_version' not in fields or 'score_max' not in fields:
+            hp=output/'human_scores_template_kpcr.csv'
     if not hp.exists(): write_csv(hp,human,['prediction_id','scope','rubric_version','score_max','question','candidate_answer','reference','evidence','reference_date','comparison_date','comparison_answer','comparison_evidence','reference_citations_json','comparison_citations_json','event_date','transition_rule','reviewer1','reviewer2','adjudicator','status',*AXES,'notes'])
     if args.human:
         with args.human.open(encoding='utf-8-sig',newline='') as f:

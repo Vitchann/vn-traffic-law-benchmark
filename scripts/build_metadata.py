@@ -32,7 +32,7 @@ def main():
         if any(r.get('review_status')!='pending' or any(v for k,v in r.items() if k not in ('Mã','cohort','review_status')) for r in existing):
             raise SystemExit('Temporal review already contains work; back up/reconcile manually.')
     source=D/'vntlqa.csv'
-    raw=read(source); audit={r['Mã']:r for r in read(D/'basis_audit_v3.csv')}
+    raw=read(source); audit={r['Mã']:r for r in read(D/'basis_audit.csv')}
     assert len(raw)==len({r['Mã'] for r in raw})==1699
     assert sha(source)=='5f554c46528c59cfdfe2209cbb30d1f09bad9204549de97abfc5254b17515d50'
     metadata=[]
@@ -56,7 +56,7 @@ def main():
     fields=['Mã','cohort','review_status','reference_date','reference_date_basis','event_date','reference_answer','reference_evidence','reference_citations_json','comparison_date','comparison_answer','comparison_evidence','comparison_citations_json','rule_change_status','transition_rule','reviewer1','reviewer2','adjudicator','notes']
     template=[{'Mã':r['Mã'],'cohort':'calibration' if r['Mã'] in dev|val else 'candidate' if r['Mã'] in temporal else 'reserve','review_status':'pending'} for r in metadata if r['Mã'] in dev|val|temporal|reserve]
     write(D/'temporal_review.csv',template,fields)
-    manifest={'dataset_sha256':sha(source),'metadata_sha256':sha(D/'vntlqa_metadata.csv'),'audit_sha256':sha(D/'basis_audit_v3.csv'),'seed':42,'n':len(raw),'split_counts':dict(collections.Counter(r['split'] for r in metadata)),'smoke':len(smoke),'temporal_candidates':len(temporal),'reserve':len(reserve),'date_range':[min(r['publication_date'] for r in metadata),max(r['publication_date'] for r in metadata)],'period_counts':dict(collections.Counter(r['publication_period'] for r in metadata)),'source_counts':dict(collections.Counter(r['source'] for r in metadata)),'basis_status_counts':dict(collections.Counter(r['basis_review_status'] for r in metadata))}
+    manifest={'dataset_sha256':sha(source),'metadata_sha256':sha(D/'vntlqa_metadata.csv'),'audit_sha256':sha(D/'basis_audit.csv'),'seed':42,'n':len(raw),'split_counts':dict(collections.Counter(r['split'] for r in metadata)),'smoke':len(smoke),'temporal_candidates':len(temporal),'reserve':len(reserve),'date_range':[min(r['publication_date'] for r in metadata),max(r['publication_date'] for r in metadata)],'period_counts':dict(collections.Counter(r['publication_period'] for r in metadata)),'source_counts':dict(collections.Counter(r['source'] for r in metadata)),'basis_status_counts':dict(collections.Counter(r['basis_review_status'] for r in metadata))}
     (D/'split_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(manifest,ensure_ascii=False,indent=2))
 if __name__=='__main__': main()

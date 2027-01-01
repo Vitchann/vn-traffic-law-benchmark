@@ -53,7 +53,7 @@ Review đủ điều/khoản và hiệu lực, tránh đưa căn cứ phát sinh
 
 ## Tái lập
 
-`python scripts/build_metadata.py` tạo metadata + split và template từ CSV + basis_audit_v3.csv. Script sẽ dừng nếu template đã có nội dung review. Không chỉnh split gốc khi đã chạy chính. Tệp CSV UTF-8; metadata/template UTF-8 BOM để đọc trên Excel. File CSV nguồn không đưa qua Excel rồi lưu lại vì sẽ đổi byte/hash.
+`python scripts/build_metadata.py` tạo metadata + split và template từ CSV + basis_audit.csv. Script sẽ dừng nếu template đã có nội dung review. Không chỉnh split gốc khi đã chạy chính. Tệp CSV UTF-8; metadata/template UTF-8 BOM để đọc trên Excel. File CSV nguồn không đưa qua Excel rồi lưu lại vì sẽ đổi byte/hash.
 
 ## Tệp chạy theo mức độ (không random lại)
 `splits/smoke_12.csv` (12 trong dev), `splits/calibration_100.csv` (50 dev + 50 validation), `splits/full.csv` (1.699), `splits/test_1599.csv` (test độc lập). Các file chỉ có Mã, split và nguyên văn câu hỏi; đáp án/căn cứ vẫn ở CSV gốc cho judge. SHA trong splits/manifest.json được kiểm tra khi load data. Tạo lại bằng `python scripts/export_splits.py` từ metadata frozen nếu cần, không tự chọn lại ID. Full chứa calibration; không báo cáo 1.699 như test độc lập.

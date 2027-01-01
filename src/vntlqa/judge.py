@@ -15,7 +15,7 @@ def run(root,base,run_name,judge_key,pred_files,mode='plain',scope='silver',revi
     cfg=load_config(root,'common'); cfg.update(load_config(root,'judge'))
     if spec.get('quantization')=='native':
         cfg['quantization']='native'; cfg.update(do_sample=True,temperature=0.7,top_p=0.8,top_k=20)
-    rubric=load_config(root,'rubric_v2'); version=cfg['rubric_version']
+    rubric=load_config(root,'rubric'); version=cfg['rubric_version']
     if version!=rubric['rubric_version'] or cfg['score_max']!=score_max_for(version): raise ValueError('Rubric/config mismatch')
     q,m,t,manifest=load_data(root)
     with collect_prediction_files(pred_files) as files:
