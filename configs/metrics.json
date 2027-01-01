@@ -1,0 +1,10 @@
+{
+  "metrics_version": "2.0",
+  "tokenizer": "unicode_word_nfc_casefold_v1",
+  "bleu": {"max_order": 4, "smoothing": "exp", "effective_order": true, "scale": "0-100"},
+  "bertscore": {"model": "google-bert/bert-base-multilingual-cased", "revision": null, "num_layers": 9, "idf": false, "rescale_with_baseline": false, "max_tokens": 512, "long_policy": "null_no_truncation"},
+  "citation_unit": "explicit_document_number_and_article_same_segment",
+  "monetary_unit": "explicit_vnd_values_with_common_scales_and_ranges",
+  "answer_coverage": "clipped_reference_token_recall",
+  "rouge_l_max_cells": 10000000
+}

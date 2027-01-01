@@ -4,7 +4,7 @@
 
 **Tên tiếng Việt:** *VNTLQA: Đánh giá mô hình ngôn ngữ lớn trên bài toán hỏi đáp pháp luật giao thông đường bộ Việt Nam theo thời điểm và căn cứ pháp lý.*
 
-**Trạng thái (31/12/2026):** đã đóng băng bộ dữ liệu v3 (1.699 câu hỏi) và chuẩn bị mã thực nghiệm cho 13 generator + 2 judge. Chưa có kết quả benchmark chính thức; chưa có tập gold theo thời điểm.
+**Trạng thái (01/01/2027):** dataset v3 (1.699 câu) giữ nguyên. Smoke E1 có 96 bản ghi từ 8 generator, 94 ok; Mistral và Vistral-Legal chỉ có manifest. Evaluation v2 kết hợp Python metrics và K/P/C/R 0–4. Chưa có formal judge, gold temporal được duyệt hoặc kết luận benchmark chính thức.
 
 ![Thiết kế thực nghiệm](assets/02_experimental_design.png)
 
@@ -100,37 +100,57 @@ Token riêng là tên Secrets, không phải 13 token khác nhau: có thể dùn
 | `configs/common.json` | seed 42 theo ID, batch 1, NF4 4-bit mặc định, BF16 nếu GPU hỗ trợ (FP16 nếu không), 1.536 output tokens mặc định, sampling 0.7 / top_p 0.8 / top_k 20, không cắt prompt |
 | `configs/models.json` | ID checkpoint, họ, panel, adapter, context, môi trường, revision, tên Secret, ngoại lệ token/quantization |
 | `configs/reasoning.json` | 4.096 output tokens, temperature 0.6 / top_p 0.95 / top_k 20, chế độ thinking |
-| `configs/judge.json` | rubric 1.0, 2.048 output tokens; Aya greedy; GPT-OSS native, reasoning effort low, sampling ghi trong manifest |
-| `configs/prompts.json` | prompt dùng chung, các điều kiện, rubric |
+| `configs/judge.json` | rubric 2.0 (0–4), 2.048 output tokens; Aya greedy; GPT-OSS native, reasoning effort low, sampling ghi trong manifest |
+| `configs/prompts.json` | prompt inference E1–E4 giữ nguyên; trường judge 1.0 lưu provenance lịch sử |
+| configs/rubric_v2.json | rubric và prompt riêng của judge v2 |
+| configs/metrics.json | cấu hình Python metrics, BLEU, BERTScore |
 
-**Shared config:** đây là một bộ JSON tập trung, không tạo thêm shared_config.py trùng lặp. Notebook chỉ khai báo model, split, experiment, owner, shard; src/vntlqa đọc toàn bộ config và ghi manifest. Mọi thay đổi prompt/seed phải thực hiện một lần ở configs rồi đóng gói lại cùng SHA; không sửa riêng trong notebook.
+**Shared config:** đây là một bộ JSON tập trung, không tạo thêm shared_config.py trùng lặp. Notebook chỉ khai báo model, split, experiment, shard; src/vntlqa đọc toàn bộ config và ghi manifest. Mọi thay đổi prompt/seed phải thực hiện một lần ở configs rồi đóng gói lại cùng SHA; không sửa riêng trong notebook.
 
 Cùng seed **không** bảo đảm bit-identical trên GPU khác. Chốt GPU class/precision và phiên bản phần mềm trong từng báo cáo; ưu tiên cùng GPU cho các cặp thử nghiệm. Tôi đề xuất A100 40GB hoặc GPU đủ VRAM. T4 có thể chạy checkpoint nhỏ; khác BF16/FP16 cần ghi rõ và không gộp mù: chữ ký của lượt chạy chứa môi trường thực tế, do đó khác GPU/package sẽ tách thành nhóm riêng khi merge. GPT-OSS dùng environment modern riêng; PhoGPT dùng environment pho, Vistral-Legal dùng environment gguf; model thông thường dùng standard. Nếu cài package xung đột, dừng và chỉnh **trên smoke**, lưu version vào log, không tự chuyển precision/adapter khi chạy test. Không gửi token vào file.
 
 Các tệp `requirements-*.txt` là môi trường dự kiến, chưa được chạy GPU trong lần chuẩn bị này. Run lưu phiên bản cài thực tế, revision của model, config, SHA256 nguồn/config/code và GPU. Phiên bản dependency ngoài Transformers dùng khoảng tương thích; sau smoke lưu version cụ thể để cả nhóm dùng giống nhau. Đóng băng revision trước khi chạy chính (script bên dưới).
 
-## 7. Đánh giá (RQ4)
+## 7. Đánh giá kết hợp (RQ4)
 
 ![Đánh giá và hiệu chuẩn](assets/03_evaluation_protocol.png)
 
-**Silver vs gold:** E1/E2 toàn test chấm mức phù hợp câu trả lời tham chiếu nguồn; không gọi là accuracy pháp lý. P (temporal) và xác nhận hallucination không được chấm trên silver. Gold là subset có mốc, văn bản và đối chiếu của ít nhất hai thành viên; nếu nhóm không có chuyên môn luật, báo cáo đây là *researcher-reviewed gold reference* (không claim expert-validated).
+Hai nhánh đánh giá dùng cùng tham chiếu, ID và điều kiện thực nghiệm; **không cộng các độ đo thành một điểm tổng tùy ý**. Trùng khớp tham chiếu không chứng minh tính đúng luật.
 
-Rubric K/P/C/R (0,1,2 hoặc null):
+### 7.1. Python metrics (v2.0)
 
-| Trục | 0 | 1 | 2 |
-|---|---|---|---|
-| K: nội dung | Sai/thiếu cốt lõi | Đúng một phần | Đúng và đủ trọng yếu |
-| P: thời điểm | Sai phiên bản có evidence | Đúng một phần | Đúng mốc/điều kiện |
-| C: căn cứ | Sai/thiếu cốt lõi | Khớp một phần | Khớp/được evidence chứng minh |
-| R: lập luận | Mâu thuẫn/sai áp dụng | Một phần | Nhất quán, áp dụng phù hợp |
+| Độ đo | Định nghĩa |
+|---|---|
+| ROUGE-L | F1 của longest common subsequence trên token từ Unicode NFC, casefold (0–1); vượt 10 triệu ô LCS → null |
+| Legal Citation Precision, Recall, F1 | So sánh tập cặp số hiệu văn bản + điều trong cùng đoạn (0–1); không tự đoán khoản/điểm hoặc phiên bản |
+| Monetary Precision, Recall, F1 | So sánh tập giá trị VND rõ ràng, hỗ trợ triệu/nghìn/tỷ và khoảng tiền phổ biến (0–1) |
+| Coverage (run) | Số ID sinh câu trả lời hợp lệ / tổng ID dự kiến của cohort |
+| Answer Coverage | Recall từ vựng có clipping: số token tham chiếu khớp theo số lần xuất hiện / tổng token tham chiếu (0–1); không phải độ đầy đủ về ý nghĩa |
+| BERTScore Precision, Recall, F1 | mBERT cased đa ngôn ngữ, layer 9, không IDF, không baseline rescale; ghi SHA model; quá 512 token gồm special tokens → null, không cắt ngầm |
+| BLEU | 1–4 gram, token từ như ROUGE-L, exponential smoothing, effective order, brevity penalty (0–100); cả sentence mean và corpus BLEU |
 
-Null là không đủ căn cứ; **không đổi null thành 0**. Đúng định dạng không được thưởng. Citation matching chỉ đối chiếu số hiệu + điều cùng đoạn, không giả định số hiệu giống nhau là phiên bản giống nhau; nhóm cần rà soát khoản/điểm và phiên bản trên gold. ROUGE-L đơn vị từ, đối chiếu số tiền VND hiện rõ và đối chiếu citation là tín hiệu hỗ trợ; không thay thế đánh giá đúng luật. Các quy tắc không xử lý được viết tắt, đơn vị triệu/nghìn hoặc ngoại lệ phức tạp thì ghi nhận giới hạn.
+Citation và Monetary là heuristic đối chiếu tham chiếu, không xác minh luật hoặc ngữ nghĩa mức phạt. Nếu tham chiếu không có citation/tiền trích được thì điểm tương ứng null. Đáp án failed/missing không được chấm chất lượng, nhưng nằm trong mẫu số Coverage. Báo cáo n mỗi metric, length_cap, số BERTScore quá dài. So sánh model trên cùng ID có dữ liệu. BERTScore raw không phải phần trăm; BLEU tùy biến này không đồng nhất với mọi cấu hình SacreBLEU.
 
-Trạng thái thời gian: aligned_reference, valid_alternative, wrong_version, unsupported, underdetermined, not_assessed. Căn cứ chưa kiểm chứng không được gọi hallucination. Hai judge làm độc lập, không biết tên generator hoặc điều kiện, chấm plain và rule-aided trên cùng tập. Đồng thuận mỗi trục chỉ khi cả hai cho cùng điểm khác null; bất đồng được đưa ra review, không tự chọn điểm cao.
+### 7.2. LLM-as-a-Judge (rubric 2.0)
 
-Nhóm ba người: hai người chấm độc lập bằng bảng mù, người thứ ba phân xử. Trên 50 dev, chốt rubric/prompt/heuristics; trên 50 validation, đánh giá độ phù hợp với người (Cohen's kappa, exact agreement, MAE; tính mẫu số riêng). Có thể chấm mẫu cân bằng theo model và điều kiện đã định trước trong mỗi tập, lưu danh sách prediction IDs và lý do chọn. Không xem kết quả judge trước khi chấm. Chỉ đưa judge đã kiểm định vào kết luận chính. Nếu đồng thuận thấp, báo cáo hạn chế và chấm thủ công thêm, không sửa rubric dựa test.
+**Silver vs gold:** E1/E2 chấm mức phù hợp với câu trả lời công bố và căn cứ tham chiếu; không gọi là accuracy pháp lý. P và xác nhận hallucination không được chấm trên silver. Gold là subset có mốc, văn bản và đối chiếu ít nhất hai thành viên; nếu không có chuyên gia luật, gọi là researcher-reviewed gold.
 
-Báo cáo: coverage, lỗi generation/parse/length, số mẫu chấm được, điểm trung bình mỗi trục và CI ghép cặp; phân tích nhóm nguồn/nhóm ngày đăng và lỗi version trên gold. Chưa có nhãn đúng/sai nhị phân chính thức nên không dùng accuracy/F1 phân loại tổng quát để mô tả toàn bộ benchmark; citation F1 là chỉ báo riêng. So sánh model phải dùng cùng tập ID và báo cáo số bị thiếu.
+| Trục | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| K: nội dung | Sai/thiếu cốt lõi | Phần lớn sai/thiếu | Đúng một phần, còn lỗi trọng yếu | Kết luận chính đúng, thiếu nhỏ | Đúng đủ trọng yếu |
+| P: thời điểm | Sai mốc/phiên bản trọng yếu | Phần lớn sai | Còn lỗi hiệu lực quan trọng | Đúng mốc chính, thiếu nhỏ | Đúng mốc, phiên bản và chuyển tiếp |
+| C: căn cứ | Sai/thiếu cốt lõi | Phần lớn sai/thiếu | Khớp một phần, thiếu quan trọng | Căn cứ chính khớp | Đủ và được tham chiếu/evidence chứng minh |
+| R: lập luận | Mâu thuẫn/sai áp dụng | Phần lớn sai | Còn hổng logic quan trọng | Logic chính nhất quán | Áp dụng đủ, nhất quán |
+
+Null = không đủ căn cứ hoặc không áp dụng; **không quy đổi null thành 0**, không thưởng độ dài hay format IRAC. Mỗi trục báo cáo mean trên 4 và n. Không xếp hạng theo tổng bốn trục khi P null. Rubric 1.0 (0–2) và rubric 2.0 (0–4) tách phiên bản; không nhân đôi điểm cũ.
+
+Hai judge chấm mù độc lập. Mode plain là đánh giá chính, chỉ nhận câu hỏi, candidate và reference/evidence. Mode rule là ablation RQ4: thêm tín hiệu citation, monetary, ROUGE-L, BLEU và answer coverage, không cấp BERTScore hay điểm judge kia. Hai judge đồng thuận từng trục khi cùng điểm khác null; bất đồng chuyển review. Chỉ gắn verified_contradiction khi có evidence; silver luôn undetermined và temporal_status=not_assessed.
+
+### 7.3. Hiệu chuẩn và báo cáo
+
+Dev 50 câu để thử rubric/heuristic; validation 50 câu để kiểm tra sau khi chốt; test 1.599 câu độc lập. Hai người chấm mù, người thứ ba phân xử. Lưu rubric_version, score_max và phiếu từng người; exact agreement, Cohen kappa, quadratic weighted kappa, MAE, normalized MAE và mẫu số riêng. Không chỉnh theo test. Nếu agreement thấp, báo cáo hạn chế và chấm người thêm. Ghép cặp chỉ cùng ID/điều kiện có cùng cấu hình, revision, scope và rubric. Không gộp calibration với test.
+
+Xem [evaluation/README](notebooks/evaluation/README.md) để chạy trên Colab, Terminal và đọc kết quả.
 
 ## 8. Tổ chức workspace
 
@@ -139,7 +159,6 @@ VNTLQA/
 ├── README.md
 ├── literature_review.md
 ├── research_log.md
-├── AGENTS.md
 ├── assets/                     # PNG + SVG
 ├── dataset/
 │   ├── vntlqa.csv
@@ -151,12 +170,14 @@ VNTLQA/
 │   └── README.md
 ├── configs/                    # model registry, common, prompt, judge, reasoning
 ├── notebooks/
-│   └── smoke_test/             # 00 kiểm tra, 01–13 inference, 90–91 judge, vntlqa-colab-bundle.zip
+│   ├── smoke_test/             # 00 kiểm tra, 01–13 inference, bundle cũ đã pin
+│   └── evaluation/             # 00 Python metrics, 90–91 judge v2, bundle riêng
 ├── src/vntlqa/                 # data, model adapters, inference, judge, evaluation, runtime
 ├── scripts/                    # tái lập metadata, đóng gói, hợp nhất, phân tích
 ├── requirements-standard.txt
 ├── requirements-modern.txt
 ├── requirements-pho.txt
+├── requirements-evaluation.txt
 ├── requirements-gguf.txt
 └── results/
     ├── incoming/               # thư mục kết quả tải từ Colab
@@ -167,10 +188,10 @@ VNTLQA/
 
 ### Bắt đầu nhanh
 
-1. Dùng thư mục [notebooks/smoke_test/](notebooks/smoke_test). Cả 16 notebook tự tải `vntlqa-colab-bundle.zip` từ GitHub theo commit `b5ef854e1af5d7ad8d2cf2ae8d7ef410de97cc7e`, kiểm tra SHA256 rồi giải nén vào bộ nhớ runtime. Nếu repository private, cấp `GH_TOKEN` (quyền đọc Contents) trong Colab Secrets và bật Notebook access.
+1. Dùng thư mục [notebooks/smoke_test/](notebooks/smoke_test). 14 notebook inference/check tự tải `vntlqa-colab-bundle.zip` từ GitHub theo commit `b5ef854e1af5d7ad8d2cf2ae8d7ef410de97cc7e`, kiểm tra SHA256 rồi giải nén vào bộ nhớ runtime. Nếu repository private, cấp `GH_TOKEN` (quyền đọc Contents) trong Colab Secrets và bật Notebook access.
 2. Mở `00_check.ipynb` để kiểm kê trên CPU. Với inference và judge, chọn Runtime > Change runtime type > GPU (L4 ưu tiên, A100 cho judge/mẫu lớn).
 3. Mở notebook riêng của model được giao. Giữ `RUN_MODE="smoke_12"`, `EXPERIMENT="E1"` và `RUN_TAG="r01"`; chạy lần lượt các cell. Drive cá nhân dùng để lưu kết quả và checkpoint. Tạo HF Secret đúng tên ở bảng model, bật Notebook access; nếu model public có thể không cần. Không commit token.
-4. Chạy 12 câu E1, rồi E2. Kiểm tra status/coverage, output tiếng Việt, template và log. Sao chép SHA revision in ra (hoặc trong manifest) để điền REVISION. Khi cả nhóm chốt checkpoint, có thể pin tập trung trong models.json theo SHA đã xác minh; hoặc chạy `python scripts/lock_models.py` với Read token trong biến môi trường. Sau khi chốt config/rubric, chạy `python scripts/prepare_colab_bundle.py`, commit và push bundle, rồi cập nhật `COMMIT_SHA` và `BUNDLE_SHA256` trong `scripts/make_notebooks.py` và chạy lại script để đồng bộ 16 notebook.
+4. Chạy 12 câu E1, rồi E2. Kiểm tra status/coverage, output tiếng Việt, template và log. Sao chép SHA revision in ra (hoặc trong manifest) để điền REVISION. Khi cả nhóm chốt checkpoint, có thể pin tập trung trong models.json theo SHA đã xác minh; hoặc chạy `python scripts/lock_models.py` với Read token trong biến môi trường. Khi thay đổi cấu hình inference, mới tạo lại inference bundle, commit/push và cập nhật pin. Không làm việc đó chỉ vì thay rubric. Bundle inference cũ giữ nguyên; evaluation v2 dùng bundle riêng.
 5. Các chế độ:
 
 | RUN_MODE | Số câu toàn cohort | Cách sử dụng |
@@ -186,8 +207,8 @@ VNTLQA/
 
 6. Phân công từng model một runtime. Nếu chia cùng một model, đặt SHARD_COUNT giống nhau (ví dụ 2), SHARD_ID riêng 0/1; ID chia quyết định bằng băm. Để hợp nhất cùng chữ ký cần cùng revision, config, GPU class/precision, phiên bản dependencies và bundle. Khác môi trường sẽ thành signature khác; không tự hợp nhất như một run đồng nhất.
 7. Ví dụ thư mục `qwen3_4b_E1_smoke12_r01`. Tên có `_reason` khi bật reasoning và `_s0of2` khi chia shard. Checkpoint mỗi câu vào `MyDrive/VNTLQA_runs_v3/<RUN_NAME>/predictions.jsonl`. Resume với cùng run name, revision, config, shard, bundle và môi trường; RETRY_FAILED=True chạy lại lỗi. Đổi RUN_TAG khi thay môi trường hoặc chạy lượt mới. Mỗi run inference xuất đúng ba file `predictions.jsonl`, `predictions.csv`, `manifest.json`; thống kê nằm ở `manifest.summary`, CSV có trạng thái từng câu kể cả `missing`.
-8. Hai notebook judge `90_judge_gptoss.ipynb`, `91_judge_aya.ipynb` xuất `judgments.jsonl`, `judgments.csv`, `manifest.json`. Mặc định tìm prediction smoke_12/E1/r01 trên Drive; có thể chỉ định cùng danh sách đường dẫn JSONL hoặc ZIP kết quả bằng `PREDICTION_PATHS`. Dùng mode plain/rule, scope silver/gold và hiệu chuẩn với người trên dev/validation. Đổi RUN_TAG khi thay danh sách prediction. Chọn snapshot temporal đã approve khi chạy gold và pin revision trước test (REQUIRE_PIN=True).
-9. Copy từng thư mục kết quả đủ ba file vào `results/incoming/` rồi chạy `python scripts/merge_results.py`, tiếp `python scripts/analyze_pairs.py`. Merge kiểm tra hash, chữ ký, duplicate; coverage theo run/signature/cohort. Nếu đã chạy full và test riêng thì chọn một nguồn cho phân tích test; dùng cột split=test để tách 1.599 câu khỏi full. Không trung bình các cohort trùng nhau. Nếu dùng human template: hai người chấm mù độc lập, người thứ ba phân xử; không ghi đè phiếu cũ.
+8. Sau khi push thư mục notebooks/evaluation lên GitHub, mở 00_python_metrics.ipynb, rồi 90_judge_gptoss.ipynb và 91_judge_aya.ipynb. Notebook tự đọc ZIP/folder trong MyDrive/VNTLQA_runs_v3, chọn cohort/experiment theo manifest, gồm cả r02. Lưu riêng ở MyDrive/VNTLQA_eval_v2. Python xuất metrics.csv, summary.csv, manifest.json; judge xuất judgments.jsonl, judgments.csv, manifest.json.
+9. Copy prediction và judge vào results/incoming/; chạy python scripts/merge_results.py rồi python scripts/analyze_pairs.py. Python metrics chạy độc lập bằng python scripts/evaluate_predictions.py --incoming results/incoming --output results/eval_v2/python_smoke --cohort smoke --experiment E1. Thêm --skip-bertscore chỉ để kiểm tra nhanh. Phiếu chấm người: human_scores_template_v2.csv. Không ghi đè phiếu cũ, không trộn rubric.
 10. Log mỗi đợt trong research_log.md; giữ nguyên thư mục run và revision. Không phát hành dữ liệu/trọng số khi chưa kiểm tra điều khoản nguồn.
 
 ### Gợi ý phân công 3 tài khoản Colab Pro
@@ -205,7 +226,7 @@ Số lượt inference **mỗi điều kiện:** 156 smoke, 1.300 calibration, 2
 - Có 739 bản ghi căn cứ không bị cờ phát hiện trong audit máy; 960 bản ghi có trạng thái khác. Không phải 739 nhãn gold.
 - Dữ liệu công khai có thể đã xuất hiện trong tiền huấn luyện, không đo được chính xác nhiễm dữ liệu; báo cáo như giới hạn.
 - Ngày đăng khác thời điểm trả lời/hiệu lực; không chỉ dựa vào năm.
-- Đã compile 16 notebook smoke_test. Kiểm thử CPU bằng `python scripts/test_pipeline.py` kiểm tra 13 generator, checkpoint/resume sau export, Judge, ZIP 3 file, merge và ghép cặp. Chưa chạy model thật trên Colab/GPU.
+- Evaluation v2: kiểm thử CPU bằng test doubles và chạy Python diagnostics trên kết quả smoke có sẵn. BERTScore thật và LLM Judge 0–4 cần chạy trên Colab; chưa xác nhận calibration/validation.
 - Không coi kết quả web tham chiếu hay LLM-as-a-judge là tư vấn pháp lý xác thực. Công bố kết quả sau kiểm định.
 
 Tài liệu tham khảo đánh số [1]–[8] và phạm vi đã đối chiếu ở [literature_review.md](literature_review.md).

@@ -1,0 +1,4 @@
+# BERTScore only; all other metrics run with Python standard library.
+bert-score==0.3.13
+transformers==4.57.3
+huggingface_hub>=0.34,<1

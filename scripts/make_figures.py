@@ -1,6 +1,6 @@
 """Reproduce all figures. pip install matplotlib. No experiment scores invented."""
 from pathlib import Path
-import json
+import json,sys
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -11,6 +11,8 @@ m=json.loads((ROOT/'dataset'/'split_manifest.json').read_text())
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':11,'axes.spines.top':False,'axes.spines.right':False,'svg.fonttype':'none','figure.facecolor':'white','axes.titleweight':'bold'})
 navy='#193349'; teal='#187B85'; amber='#B07A30'; light='#EAF1F3'; grey='#586C79'; border='#A3B6C2'; ink='#183143'
 def save(fig,name):
+    if '--evaluation-only' in sys.argv and name!='03_evaluation_protocol':
+        plt.close(fig); return
     for ext in ('png','svg'): fig.savefig(A/f'{name}.{ext}',dpi=220,bbox_inches='tight',facecolor='white')
     plt.close(fig)
 fig,axes=plt.subplots(1,3,figsize=(13.5,4.3),gridspec_kw={'width_ratios':[1.05,1.0,1.25]})
@@ -52,14 +54,13 @@ ax.text(.15,1.46,'E1/E2: 1.599 câu test   |   E3/E4: subset đã được phê 
 ax.text(.15,.87,'Phân tích: nội dung · căn cứ · lập luận · thời điểm (gold) · coverage · chi phí suy luận',fontsize=10.5,color=grey)
 ax.text(.15,.34,'Thiết kế dự kiến; E4 không phải RAG. Chưa phải kết quả thực nghiệm.',fontsize=10,color=grey)
 save(fig,'02_experimental_design')
-fig,ax=canvas('Quy trình đánh giá và hiệu chuẩn','Tách đánh giá tham chiếu công bố khỏi xác minh tính đúng luật theo thời điểm.')
-box(ax,.15,4.65,11.60,1.50,'Cùng đầu vào đánh giá (ẩn tên generator)','Câu hỏi + prediction  |  Silver: QA công bố  |  Gold: mốc và evidence\nRule signals (chỉ judge rule-aided): số hiệu + điều, số tiền rõ, ROUGE-L',navy)
-box(ax,.15,2.56,3.45,1.45,'Judge A · GPT-OSS','Rubric K / P / C / R\nPlain hoặc rule-aided',teal)
-box(ax,4.27,2.56,3.45,1.45,'Judge B · Aya','Rubric giống Judge A\nChấm độc lập',teal)
-box(ax,8.37,2.56,3.38,1.45,'Người rà soát','2 người độc lập\nNgười 3 phân xử',amber,'#FBF5EA')
-for x in (1.87,5.99,10.06): arrow(ax,x,4.65,x,4.01)
-box(ax,.15,.28,7.57,1.38,'Đồng thuận và phân tích lỗi','Bất đồng → review; null giữ nguyên; báo cáo mẫu số',navy)
-box(ax,8.37,.28,3.38,1.38,'Hiệu chuẩn','Dev → validation → test\nKappa / MAE / agreement',navy)
-arrow(ax,1.86,2.56,1.86,1.66);arrow(ax,6.0,2.56,6.0,1.66);arrow(ax,10.05,2.56,10.05,1.66);arrow(ax,7.72,.97,8.37,.97)
+fig,ax=canvas('VNTLQA | Đánh giá kết hợp v2','Hai nhánh độc lập, cùng ID và tham chiếu; không quy đổi thành một điểm tổng.')
+box(ax,.15,4.84,11.60,1.30,'Câu hỏi + câu trả lời mô hình + tham chiếu','Silver: QA công bố  |  Gold: mốc + evidence đã duyệt',navy)
+box(ax,.15,2.48,5.55,1.66,'Python metrics','ROUGE-L / BLEU / BERTScore P-R-F1\nCitation P-R-F1 / Monetary P-R-F1\nCoverage lượt chạy và token recall',teal)
+box(ax,6.24,2.48,5.51,1.66,'LLM-as-a-Judge · 0–4','GPT-OSS và Aya chấm độc lập K / P / C / R\nPlain chính, rule-aided để ablation\nP=null trên silver; ghi rubric version',teal)
+for x in (2.92,8.99): arrow(ax,x,4.84,x,4.15)
+box(ax,.15,.32,5.55,1.46,'Báo cáo tự động','Mean, n, corpus BLEU, coverage, length cap\nKhông coi độ trùng tham chiếu là đúng luật',navy)
+box(ax,6.24,.32,5.51,1.46,'Hiệu chuẩn với người','Dev → validation → test; giữ null\nExact agreement / weighted kappa / MAE',amber,'#FBF5EA')
+arrow(ax,2.92,2.48,2.92,1.79);arrow(ax,8.99,2.48,8.99,1.79)
 save(fig,'03_evaluation_protocol')
-print('Generated 3 PNG + 3 SVG')
+print('Generated figures')

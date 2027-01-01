@@ -12,7 +12,7 @@ from vntlqa.model import ContextOverflow
 class Stub:
     def __init__(self,spec,cfg,revision): self.judge=spec['group']=='judge'
     def generate(self,prompt,seed):
-        answer=json.dumps(dict(K=2,P=None,C=1,R=2,temporal_status='not_assessed',hallucination='undetermined',reason='TEST DOUBLE')) if self.judge else 'TEST DOUBLE: '+str(seed)
+        answer=json.dumps(dict(K=4,P=None,C=3,R=2,temporal_status='not_assessed',hallucination='undetermined',reason='TEST DOUBLE')) if self.judge else 'TEST DOUBLE: '+str(seed)
         return dict(answer=answer,input_tokens=10,output_tokens=10,seconds=0.,finish_reason='stopped')
 class InterruptingStub(Stub):
     def __init__(self,spec,cfg,revision):
@@ -85,7 +85,7 @@ with tempfile.TemporaryDirectory() as tmp:
         check_export(base/j,'judgments',24,2)
         p=judge(ROOT,base,j,j,paths,model_factory=Stub,resolve_revision=revision)
         assert len(read_jsonl(p/'judgments.jsonl'))==24
-        assert all(r['status']=='ok' for r in read_jsonl(p/'judgments.jsonl'))
+        assert all(r['status']=='ok' and r['scores']['K']==4 and r['rubric_version']=='2.0' for r in read_jsonl(p/'judgments.jsonl'))
         check_export(p,'judgments',24,24)
         judge(ROOT,base,j,j,paths,model_factory=Stub,resolve_revision=revision)
         assert len(read_jsonl(p/'judgments.jsonl'))==24
@@ -138,7 +138,7 @@ for file in (ROOT/'notebooks').rglob('*.ipynb'):
     nb=load_json(file)
     for cell in nb['cells']:
         if cell['cell_type']=='code': ast.parse(''.join(cell['source']))
-assert len(list(smoke_notebooks.glob('*.ipynb')))==16
+assert len(list(smoke_notebooks.glob('*.ipynb')))==14
 keys=set()
 pins=set()
 for file in smoke_notebooks.glob('*.ipynb'):
@@ -168,7 +168,13 @@ for file in smoke_notebooks.glob('*.ipynb'):
         assert ns['RUN_NAME']==f'{key}_rule_silver_r01'
         assert ns['RUN_MODE']=='smoke_12' and ns['EXPERIMENT']=='E1'
 assert len(pins)==1
-assert keys==set(primary)|{'gpt_oss_20b','aya_32b'}
+assert keys==set(primary)
+eval_dir=ROOT/'notebooks'/'evaluation'
+assert len(list(eval_dir.glob('*.ipynb')))==3
+for file in eval_dir.glob('*.ipynb'):
+    cells=[''.join(c['source']) for c in load_json(file)['cells'] if c['cell_type']=='code']
+    assert sha(eval_dir/'vntlqa-eval-v2.zip') in ''.join(cells)
+    assert 'notebooks/evaluation/' in ''.join(cells)
 for kind in ('pho','lawvina','qa_completion','base_completion','gguf_vistral'):
     assert 'SAMPLE QUESTION' in completion_prompt(kind,'SAMPLE QUESTION')
 with tempfile.TemporaryDirectory() as tmp:

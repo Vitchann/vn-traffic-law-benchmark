@@ -91,3 +91,15 @@ Các mẫu trống là để team điền, không phải là kết quả.
 - Khóa cả 16 notebook vào commit `b5ef854e1af5d7ad8d2cf2ae8d7ef410de97cc7e`, file `notebooks/smoke_test/vntlqa-colab-bundle.zip`, SHA256 `7f49ed4b7ab34a95ff03e7239c180cc081a596db16587c751d07d9c0afa08501`. Tải tự động, xác minh hash, giải nén vào runtime; repository private dùng `GH_TOKEN` từ Colab Secrets. Drive lưu results/checkpoint.
 - Giữ nguyên dataset, prompts, model registry, cấu hình và HF Secrets. Mặc định smoke_12/E1/r01; Judge tìm prediction tương ứng trên Drive hoặc dùng đường dẫn chỉ định. Mỗi run xuất ba file CSV, JSONL và manifest trong thư mục run. Cập nhật script tạo notebook và hướng dẫn merge từ thư mục kết quả.
 - CPU PASS: tải thật bundle từ GitHub, so sánh toàn bộ nội dung với workspace, chạy 00_check (12/50/50/100/1599/1699 câu), compile 16 notebook, preflight 13 generator và chọn đầu vào hai Judge. Kiểm tra luồng `GH_TOKEN` bằng HTTP/Colab Secrets giả lập. `scripts/test_pipeline.py` PASS với test doubles, checkpoint, export, merge và paired analysis. Chưa tải trọng số hay chạy inference GPU.
+
+## 2027-01-01 — Evaluation v2
+- Audit smoke E1: 8 model có 96 prediction records; 94 ok, 2 incomplete (DeepSeek); 31 length-cap. Mistral và Vistral-Legal chỉ có manifest, Vistral-7B và hai ViLegal base chưa thấy kết quả trong Drive đã kiểm. Đây không phải điểm chính thức.
+- Chốt: Python metrics chạy độc lập; rubric K/P/C/R 0–4, P null trên silver. Tách version 1.0/2.0, weighted kappa, normalized MAE, phiếu người v2.
+- Giữ nguyên dataset, prompts inference, 14 notebook inference/check và bundle cũ. Bundle evaluation riêng, 3 notebook; không chạy lại inference chỉ vì thay rubric.
+- Kiểm thử CPU và Python trên snapshot smoke có sẵn (94 ok, hai run manifest-only). BERTScore thật và hai LLM judge chưa chạy tại môi trường sửa source; dùng test double kiểm tra logic. Chưa push GitHub.
+- Lỗi model inference đã audit vẫn cần xử lý riêng: PhoGPT lặp/length, DeepSeek thiếu final, Mistral protobuf, Vistral-Legal CUDA, Vietnam-Law-Llama3 PEFT chưa đồng bộ vào inference source.
+
+### Đồng bộ evaluation v2 vào repository
+
+- Đồng bộ 30 file theo UPDATE_CODEX.md, chuyển hai Judge sang `notebooks/evaluation/`. Kiểm tra SHA256 trước và sau đồng bộ của 34 file được bảo vệ, gồm dataset/splits, inference prompts, 14 notebook inference/check, inference bundle và kết quả hiện có; tất cả giữ nguyên byte.
+- Chạy `python scripts/test_evaluation_v2.py` và `python scripts/test_pipeline.py` thành công. Evaluation bundle SHA256 `3ca22a2a89057395ad596b75608f6a1eb0b420541e20ab36edad79a05a314c28` khớp cả ba notebook và toàn bộ 34 thành phần trong bundle khớp workspace. Không chạy inference GPU, BERTScore thật hoặc Judge thật trong lần đồng bộ này.

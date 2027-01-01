@@ -62,7 +62,7 @@ Bộ dữ liệu gốc được lưu dưới dạng CSV UTF-8 cùng thông tin t
 
 Mỗi mô hình được chạy theo prompt và cấu hình đã xác định trên tập hiệu chuẩn. Với câu hỏi gốc, thiết kế E1 và E2 kiểm tra tác động của hướng dẫn IRAC, trong khi E3 và E4 kiểm tra tác động của thông tin thời điểm và evidence. Các so sánh được thực hiện trên cùng ID với cả hai điều kiện có kết quả; coverage và trạng thái lỗi được báo cáo để tránh sai lệch khi loại các lượt chạy thất bại.
 
-Việc đánh giá sử dụng rubric thứ bậc K/P/C/R để chấm nội dung, thời điểm, căn cứ và lập luận. Đối với mẫu silver, nội dung và trích dẫn được đánh giá theo tham chiếu công bố chứ không xác nhận pháp lý. Đối với tập gold, mốc và trích đoạn đã rà soát cung cấp căn cứ để chấm temporal. Hai mô hình trọng tài chấm độc lập, với biến thể plain và rule-aided; các tiêu chí chưa đủ bằng chứng được để trống. Độ phù hợp với người rà soát, mức đồng thuận giữa trọng tài và phân tích lỗi được báo cáo cùng điểm số.
+Việc đánh giá sử dụng rubric thứ bậc K/P/C/R v2 (0–4, null nếu không đánh giá được) để chấm nội dung, thời điểm, căn cứ và lập luận. Đối với mẫu silver, nội dung và trích dẫn được đánh giá theo tham chiếu công bố chứ không xác nhận pháp lý. Đối với tập gold, mốc và trích đoạn đã rà soát cung cấp căn cứ để chấm temporal. Hai mô hình trọng tài chấm độc lập, với biến thể plain và rule-aided; các tiêu chí chưa đủ bằng chứng được để trống. Độ phù hợp với người rà soát, mức đồng thuận giữa trọng tài và phân tích lỗi được báo cáo cùng điểm số.
 
 **Những mục chưa viết:** kết quả, bảng model ranking, CI thực tế, hallucination rate, phân tích lỗi theo văn bản; chỉ điền sau khi thu thập log thật. Phần “Methodology” trên là mô tả thiết kế dự kiến, khi nộp bài cần đổi thì theo việc đã thực hiện.
 
@@ -95,3 +95,7 @@ Việc đánh giá sử dụng rubric thứ bậc K/P/C/R để chấm nội dun
 - [ViLegalQwen3-1.7B-Base](https://huggingface.co/ntphuc149/ViLegalQwen3-1.7B-Base), [ViLegalQwen2.5-1.5B-Base](https://huggingface.co/ntphuc149/ViLegalQwen2.5-1.5B-Base): continual pretraining [3], 16 GB corpus luật, context công bố 4.096/2.048; nhánh base completion riêng.
 
 Nguồn mới là model card và phần mô tả repo; chưa tải trọng số hoặc thực nghiệm GPU. Không xem chiến thắng của legal model là hiệu quả fine-tuning thuần túy nếu backbone, quantization, dữ liệu train hoặc token budget khác.
+
+### Cập nhật giao thức đánh giá v2 (01/01/2027)
+
+Tách ROUGE-L, BLEU, BERTScore, citation P/R/F1, monetary P/R/F1, lexical answer coverage và run coverage khỏi điểm LLM Judge. BERTScore dùng encoder đa ngôn ngữ mBERT layer 9 cố định (xem [BERTScore](https://github.com/Tiiiger/bert_score)); câu quá dài để null và báo mẫu số. Các độ đo tự động chỉ phản ánh độ tương đồng/khớp nguồn; rubric K/P/C/R 0–4 đánh giá các khía cạnh chất lượng cần suy luận. Thang này là thiết kế VNTLQA, không khẳng định các bài khảo sát dùng cùng rubric. Đối chiếu agreement với người trên calibration và giữ test độc lập.

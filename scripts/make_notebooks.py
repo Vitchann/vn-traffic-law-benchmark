@@ -151,41 +151,6 @@ print(export_run(run_path))
 for name in ("predictions.csv", "predictions.jsonl", "manifest.json"):
     print(run_path / name)
 '''
-JUDGE_INPUT = '''from vntlqa.runtime import extract_zip
-# Select existing prediction results on Drive. Explicit paths override the default.
-run_mode_name = {"smoke_12": "smoke12", "test_1599": "test1599"}.get(RUN_MODE, RUN_MODE)
-if not PREDICTION_PATHS:
-    PREDICTION_PATHS = sorted(RUNS.glob(f"*_{EXPERIMENT}_{run_mode_name}_{RUN_TAG}/predictions.jsonl"))
-    PREDICTION_PATHS += sorted(RUNS.glob(f"*_{EXPERIMENT}_{run_mode_name}_reason*_{RUN_TAG}/predictions.jsonl"))
-    PREDICTION_PATHS += sorted(RUNS.glob(f"*_{EXPERIMENT}_{run_mode_name}_s*_{RUN_TAG}/predictions.jsonl"))
-_temp_predictions = tempfile.TemporaryDirectory(prefix="vntlqa_predictions_")
-temp = Path(_temp_predictions.name)
-pred_files = []
-for n, name in enumerate(PREDICTION_PATHS):
-    p = Path(name)
-    if p.suffix == ".zip":
-        pred_files.extend(extract_zip(p, temp / str(n)).rglob("predictions.jsonl"))
-    elif p.name == "predictions.jsonl" and p.is_file():
-        pred_files.append(p)
-    else:
-        raise ValueError(f"Invalid prediction path: {p}")
-assert pred_files, "Set PREDICTION_PATHS to existing prediction JSONL files or ZIPs."
-print("Prediction files:", len(pred_files))
-'''
-JUDGE_RUN = '''from vntlqa.judge import run
-run_path = run(ROOT,RUNS,RUN_NAME,MODEL_KEY,pred_files,MODE,SCOPE,
-               revision=resolved_revision,retry_failed=RETRY_FAILED)
-print(run_path)
-from vntlqa.runtime import export_run
-print(export_run(run_path))
-'''
-JUDGE_EXPORT = '''from vntlqa.runtime import export_run
-run_path = RUNS / RUN_NAME
-assert (run_path / "manifest.json").is_file(), "Run not found."
-print(export_run(run_path))
-for name in ("judgments.csv", "judgments.jsonl", "manifest.json"):
-    print(run_path / name)
-'''
 CHECK = '''from collections import Counter
 from vntlqa.data import load_data, select
 q,m,t,manifest=load_data(ROOT)
@@ -221,18 +186,6 @@ reason_suffix = "_reason" if REASONING else ""
 shard_suffix = f"_s{SHARD_ID}of{SHARD_COUNT}" if SHARD_COUNT > 1 else ""
 RUN_NAME = f"{MODEL_KEY}_{EXPERIMENT}_{run_mode_name}{reason_suffix}{shard_suffix}_{RUN_TAG}"
 '''
-JUDGE_SETTINGS = '''MODEL_KEY = 'gpt_oss_20b'
-MODE = "rule"     # plain / rule
-SCOPE = "silver"  # silver / gold
-RUN_TAG = "r01"  # đổi khi thay prediction ZIP, config, GPU
-REVISION = None
-REQUIRE_PIN = False       # đổi True và pin cho chạy chính
-RETRY_FAILED = False
-RUN_MODE = "smoke_12"
-EXPERIMENT = "E1"
-PREDICTION_PATHS = []  # existing prediction JSONL or ZIP paths
-RUN_NAME = f"{MODEL_KEY}_{MODE}_{SCOPE}_{RUN_TAG}"
-'''
 notes={
  'qwen3_4b':'Baseline nhỏ. Thinking tắt mặc định; có thể bật nhánh reasoning riêng.',
  'qwen3_8b':'Đối chiếu quy mô với Qwen3-4B. Thinking tắt mặc định.',
@@ -249,15 +202,14 @@ notes={
  'vilegal_qwen25':'Base model CPT, không chat/instruction. Dùng completion; trần 512 token, context khai báo 2048. Báo cáo riêng.'
 }
 
-NB.mkdir(parents=True, exist_ok=True)
-nb('00_check.ipynb', [md('# 00 - Dataset check (CPU)\nDownload the pinned GitHub bundle and verify dataset splits.'), code(CHECK_SETUP), code(CHECK)], gpu=False)
-filenames = ['01_qwen3_4b', '02_qwen3_8b', '03_gemma3_4b', '04_llama31_8b', '05_mistral_7b', '06_deepseek_r1', '07_phogpt_4b', '08_vistral_7b', '09_lawvina', '10_vistral_legal', '11_law_llama3', '12_vilegal_q3', '13_vilegal_q25']
-for filename, (key, spec) in zip(filenames, ((k,v) for k,v in REG.items() if v.get('panel')=='inference_13'), strict=True):
-    settings = SETTINGS.replace("MODEL_KEY = 'qwen3_4b'", f"MODEL_KEY = {key!r}").replace('REASONING = False', f"REASONING = {spec['adapter']=='r1'}")
-    intro = f"# {filename[:2]} - {spec['id']}\n{notes[key]}\nSecret: `{spec['hf_secret']}`. GPU runtime."
-    nb(filename+'.ipynb', [md(intro), md('## 1. Run settings'), code(settings), md('## 2. Download pinned bundle and mount Drive'), code(SETUP), md('## 3. Dataset and shard'), code(PREFLIGHT), md('## 4. Dependencies and GPU'), code(INSTALL), md('## 5. Secret and revision'), code(AUTH), md('## 6. Inference'), code(RUN), md('## 7. Export three result files'), code(EXPORT)])
-for filename, key in [('90_judge_gptoss','gpt_oss_20b'),('91_judge_aya','aya_32b')]:
-    spec = REG[key]
-    settings = JUDGE_SETTINGS.replace("MODEL_KEY = 'gpt_oss_20b'", f"MODEL_KEY = {key!r}")
-    nb(filename+'.ipynb', [md(f"# {filename[:2]} - Judge {spec['id']}\nSecret: `{spec['hf_secret']}`. GPU runtime."), md('## 1. Judge settings'), code(settings), md('## 2. Download pinned bundle and mount Drive'), code(SETUP), md('## 3. Dependencies and GPU'), code(INSTALL), md('## 4. Secret and revision'), code(AUTH), md('## 5. Prediction inputs'), code(JUDGE_INPUT), md('## 6. Judge'), code(JUDGE_RUN), md('## 7. Export three result files'), code(JUDGE_EXPORT)])
-print('Notebooks:', len(list(NB.glob('*.ipynb'))))
+def main():
+    NB.mkdir(parents=True, exist_ok=True)
+    nb('00_check.ipynb', [md('# 00 - Dataset check (CPU)\nDownload the pinned GitHub bundle and verify dataset splits.'), code(CHECK_SETUP), code(CHECK)], gpu=False)
+    filenames = ['01_qwen3_4b', '02_qwen3_8b', '03_gemma3_4b', '04_llama31_8b', '05_mistral_7b', '06_deepseek_r1', '07_phogpt_4b', '08_vistral_7b', '09_lawvina', '10_vistral_legal', '11_law_llama3', '12_vilegal_q3', '13_vilegal_q25']
+    for filename, (key, spec) in zip(filenames, ((k,v) for k,v in REG.items() if v.get('panel')=='inference_13'), strict=True):
+        settings = SETTINGS.replace("MODEL_KEY = 'qwen3_4b'", f"MODEL_KEY = {key!r}").replace('REASONING = False', f"REASONING = {spec['adapter']=='r1'}")
+        intro = f"# {filename[:2]} - {spec['id']}\n{notes[key]}\nSecret: `{spec['hf_secret']}`. GPU runtime."
+        nb(filename+'.ipynb', [md(intro), md('## 1. Run settings'), code(settings), md('## 2. Download pinned bundle and mount Drive'), code(SETUP), md('## 3. Dataset and shard'), code(PREFLIGHT), md('## 4. Dependencies and GPU'), code(INSTALL), md('## 5. Secret and revision'), code(AUTH), md('## 6. Inference'), code(RUN), md('## 7. Export three result files'), code(EXPORT)])
+    print('Inference/check notebooks:', len(list(NB.glob('*.ipynb'))))
+
+if __name__=='__main__': main()

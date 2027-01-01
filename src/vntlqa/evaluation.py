@@ -38,7 +38,13 @@ def overlap(a,b):
     return {'precision':p,'recall':r,'f1':2*p*r/(p+r) if p+r else 0.,'expected_count':len(b),'predicted_count':len(a)}
 def signals(answer,ref,basis):
     return {'rouge_l':rouge_l(answer,ref),'explicit_document_article':overlap(cite_keys(answer),cite_keys(ref+'\n'+basis)),'explicit_vnd_amounts':overlap(range_keys(answer),range_keys(ref))}
-def judge_json(answer,quality):
+def score_max_for(version):
+    if version=='1.0': return 2
+    if version=='2.0': return 4
+    raise ValueError(f'Unknown rubric version {version}')
+
+def judge_json(answer,quality,rubric_version='2.0'):
+    score_max=score_max_for(rubric_version)
     text=answer.strip()
     if text.startswith('```') and text.endswith('```'):
         text=re.sub(r'^\x60{3}(?:json)?\s*|\s*\x60{3}$','',text,flags=re.I)
@@ -47,10 +53,10 @@ def judge_json(answer,quality):
     if not isinstance(obj,dict) or set(obj)!=fields: raise ValueError('Unexpected rubric fields')
     for k in ('K','P','C','R'):
         x=obj[k]
-        if x is not None and (type(x)!=int or x not in (0,1,2)): raise ValueError('Invalid score')
+        if x is not None and (type(x)!=int or not 0<=x<=score_max): raise ValueError('Invalid score')
     if obj['temporal_status'] not in ('not_assessed','aligned_reference','valid_alternative','wrong_version','unsupported','underdetermined'): raise ValueError('Invalid temporal_status')
     if obj['hallucination'] not in ('verified_contradiction','no_verified_contradiction','undetermined'): raise ValueError('Invalid hallucination')
     if not isinstance(obj['reason'],str) or not obj['reason'].strip(): raise ValueError('Missing reason')
     if quality=='silver' and (obj['P'] is not None or obj['temporal_status']!='not_assessed' or obj['hallucination']!='undetermined'): raise ValueError('Silver cannot verify time or hallucination')
-    if quality=='gold' and obj['temporal_status']=='not_assessed' and obj['P'] is not None: raise ValueError('Temporal score with not_assessed')
+    if quality=='gold' and (obj['temporal_status']=='not_assessed' or (rubric_version=='2.0' and obj['temporal_status']=='underdetermined')) and obj['P'] is not None: raise ValueError('Temporal score with not_assessed')
     return obj

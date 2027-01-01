@@ -14,3 +14,5 @@ results/merged/*
 !results/merged/.gitkeep
 results/local/
 *.safetensors
+
+results/eval_v2/
