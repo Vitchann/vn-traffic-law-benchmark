@@ -122,6 +122,7 @@ print('PASS: immutable dataset, partition, prompt isolation, temporal gate, mock
 # V3: fixed exported cohorts, all 13 dedicated notebooks and no leakage.
 from vntlqa.model import completion_prompt
 import ast
+import re
 registry=load_json(ROOT/'configs'/'models.json')
 primary={k:v for k,v in registry.items() if v.get('panel')=='inference_13'}
 assert len(primary)==13 and len({v['hf_secret'] for v in primary.values()})==13
@@ -139,10 +140,19 @@ for file in (ROOT/'notebooks').rglob('*.ipynb'):
         if cell['cell_type']=='code': ast.parse(''.join(cell['source']))
 assert len(list(smoke_notebooks.glob('*.ipynb')))==16
 keys=set()
+pins=set()
 for file in smoke_notebooks.glob('*.ipynb'):
     cells=[''.join(c['source']) for c in load_json(file)['cells'] if c['cell_type']=='code']
     assert not any('OWNER' in c for c in cells)
-    assert any('notebooks/smoke_test/bundle.zip' in c for c in cells)
+    setup = next(c for c in cells if 'COMMIT_SHA = ' in c)
+    assert 'vntlqa-colab-bundle.zip' in setup
+    pin=re.search(r'COMMIT_SHA = "([0-9a-f]{40})"',setup)
+    bundle_hash=re.search(r'BUNDLE_SHA256 = "([0-9a-f]{64})"',setup)
+    assert pin and bundle_hash
+    pins.add(pin.group(1))
+    assert bundle_hash.group(1)==sha(smoke_notebooks/'vntlqa-colab-bundle.zip')
+    assert 'GH_TOKEN' in setup and 'files.upload' not in ''.join(cells)
+    assert 'files.download' not in ''.join(cells)
     settings=next((c for c in cells if 'MODEL_KEY = ' in c),None)
     if settings is None: continue
     ns={}; exec(settings,ns); key=ns['MODEL_KEY']; keys.add(key)
@@ -155,7 +165,9 @@ for file in smoke_notebooks.glob('*.ipynb'):
             exec(settings.replace('REASONING = False','REASONING = True'),ns)
             assert ns['RUN_NAME']==f'{key}_E1_smoke12_reason_r01'
     else:
-        assert ns['RUN_NAME']==f'{key}_rule_silver_smoke_batch1'
+        assert ns['RUN_NAME']==f'{key}_rule_silver_r01'
+        assert ns['RUN_MODE']=='smoke_12' and ns['EXPERIMENT']=='E1'
+assert len(pins)==1
 assert keys==set(primary)|{'gpt_oss_20b','aya_32b'}
 for kind in ('pho','lawvina','qa_completion','base_completion','gguf_vistral'):
     assert 'SAMPLE QUESTION' in completion_prompt(kind,'SAMPLE QUESTION')

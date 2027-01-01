@@ -150,8 +150,8 @@ VNTLQA/
 │   ├── splits/                 # smoke_12.csv, calibration_100.csv, full.csv, test_1599.csv
 │   └── README.md
 ├── configs/                    # model registry, common, prompt, judge, reasoning
-├── notebooks/                  # notebook v3 trước đây
-│   └── smoke_test/             # 00 kiểm tra, 01–13 inference, 90–91 judge, bundle.zip
+├── notebooks/
+│   └── smoke_test/             # 00 kiểm tra, 01–13 inference, 90–91 judge, vntlqa-colab-bundle.zip
 ├── src/vntlqa/                 # data, model adapters, inference, judge, evaluation, runtime
 ├── scripts/                    # tái lập metadata, đóng gói, hợp nhất, phân tích
 ├── requirements-standard.txt
@@ -159,7 +159,7 @@ VNTLQA/
 ├── requirements-pho.txt
 ├── requirements-gguf.txt
 └── results/
-    ├── incoming/               # ZIP tải từ Colab
+    ├── incoming/               # thư mục kết quả tải từ Colab
     └── merged/                 # báo cáo và file JSONL hợp nhất
 ```
 
@@ -167,10 +167,10 @@ VNTLQA/
 
 ### Bắt đầu nhanh
 
-1. Dùng thư mục [notebooks/smoke_test/](notebooks/smoke_test). Tất cả thành viên dùng cùng `bundle.zip` trong thư mục này. Chạy `python scripts/prepare_colab_bundle.py` để cập nhật bundle từ workspace sau khi chốt config/revision. Không đổi CSV nguồn.
+1. Dùng thư mục [notebooks/smoke_test/](notebooks/smoke_test). Cả 16 notebook tự tải `vntlqa-colab-bundle.zip` từ GitHub theo commit `b5ef854e1af5d7ad8d2cf2ae8d7ef410de97cc7e`, kiểm tra SHA256 rồi giải nén vào bộ nhớ runtime. Nếu repository private, cấp `GH_TOKEN` (quyền đọc Contents) trong Colab Secrets và bật Notebook access.
 2. Mở `00_check.ipynb` để kiểm kê trên CPU. Với inference và judge, chọn Runtime > Change runtime type > GPU (L4 ưu tiên, A100 cho judge/mẫu lớn).
-3. Mở notebook riêng của model được giao. Giữ RUN_MODE="smoke_12" và EXPERIMENT="E1"; chạy lần lượt các cell. Mount Drive cá nhân và upload `bundle.zip` hoặc điền BUNDLE_PATH. Tạo Secret đúng tên ở bảng model, bật Notebook access; nếu public có thể không cần. Không commit token.
-4. Chạy 12 câu E1, rồi E2. Kiểm tra status/coverage, output tiếng Việt, template và log. Sao chép SHA revision in ra (hoặc trong manifest) để điền REVISION. Khi cả nhóm chốt checkpoint, có thể pin tập trung trong models.json theo SHA đã xác minh; hoặc chạy `python scripts/lock_models.py` với Read token trong biến môi trường (không đưa token vào lệnh lưu lịch sử). Script chỉ pin 13 generator + 2 judge mặc định, báo khi thiếu quyền hoặc weights. Chốt config/rubric trên dev; gửi một bundle mới cùng config đã chốt cho cả nhóm.
+3. Mở notebook riêng của model được giao. Giữ `RUN_MODE="smoke_12"`, `EXPERIMENT="E1"` và `RUN_TAG="r01"`; chạy lần lượt các cell. Drive cá nhân dùng để lưu kết quả và checkpoint. Tạo HF Secret đúng tên ở bảng model, bật Notebook access; nếu model public có thể không cần. Không commit token.
+4. Chạy 12 câu E1, rồi E2. Kiểm tra status/coverage, output tiếng Việt, template và log. Sao chép SHA revision in ra (hoặc trong manifest) để điền REVISION. Khi cả nhóm chốt checkpoint, có thể pin tập trung trong models.json theo SHA đã xác minh; hoặc chạy `python scripts/lock_models.py` với Read token trong biến môi trường. Sau khi chốt config/rubric, chạy `python scripts/prepare_colab_bundle.py`, commit và push bundle, rồi cập nhật `COMMIT_SHA` và `BUNDLE_SHA256` trong `scripts/make_notebooks.py` và chạy lại script để đồng bộ 16 notebook.
 5. Các chế độ:
 
 | RUN_MODE | Số câu toàn cohort | Cách sử dụng |
@@ -185,10 +185,10 @@ VNTLQA/
    Validation/100/test/full yêu cầu CONFIRM_FROZEN=True và checkpoint pin (REVISION hoặc registry). Chọn E1/E2 bằng EXPERIMENT. E3/E4 chỉ dùng RUN_MODE temporal* sau khi approve hồ sơ temporal; hiện chưa có mẫu approved. E1 test có thể dùng kết quả cùng ID để so E3 trên gold. Không chạy full để chỉnh prompt. Full không bắt buộc nếu đã có calibration và test.
 
 6. Phân công từng model một runtime. Nếu chia cùng một model, đặt SHARD_COUNT giống nhau (ví dụ 2), SHARD_ID riêng 0/1; ID chia quyết định bằng băm. Để hợp nhất cùng chữ ký cần cùng revision, config, GPU class/precision, phiên bản dependencies và bundle. Khác môi trường sẽ thành signature khác; không tự hợp nhất như một run đồng nhất.
-7. Ví dụ `qwen3_4b_E1_smoke12_r01.zip`. Tên có `_reason` khi bật reasoning và `_s0of2` khi chia shard. Checkpoint mỗi câu vào `MyDrive/VNTLQA_runs_v3/<RUN_NAME>/predictions.jsonl`. Resume với cùng run name, revision, config, shard, bundle và môi trường; RETRY_FAILED=True chạy lại lỗi. Đổi RUN_TAG khi thay môi trường hoặc chạy lượt mới. Một ZIP inference có `predictions.jsonl`, `predictions.csv`, `manifest.json`; thống kê nằm ở `manifest.summary`, CSV có trạng thái từng câu kể cả `missing`.
-8. Hai notebook judge `90_judge_gptoss.ipynb`, `91_judge_aya.ipynb` xuất `judgments.jsonl`, `judgments.csv`, `manifest.json`. Dùng cùng danh sách ZIP prediction, mode plain/rule, scope silver/gold; hiệu chuẩn với người trên dev/validation trước chốt judge. Đổi RUN_TAG khi thay danh sách prediction. Chọn snapshot temporal đã approve khi chạy gold và pin revision trước test (REQUIRE_PIN=True).
-9. Copy ZIP kết quả nguyên gốc vào results/incoming rồi chạy `python scripts/merge_results.py`, tiếp `python scripts/analyze_pairs.py`. Merge kiểm tra hash, chữ ký, duplicate; coverage theo run/signature/cohort. Nếu đã chạy full và test riêng thì chọn một nguồn cho phân tích test; dùng cột split=test để tách 1.599 câu khỏi full. Không trung bình các cohort trùng nhau. Nếu dùng human template: hai người chấm mù độc lập, người thứ ba phân xử; không ghi đè phiếu cũ.
-10. Log mỗi đợt trong research_log.md; giữ nguyên run ZIP/revision. Không phát hành dữ liệu/trọng số khi chưa kiểm tra điều khoản nguồn.
+7. Ví dụ thư mục `qwen3_4b_E1_smoke12_r01`. Tên có `_reason` khi bật reasoning và `_s0of2` khi chia shard. Checkpoint mỗi câu vào `MyDrive/VNTLQA_runs_v3/<RUN_NAME>/predictions.jsonl`. Resume với cùng run name, revision, config, shard, bundle và môi trường; RETRY_FAILED=True chạy lại lỗi. Đổi RUN_TAG khi thay môi trường hoặc chạy lượt mới. Mỗi run inference xuất đúng ba file `predictions.jsonl`, `predictions.csv`, `manifest.json`; thống kê nằm ở `manifest.summary`, CSV có trạng thái từng câu kể cả `missing`.
+8. Hai notebook judge `90_judge_gptoss.ipynb`, `91_judge_aya.ipynb` xuất `judgments.jsonl`, `judgments.csv`, `manifest.json`. Mặc định tìm prediction smoke_12/E1/r01 trên Drive; có thể chỉ định cùng danh sách đường dẫn JSONL hoặc ZIP kết quả bằng `PREDICTION_PATHS`. Dùng mode plain/rule, scope silver/gold và hiệu chuẩn với người trên dev/validation. Đổi RUN_TAG khi thay danh sách prediction. Chọn snapshot temporal đã approve khi chạy gold và pin revision trước test (REQUIRE_PIN=True).
+9. Copy từng thư mục kết quả đủ ba file vào `results/incoming/` rồi chạy `python scripts/merge_results.py`, tiếp `python scripts/analyze_pairs.py`. Merge kiểm tra hash, chữ ký, duplicate; coverage theo run/signature/cohort. Nếu đã chạy full và test riêng thì chọn một nguồn cho phân tích test; dùng cột split=test để tách 1.599 câu khỏi full. Không trung bình các cohort trùng nhau. Nếu dùng human template: hai người chấm mù độc lập, người thứ ba phân xử; không ghi đè phiếu cũ.
+10. Log mỗi đợt trong research_log.md; giữ nguyên thư mục run và revision. Không phát hành dữ liệu/trọng số khi chưa kiểm tra điều khoản nguồn.
 
 ### Gợi ý phân công 3 tài khoản Colab Pro
 

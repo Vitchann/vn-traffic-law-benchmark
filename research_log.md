@@ -85,3 +85,9 @@ Các mẫu trống là để team điền, không phải là kết quả.
 - Tên ZIP rút gọn, ví dụ `qwen3_4b_E1_smoke12_r01.zip`; thêm hậu tố reasoning/shard khi cần. Export inference/Judge chỉ có JSONL, CSV và manifest; `manifest.summary` chứa thống kê, CSV có cả trạng thái missing, JSONL giữ lịch sử checkpoint.
 - Tạo lại `notebooks/smoke_test/bundle.zip` từ workspace, SHA256 `7f49ed4b7ab34a95ff03e7239c180cc081a596db16587c751d07d9c0afa08501`. Dataset 1.699 câu giữ SHA256 `5f554c46528c59cfdfe2209cbb30d1f09bad9204549de97abfc5254b17515d50`.
 - CPU PASS: compile notebook, tìm bundle từ ba thư mục, export đúng 3 file, resume run dở, retry lỗi, 13 generator mô phỏng, hai Judge, merge 24 prediction/48 judgment và phân tích cặp. Không tải model, không chạy GPU. Không có xung đột config/dữ liệu.
+
+## 2027-01-01 — Tự tải bundle Colab từ GitHub theo commit cố định
+
+- Khóa cả 16 notebook vào commit `b5ef854e1af5d7ad8d2cf2ae8d7ef410de97cc7e`, file `notebooks/smoke_test/vntlqa-colab-bundle.zip`, SHA256 `7f49ed4b7ab34a95ff03e7239c180cc081a596db16587c751d07d9c0afa08501`. Tải tự động, xác minh hash, giải nén vào runtime; repository private dùng `GH_TOKEN` từ Colab Secrets. Drive lưu results/checkpoint.
+- Giữ nguyên dataset, prompts, model registry, cấu hình và HF Secrets. Mặc định smoke_12/E1/r01; Judge tìm prediction tương ứng trên Drive hoặc dùng đường dẫn chỉ định. Mỗi run xuất ba file CSV, JSONL và manifest trong thư mục run. Cập nhật script tạo notebook và hướng dẫn merge từ thư mục kết quả.
+- CPU PASS: tải thật bundle từ GitHub, so sánh toàn bộ nội dung với workspace, chạy 00_check (12/50/50/100/1599/1699 câu), compile 16 notebook, preflight 13 generator và chọn đầu vào hai Judge. Kiểm tra luồng `GH_TOKEN` bằng HTTP/Colab Secrets giả lập. `scripts/test_pipeline.py` PASS với test doubles, checkpoint, export, merge và paired analysis. Chưa tải trọng số hay chạy inference GPU.
