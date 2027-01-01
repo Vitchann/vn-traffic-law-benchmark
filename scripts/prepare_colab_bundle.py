@@ -1,7 +1,10 @@
 from pathlib import Path
-import zipfile
+import argparse, zipfile
 ROOT=Path(__file__).resolve().parents[1]
-out=ROOT/'vntlqa_colab_bundle.zip'
+parser=argparse.ArgumentParser()
+parser.add_argument('--output',type=Path,default=ROOT/'notebooks'/'smoke_test'/'bundle.zip')
+out=parser.parse_args().output
+out.parent.mkdir(parents=True,exist_ok=True)
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for folder in ('dataset','configs','src'):
         for p in sorted((ROOT/folder).rglob('*')):

@@ -71,21 +71,21 @@ Mọi ký hiệu E1–E4 là điều kiện sinh câu trả lời, không phải
 
 Panel gồm 13 generator: 5 general, 1 reasoning, 2 Vietnamese, 3 Vietnamese Legal chat/completion, 2 Vietnamese Legal Base. Tất cả là checkpoint ứng viên, phải vượt qua smoke và xác minh quyền/checkpoint thực tế trước chạy chính; không gọi API inference tính phí. Các repo có thể thay đổi, không tự đổi sang model khác khi lỗi. Các model cũ không được chọn vẫn giữ registry với panel optional, không có notebook riêng trong bộ này.
 
-| Notebook/model key | Checkpoint | Secret Colab | Ghi chú |
+| Notebook trong smoke_test | Checkpoint | Secret Colab | Ghi chú |
 |---|---|---|---|
 | 01_qwen3_4b | [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B) | `HF_TOKEN_QWEN3_4B` | General 4B, thinking off |
 | 02_qwen3_8b | [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) | `HF_TOKEN_QWEN3_8B` | General 8B, thinking off |
 | 03_gemma3_4b | [google/gemma-3-4b-it](https://huggingface.co/google/gemma-3-4b-it) | `HF_TOKEN_GEMMA3_4B` | General, gated, multimodal processor text-only |
 | 04_llama31_8b | [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct) | `HF_TOKEN_LLAMA31_8B` | General, gated |
 | 05_mistral_7b | [mistralai/Mistral-7B-Instruct-v0.3](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3) | `HF_TOKEN_MISTRAL_7B` | General |
-| 06_deepseek_r1_7b | [deepseek-ai/DeepSeek-R1-Distill-Qwen-7B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B) | `HF_TOKEN_DEEPSEEK_R1_7B` | Reasoning distilled; 4.096 token |
+| 06_deepseek_r1 | [deepseek-ai/DeepSeek-R1-Distill-Qwen-7B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B) | `HF_TOKEN_DEEPSEEK_R1_7B` | Reasoning distilled; 4.096 token |
 | 07_phogpt_4b | [vinai/PhoGPT-4B-Chat](https://huggingface.co/vinai/PhoGPT-4B-Chat) | `HF_TOKEN_PHOGPT_4B` | Vietnamese, gated, legacy remote code, BF16/FP16 |
 | 08_vistral_7b | [Viet-Mistral/Vistral-7B-Chat](https://huggingface.co/Viet-Mistral/Vistral-7B-Chat) | `HF_TOKEN_VISTRAL_7B` | Vietnamese, gated |
-| 09_lawvinallama | [NLP-SoICT/LawVinaLlama](https://huggingface.co/NLP-SoICT/LawVinaLlama) | `HF_TOKEN_LAWVINALLAMA` | Legal 7B, nguy cơ overlap TVPL; 1.024 token |
+| 09_lawvina | [NLP-SoICT/LawVinaLlama](https://huggingface.co/NLP-SoICT/LawVinaLlama) | `HF_TOKEN_LAWVINALLAMA` | Legal 7B, nguy cơ overlap TVPL; 1.024 token |
 | 10_vistral_legal | [chillies/vistral-legal-chat-q4](https://huggingface.co/chillies/vistral-legal-chat-q4) | `HF_TOKEN_VISTRAL_LEGAL` | Legal, GGUF Q4_K_M / llama.cpp GPU |
-| 11_vietnam_law_llama3 | [phamff/vietnam-law-llama3](https://huggingface.co/phamff/vietnam-law-llama3) | `HF_TOKEN_VIETNAM_LAW_LLAMA3` | Legal; model card có, file weights chưa xác minh độc lập |
-| 12_vilegal_qwen3 | [ntphuc149/ViLegalQwen3-1.7B-Base](https://huggingface.co/ntphuc149/ViLegalQwen3-1.7B-Base) | `HF_TOKEN_VILEGAL_QWEN3` | Legal Base, 1.72B, context 4.096, output 512 |
-| 13_vilegal_qwen25 | [ntphuc149/ViLegalQwen2.5-1.5B-Base](https://huggingface.co/ntphuc149/ViLegalQwen2.5-1.5B-Base) | `HF_TOKEN_VILEGAL_QWEN25` | Legal Base, 1.54B, context 2.048, output 512 |
+| 11_law_llama3 | [phamff/vietnam-law-llama3](https://huggingface.co/phamff/vietnam-law-llama3) | `HF_TOKEN_VIETNAM_LAW_LLAMA3` | Legal; model card có, file weights chưa xác minh độc lập |
+| 12_vilegal_q3 | [ntphuc149/ViLegalQwen3-1.7B-Base](https://huggingface.co/ntphuc149/ViLegalQwen3-1.7B-Base) | `HF_TOKEN_VILEGAL_QWEN3` | Legal Base, 1.72B, context 4.096, output 512 |
+| 13_vilegal_q25 | [ntphuc149/ViLegalQwen2.5-1.5B-Base](https://huggingface.co/ntphuc149/ViLegalQwen2.5-1.5B-Base) | `HF_TOKEN_VILEGAL_QWEN25` | Legal Base, 1.54B, context 2.048, output 512 |
 
 Token riêng là tên Secrets, không phải 13 token khác nhau: có thể dùng cùng giá trị Read token nếu tài khoản HF đã được cấp quyền. Gated dự kiến Gemma3, Llama3.1, PhoGPT, Vistral, Aya; các repo còn lại thử public, nếu có 401/403 thì kiểm tra model card rồi thêm Secret tương ứng. Không gửi token qua file/chat.
 
@@ -150,14 +150,14 @@ VNTLQA/
 │   ├── splits/                 # smoke_12.csv, calibration_100.csv, full.csv, test_1599.csv
 │   └── README.md
 ├── configs/                    # model registry, common, prompt, judge, reasoning
-├── notebooks/                  # 00 kiểm tra, 01–13 generator, 90–91 judge
+├── notebooks/                  # notebook v3 trước đây
+│   └── smoke_test/             # 00 kiểm tra, 01–13 inference, 90–91 judge, bundle.zip
 ├── src/vntlqa/                 # data, model adapters, inference, judge, evaluation, runtime
 ├── scripts/                    # tái lập metadata, đóng gói, hợp nhất, phân tích
 ├── requirements-standard.txt
 ├── requirements-modern.txt
 ├── requirements-pho.txt
 ├── requirements-gguf.txt
-├── vntlqa_colab_bundle.zip    # đã đóng gói để upload Colab
 └── results/
     ├── incoming/               # ZIP tải từ Colab
     └── merged/                 # báo cáo và file JSONL hợp nhất
@@ -167,9 +167,9 @@ VNTLQA/
 
 ### Bắt đầu nhanh
 
-1. Giải nén workspace. Tất cả thành viên nhận cùng `vntlqa_colab_bundle.zip` ở root (đã build). Đây là ZIP chứa dataset/config/src, **không** upload ZIP workspace ngoài vào cell setup. Có thể chạy `python scripts/prepare_colab_bundle.py` sau khi chốt config/revision để tạo bundle mới. Không đổi CSV nguồn.
-2. Mỗi thành viên vào Colab, Runtime > Change runtime type > GPU (L4 ưu tiên, A100 cho judge/mẫu lớn). Mở `00_check_dataset.ipynb` để kiểm kê trên CPU; không cần chạy nó trước mỗi model vì notebook nào cũng kiểm tra dữ liệu.
-3. Mở notebook riêng của model được giao. Đổi OWNER, giữ RUN_MODE="smoke_12" và EXPERIMENT="E1"; chạy lần lượt các cell. Mount Drive cá nhân và upload bundle hoặc điền đường dẫn Drive của tài khoản đó. Tạo Secret đúng tên ở bảng model, bật Notebook access; nếu public có thể không cần. Không commit token.
+1. Dùng thư mục [notebooks/smoke_test/](notebooks/smoke_test). Tất cả thành viên dùng cùng `bundle.zip` trong thư mục này. Chạy `python scripts/prepare_colab_bundle.py` để cập nhật bundle từ workspace sau khi chốt config/revision. Không đổi CSV nguồn.
+2. Mở `00_check.ipynb` để kiểm kê trên CPU. Với inference và judge, chọn Runtime > Change runtime type > GPU (L4 ưu tiên, A100 cho judge/mẫu lớn).
+3. Mở notebook riêng của model được giao. Giữ RUN_MODE="smoke_12" và EXPERIMENT="E1"; chạy lần lượt các cell. Mount Drive cá nhân và upload `bundle.zip` hoặc điền BUNDLE_PATH. Tạo Secret đúng tên ở bảng model, bật Notebook access; nếu public có thể không cần. Không commit token.
 4. Chạy 12 câu E1, rồi E2. Kiểm tra status/coverage, output tiếng Việt, template và log. Sao chép SHA revision in ra (hoặc trong manifest) để điền REVISION. Khi cả nhóm chốt checkpoint, có thể pin tập trung trong models.json theo SHA đã xác minh; hoặc chạy `python scripts/lock_models.py` với Read token trong biến môi trường (không đưa token vào lệnh lưu lịch sử). Script chỉ pin 13 generator + 2 judge mặc định, báo khi thiếu quyền hoặc weights. Chốt config/rubric trên dev; gửi một bundle mới cùng config đã chốt cho cả nhóm.
 5. Các chế độ:
 
@@ -184,9 +184,9 @@ VNTLQA/
 
    Validation/100/test/full yêu cầu CONFIRM_FROZEN=True và checkpoint pin (REVISION hoặc registry). Chọn E1/E2 bằng EXPERIMENT. E3/E4 chỉ dùng RUN_MODE temporal* sau khi approve hồ sơ temporal; hiện chưa có mẫu approved. E1 test có thể dùng kết quả cùng ID để so E3 trên gold. Không chạy full để chỉnh prompt. Full không bắt buộc nếu đã có calibration và test.
 
-6. Phân công từng model một runtime. Nếu chia cùng một model, đặt SHARD_COUNT giống nhau (ví dụ 2), SHARD_ID riêng 0/1; ID chia quyết định bằng băm. OWNER khác nhau. Để hợp nhất cùng chữ ký cần cùng revision, config, GPU class/precision, phiên bản dependencies và bundle. Khác môi trường sẽ thành signature khác; không tự hợp nhất như một run đồng nhất.
-7. Checkpoint mỗi câu vào `MyDrive/VNTLQA_runs_v3/<RUN_NAME>/predictions.jsonl`. Nếu Colab ngắt, mở lại notebook với cùng run name, revision, config, shard và môi trường; dòng đã xong được bỏ qua. RETRY_FAILED=True chỉ chạy lại lỗi. Đổi RUN_TAG nếu runtime khác; giữ file cũ. Không cho hai runtime ghi cùng thư mục. Sau khi chạy hoặc chạy dở, cell export tạo ZIP chứa JSONL, CSV, coverage.csv, summary.json và manifest; có thể tải lại riêng từ Drive.
-8. Hai notebook judge riêng `90_gpt_oss_20b_judge.ipynb`, `91_aya_32b_judge.ipynb`. Cùng danh sách ZIP prediction, mode plain/rule, scope silver/gold; hiệu chuẩn với người trên dev/validation trước chốt judge. Chỉ đưa các ZIP prediction chọn vào mỗi đợt; không trộn smoke, calibration_100, full lặp ID vào một bảng chấm. Chạy scope gold với snapshot temporal đã approve. Pin judge revision trước test (REQUIRE_PIN=True).
+6. Phân công từng model một runtime. Nếu chia cùng một model, đặt SHARD_COUNT giống nhau (ví dụ 2), SHARD_ID riêng 0/1; ID chia quyết định bằng băm. Để hợp nhất cùng chữ ký cần cùng revision, config, GPU class/precision, phiên bản dependencies và bundle. Khác môi trường sẽ thành signature khác; không tự hợp nhất như một run đồng nhất.
+7. Ví dụ `qwen3_4b_E1_smoke12_r01.zip`. Tên có `_reason` khi bật reasoning và `_s0of2` khi chia shard. Checkpoint mỗi câu vào `MyDrive/VNTLQA_runs_v3/<RUN_NAME>/predictions.jsonl`. Resume với cùng run name, revision, config, shard, bundle và môi trường; RETRY_FAILED=True chạy lại lỗi. Đổi RUN_TAG khi thay môi trường hoặc chạy lượt mới. Một ZIP inference có `predictions.jsonl`, `predictions.csv`, `manifest.json`; thống kê nằm ở `manifest.summary`, CSV có trạng thái từng câu kể cả `missing`.
+8. Hai notebook judge `90_judge_gptoss.ipynb`, `91_judge_aya.ipynb` xuất `judgments.jsonl`, `judgments.csv`, `manifest.json`. Dùng cùng danh sách ZIP prediction, mode plain/rule, scope silver/gold; hiệu chuẩn với người trên dev/validation trước chốt judge. Đổi RUN_TAG khi thay danh sách prediction. Chọn snapshot temporal đã approve khi chạy gold và pin revision trước test (REQUIRE_PIN=True).
 9. Copy ZIP kết quả nguyên gốc vào results/incoming rồi chạy `python scripts/merge_results.py`, tiếp `python scripts/analyze_pairs.py`. Merge kiểm tra hash, chữ ký, duplicate; coverage theo run/signature/cohort. Nếu đã chạy full và test riêng thì chọn một nguồn cho phân tích test; dùng cột split=test để tách 1.599 câu khỏi full. Không trung bình các cohort trùng nhau. Nếu dùng human template: hai người chấm mù độc lập, người thứ ba phân xử; không ghi đè phiếu cũ.
 10. Log mỗi đợt trong research_log.md; giữ nguyên run ZIP/revision. Không phát hành dữ liệu/trọng số khi chưa kiểm tra điều khoản nguồn.
 
@@ -205,7 +205,7 @@ Số lượt inference **mỗi điều kiện:** 156 smoke, 1.300 calibration, 2
 - Có 739 bản ghi căn cứ không bị cờ phát hiện trong audit máy; 960 bản ghi có trạng thái khác. Không phải 739 nhãn gold.
 - Dữ liệu công khai có thể đã xuất hiện trong tiền huấn luyện, không đo được chính xác nhiễm dữ liệu; báo cáo như giới hạn.
 - Ngày đăng khác thời điểm trả lời/hiệu lực; không chỉ dựa vào năm.
-- Đã compile 16 notebook. CPU test doubles kiểm tra 13 generator, cohort/shard, prompt isolation, temporal gate, checkpoint/resume, judge JSON, CSV/ZIP, merge và ghép cặp. Chưa chạy model thật trên Colab/GPU. Trước chạy lớn, kiểm tra smoke từng adapter và judge theo model card. Chạy lại kiểm thử CPU: python scripts/test_pipeline.py.
+- Đã compile 16 notebook smoke_test. Kiểm thử CPU bằng `python scripts/test_pipeline.py` kiểm tra 13 generator, checkpoint/resume sau export, Judge, ZIP 3 file, merge và ghép cặp. Chưa chạy model thật trên Colab/GPU.
 - Không coi kết quả web tham chiếu hay LLM-as-a-judge là tư vấn pháp lý xác thực. Công bố kết quả sau kiểm định.
 
 Tài liệu tham khảo đánh số [1]–[8] và phạm vi đã đối chiếu ở [literature_review.md](literature_review.md).

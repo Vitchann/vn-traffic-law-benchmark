@@ -1,17 +1,49 @@
 """CPU smoke test with deterministic test doubles. Never writes real results."""
-import sys,tempfile,subprocess,json,csv,hashlib,shutil
+import sys,tempfile,subprocess,json,csv,hashlib,shutil,zipfile
+from collections import Counter
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
 from vntlqa.data import load_data,select,build_prompt,sha,load_json,validate_temporal
-from vntlqa.runtime import archive_run,read_jsonl
+from vntlqa.runtime import archive_run,read_jsonl,export_run
 from vntlqa.inference import run as infer
 from vntlqa.judge import run as judge
 from vntlqa.evaluation import judge_json,signals
+from vntlqa.model import ContextOverflow
 class Stub:
     def __init__(self,spec,cfg,revision): self.judge=spec['group']=='judge'
     def generate(self,prompt,seed):
         answer=json.dumps(dict(K=2,P=None,C=1,R=2,temporal_status='not_assessed',hallucination='undetermined',reason='TEST DOUBLE')) if self.judge else 'TEST DOUBLE: '+str(seed)
         return dict(answer=answer,input_tokens=10,output_tokens=10,seconds=0.,finish_reason='stopped')
+class InterruptingStub(Stub):
+    def __init__(self,spec,cfg,revision):
+        super().__init__(spec,cfg,revision)
+        self.calls=0
+    def generate(self,prompt,seed):
+        self.calls+=1
+        if self.calls>2: raise KeyboardInterrupt('TEST interruption')
+        return super().generate(prompt,seed)
+class FailingStub(Stub):
+    def generate(self,prompt,seed):
+        raise ContextOverflow('TEST overflow')
+
+def check_export(path,stem,planned,received):
+    expected={stem+'.jsonl',stem+'.csv','manifest.json'}
+    checkpoint=path/(stem+'.jsonl')
+    before=checkpoint.read_bytes() if checkpoint.exists() else b''
+    summary=export_run(path)
+    assert summary['planned']==planned and summary['received']==received
+    assert summary['missing']==planned-received
+    assert summary==load_json(path/'manifest.json')['summary']
+    assert {p.name for p in path.iterdir()}==expected
+    assert checkpoint.read_bytes()==before
+    with (path/(stem+'.csv')).open(encoding='utf-8-sig',newline='') as f:
+        rows=list(csv.DictReader(f))
+    assert len(rows)==planned and sum(r['status']=='missing' for r in rows)==planned-received
+    assert dict(Counter(r['status'] for r in rows))==summary['status_counts']
+    with zipfile.ZipFile(archive_run(path)) as z:
+        assert set(z.namelist())=={path.name+'/'+n for n in expected}
+    assert checkpoint.read_bytes()==before
+
 def revision(spec):return 'test-double'
 q,m,t,man=load_data(ROOT)
 assert len(q)==1699
@@ -34,21 +66,44 @@ with tempfile.TemporaryDirectory() as tmp:
     base=Path(tmp); incoming=base/'incoming'; incoming.mkdir(); out=base/'outputs'
     paths=[]
     for e in ('E1','E2'):
+        try:
+            infer(ROOT,base,e,'qwen3_4b',e,'smoke',model_factory=InterruptingStub,resolve_revision=revision)
+        except KeyboardInterrupt: pass
+        else: raise AssertionError('Expected interrupted prediction run')
+        check_export(base/e,'predictions',12,2)
         p=infer(ROOT,base,e,'qwen3_4b',e,'smoke',model_factory=Stub,resolve_revision=revision)
         assert len(read_jsonl(p/'predictions.jsonl'))==12
+        check_export(p,'predictions',12,12)
         infer(ROOT,base,e,'qwen3_4b',e,'smoke',model_factory=Stub,resolve_revision=revision)
         assert len(read_jsonl(p/'predictions.jsonl'))==12
         paths.append(p/'predictions.jsonl');archive_run(p,incoming/(e+'.zip'))
     for j in ('gpt_oss_20b','aya_32b'):
+        try:
+            judge(ROOT,base,j,j,paths,model_factory=InterruptingStub,resolve_revision=revision)
+        except KeyboardInterrupt: pass
+        else: raise AssertionError('Expected interrupted judge run')
+        check_export(base/j,'judgments',24,2)
         p=judge(ROOT,base,j,j,paths,model_factory=Stub,resolve_revision=revision)
         assert len(read_jsonl(p/'judgments.jsonl'))==24
         assert all(r['status']=='ok' for r in read_jsonl(p/'judgments.jsonl'))
+        check_export(p,'judgments',24,24)
+        judge(ROOT,base,j,j,paths,model_factory=Stub,resolve_revision=revision)
+        assert len(read_jsonl(p/'judgments.jsonl'))==24
         archive_run(p,incoming/(j+'.zip'))
     subprocess.run([sys.executable,str(ROOT/'scripts'/'merge_results.py'),'--incoming',str(incoming),'--output',str(out)],check=True)
     assert len(read_jsonl(out/'predictions.jsonl'))==24 and len(read_jsonl(out/'judgments.jsonl'))==48
     with (out/'dual_judge.csv').open(encoding='utf-8-sig',newline='') as f: assert len(list(csv.DictReader(f)))==24
     subprocess.run([sys.executable,str(ROOT/'scripts'/'analyze_pairs.py'),str(out)],check=True)
     with (out/'paired_deltas.csv').open(encoding='utf-8-sig',newline='') as f: assert len(list(csv.DictReader(f)))==8
+    failed=infer(ROOT,base,'retry','qwen3_4b','E1','smoke',model_factory=FailingStub,resolve_revision=revision)
+    check_export(failed,'predictions',12,12)
+    assert load_json(failed/'manifest.json')['summary']['status_counts']=={'context_overflow':12}
+    infer(ROOT,base,'retry','qwen3_4b','E1','smoke',model_factory=Stub,resolve_revision=revision)
+    assert len(read_jsonl(failed/'predictions.jsonl'))==12
+    infer(ROOT,base,'retry','qwen3_4b','E1','smoke',retry_failed=True,model_factory=Stub,resolve_revision=revision)
+    assert len(read_jsonl(failed/'predictions.jsonl'))==24
+    check_export(failed,'predictions',12,12)
+    assert load_json(failed/'manifest.json')['summary']['status_counts']=={'ok':12}
     # Synthetic temporal row solely in temp copy: prove E3/E4 gating and content separation.
     local=base/'repo'; shutil.copytree(ROOT/'dataset',local/'dataset'); shutil.copytree(ROOT/'configs',local/'configs'); shutil.copytree(ROOT/'src',local/'src')
     datepath=local/'dataset'/'temporal_review.csv'
@@ -66,7 +121,6 @@ print('PASS: immutable dataset, partition, prompt isolation, temporal gate, mock
 
 # V3: fixed exported cohorts, all 13 dedicated notebooks and no leakage.
 from vntlqa.model import completion_prompt
-from vntlqa.runtime import export_run
 import ast
 registry=load_json(ROOT/'configs'/'models.json')
 primary={k:v for k,v in registry.items() if v.get('panel')=='inference_13'}
@@ -78,11 +132,31 @@ for mode in ('smoke','calibration_100','test','full'):
     parts=[set(select(m,t,mode,'E1',j,3)) for j in range(3)]
     assert set.union(*parts)==set(select(m,t,mode,'E1'))
     assert sum(map(len,parts))==len(set.union(*parts))
-for file in (ROOT/'notebooks').glob('*.ipynb'):
+smoke_notebooks=ROOT/'notebooks'/'smoke_test'
+for file in (ROOT/'notebooks').rglob('*.ipynb'):
     nb=load_json(file)
     for cell in nb['cells']:
         if cell['cell_type']=='code': ast.parse(''.join(cell['source']))
-assert len(list((ROOT/'notebooks').glob('*.ipynb')))==16
+assert len(list(smoke_notebooks.glob('*.ipynb')))==16
+keys=set()
+for file in smoke_notebooks.glob('*.ipynb'):
+    cells=[''.join(c['source']) for c in load_json(file)['cells'] if c['cell_type']=='code']
+    assert not any('OWNER' in c for c in cells)
+    assert any('notebooks/smoke_test/bundle.zip' in c for c in cells)
+    settings=next((c for c in cells if 'MODEL_KEY = ' in c),None)
+    if settings is None: continue
+    ns={}; exec(settings,ns); key=ns['MODEL_KEY']; keys.add(key)
+    if key in primary:
+        suffix='_reason' if ns['REASONING'] else ''
+        assert ns['RUN_NAME']==f'{key}_E1_smoke12{suffix}_r01'
+        exec(settings.replace('SHARD_COUNT = 1','SHARD_COUNT = 2').replace('SHARD_ID = 0','SHARD_ID = 1'),ns)
+        assert ns['RUN_NAME']==f'{key}_E1_smoke12{suffix}_s1of2_r01'
+        if registry[key]['adapter']=='qwen3':
+            exec(settings.replace('REASONING = False','REASONING = True'),ns)
+            assert ns['RUN_NAME']==f'{key}_E1_smoke12_reason_r01'
+    else:
+        assert ns['RUN_NAME']==f'{key}_rule_silver_smoke_batch1'
+assert keys==set(primary)|{'gpt_oss_20b','aya_32b'}
 for kind in ('pho','lawvina','qa_completion','base_completion','gguf_vistral'):
     assert 'SAMPLE QUESTION' in completion_prompt(kind,'SAMPLE QUESTION')
 with tempfile.TemporaryDirectory() as tmp:
@@ -93,7 +167,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert len(read_jsonl(p/'predictions.jsonl'))==12
         summary=export_run(p)
         assert summary['planned']==12 and summary['status_counts']['ok']==12
-        assert (p/'predictions.csv').is_file() and (p/'coverage.csv').is_file()
+        assert {f.name for f in p.iterdir()}=={'predictions.jsonl','predictions.csv','manifest.json'}
         cfg=load_json(p/'manifest.json')['config']
         assert cfg['quantization']==spec.get('quantization','nf4')
         if spec['adapter']=='r1': assert cfg['max_new_tokens']==4096

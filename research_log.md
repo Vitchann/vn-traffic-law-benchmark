@@ -78,3 +78,10 @@ Các mẫu trống là để team điền, không phải là kết quả.
 - Kiểm thử CPU `scripts/test_pipeline.py` PASS: phân tập và prompt isolation, temporal gate, resume, merge, paired analysis, 156 prediction smoke mô phỏng trên 13 generator, 24 prediction E1/E2 và 48 judgment mô phỏng trong bài kiểm thử bổ sung. Compile 16/16 notebook; chạy setup/kiểm tra cohort trên bundle giải nén tạm, tái tạo notebook và bốn split, đối chiếu kết quả thành công. Hai lần chạy kiểm tra bổ sung bị gián đoạn do bộ lọc cell của công cụ kiểm tra và encoding console Windows, đã chỉnh cách kiểm tra và chạy lại thành công.
 - Không tải trọng số, không chạy model thật, không gọi API trả phí. Chưa có kết quả benchmark GPU. Các candidate checkpoint và adapter vẫn cần kiểm tra thực tế trong giai đoạn smoke Colab.
 - Xác minh bản checkout từ Git index trong thư mục tạm: dataset, metadata, audit, temporal và bốn CSV split giữ nguyên byte. Quét mẫu credential trên toàn bộ file staged và nội dung bundle không phát hiện token thực hay file môi trường; các tên Secret trong registry chỉ là định danh biến.
+
+## 2027-01-01 — Smoke test Colab
+
+- Tích hợp `colab_v3.zip` vào `notebooks/smoke_test/` (16 notebook, gồm 13 inference, 2 Judge, 1 kiểm tra dataset), giữ model, Secret HF_TOKEN, prompt và thông số inference. Bộ notebook v3 cũ và `results/` giữ nguyên.
+- Tên ZIP rút gọn, ví dụ `qwen3_4b_E1_smoke12_r01.zip`; thêm hậu tố reasoning/shard khi cần. Export inference/Judge chỉ có JSONL, CSV và manifest; `manifest.summary` chứa thống kê, CSV có cả trạng thái missing, JSONL giữ lịch sử checkpoint.
+- Tạo lại `notebooks/smoke_test/bundle.zip` từ workspace, SHA256 `7f49ed4b7ab34a95ff03e7239c180cc081a596db16587c751d07d9c0afa08501`. Dataset 1.699 câu giữ SHA256 `5f554c46528c59cfdfe2209cbb30d1f09bad9204549de97abfc5254b17515d50`.
+- CPU PASS: compile notebook, tìm bundle từ ba thư mục, export đúng 3 file, resume run dở, retry lỗi, 13 generator mô phỏng, hai Judge, merge 24 prediction/48 judgment và phân tích cặp. Không tải model, không chạy GPU. Không có xung đột config/dữ liệu.
